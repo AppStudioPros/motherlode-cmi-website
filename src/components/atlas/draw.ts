@@ -1,70 +1,195 @@
-import { type Frame, type Grid, type Land, rad } from './model';
+import { type Frame, type Grid, type Land, rad, sampleGround } from './model';
+export { sampleGround } from './model';
 export type Pixel = [number, number];
-type Surface = { low: number; high: number; shades: string[] };
-const prepared = new WeakMap<Grid, Map<boolean,Surface>>();
-function surface(g: Grid, gold: boolean) {
-  let palettes=prepared.get(g);
-  if(!palettes){palettes=new Map();prepared.set(g,palettes)}
-  const old=palettes.get(gold); if(old)return old;
-  const low=Math.min(...g.values), high=Math.max(...g.values), n=g.size, shades:string[]=[];
-  for(let i=0;i<g.values.length;i++){
-    // Central differences soften cell edges while retaining the original elevation mesh.
-    const v=g.values[i],x=i%n,y=Math.floor(i/n);
-    const west=g.values[y*n+Math.max(0,x-1)],east=g.values[y*n+Math.min(n-1,x+1)];
-    const north=g.values[Math.max(0,y-1)*n+x],south=g.values[Math.min(n-1,y+1)*n+x];
-    const slope=((west-east)*.75+(north-south)*.55)*n/Math.max(14,high-low);
-    const alt=(v-low)/Math.max(1,high-low);
-    const t=.28+.38*alt+.25*Math.tanh(slope*.33);
-    const lo=gold?[37,35,28]:[17,36,47], hi=gold?[210,181,114]:[121,193,179];
-    shades.push('rgb('+lo.map((a,k)=>Math.round(a+(hi[k]-a)*t)).join(',')+')');
-  }
-  const value={low,high,shades};palettes.set(gold,value);return value;
+export type GroundPoint = {lat:number;lng:number;elevation:number};
+export type Projector = ((lat:number,lng:number)=>Pixel) & {pick:(x:number,y:number)=>GroundPoint|null};
+type Surface={low:number; high:number; light:Float32Array; interval:number; exaggeration:number};
+type Raster={canvas:HTMLCanvasElement;context:CanvasRenderingContext2D;image:ImageData;pixels:Uint32Array};
+type Placement={xlat:number;xlng:number;ylat:number;ylng:number;lift:number;cx:number;cy:number};
+const surfaces=new WeakMap<Grid,Surface>();
+const rasters=new WeakMap<CanvasRenderingContext2D,Raster>();
+const palettes=new Map<boolean,Uint32Array>();
+const clamp=(v:number,lo:number,hi:number)=>Math.max(lo,Math.min(hi,v));
+function niceInterval(value:number){
+  const base=10**Math.floor(Math.log10(Math.max(.00001,value))),unit=value/base;
+  return (unit<1.5?1:unit<3.5?2:unit<7.5?5:10)*base;
 }
-export function drawMap(ctx: CanvasRenderingContext2D,w:number,h:number,f:Frame,g:Grid|null,land:Land,gold:boolean,contours:boolean,relief:number) {
-  const scale=w/f.span, cos=Math.cos(f.lat*rad), sn=Math.sin(f.turn), cs=Math.cos(f.turn);
-  const tilt=Math.cos(f.tilt), lift=Math.sin(f.tilt), z=g?surface(g,gold):null;
-  const zScale=g&&z?scale*(g.n-g.s)*.16/Math.max(1,z.high-z.low)*relief:0;
-  function project(lat:number,lng:number,elevation?:number):Pixel {
-    const x=(lng-f.lng)*cos, y=f.lat-lat;
-    return [w*.5+(cs*x-sn*y)*scale,h*.52+(sn*x+cs*y)*scale*tilt-((elevation??z?.low??0)-(z?.low??0))*zScale*lift];
+function prepare(g:Grid):Surface{
+  const cached=surfaces.get(g);if(cached)return cached;
+  let low=Infinity,high=-Infinity;for(const h of g.values){low=Math.min(low,h);high=Math.max(high,h)}
+  const n=g.size,dy=(g.n-g.s)*111320/(n-1),dx=(g.e-g.w)*111320*Math.cos((g.n+g.s)/2*rad)/(n-1);
+  const range=Math.max(1,high-low),width=dy*(n-1);
+  const exaggeration=clamp(width*.14/range,1,7);
+  const light=new Float32Array(n*n);
+  const at=(x:number,y:number)=>g.values[clamp(y,0,n-1)*n+clamp(x,0,n-1)];
+  for(let y=0;y<n;y++)for(let x=0;x<n;x++){
+    // Northwest illumination at two spatial scales preserves broad ridges and small drainages.
+    const sx=(.72*(at(x+1,y)-at(x-1,y))/2+.28*(at(x+4,y)-at(x-4,y))/8)*exaggeration/dx;
+    const sy=(.72*(at(x,y+1)-at(x,y-1))/2+.28*(at(x,y+4)-at(x,y-4))/8)*exaggeration/dy;
+    const sun=(.65*sx+.45*sy+.62)/Math.hypot(1,sx,sy);
+    const hollow=Math.max(0,(at(x-5,y-4)-at(x,y))*exaggeration/Math.hypot(5*dx,4*dy)-.35);
+    light[y*n+x]=clamp(.19+.76*sun-.09*Math.min(1,hollow),0,1)*63;
   }
-  function heightAt(lat:number,lng:number) {
-    if(!g||lng<g.w||lng>g.e||lat<g.s||lat>g.n)return undefined;
-    const c=(lng-g.w)/(g.e-g.w)*(g.size-1),r=(g.n-lat)/(g.n-g.s)*(g.size-1);
-    const x=Math.min(g.size-2,Math.floor(c)),y=Math.min(g.size-2,Math.floor(r)),i=y*g.size+x, dx=c-x,dy=r-y;
-    return (g.values[i]*(1-dx)+g.values[i+1]*dx)*(1-dy)+(g.values[i+g.size]*(1-dx)+g.values[i+g.size+1]*dx)*dy;
+  const result={low,high,light,interval:Math.max(1,niceInterval(range/11)),exaggeration};
+  surfaces.set(g,result);return result;
+}
+// Sample continuous material tones for altitude, illumination, and antialiased contour coverage.
+function palette(gold:boolean){
+  const existing=palettes.get(gold);if(existing)return existing;
+  const ramp=gold?[[42,54,46],[133,127,83],[214,192,132]]:[[33,68,72],[94,139,125],[183,196,157]];
+  const ink=gold?[243,218,156]:[202,227,209];
+  const colors=new Uint32Array(32*64*5);
+  for(let a=0;a<32;a++)for(let l=0;l<64;l++)for(let c=0;c<5;c++){
+    const level=a/31*2,lower=level<1?0:1,wt=level-lower,lum=l/63;
+    const channels=ink.map((v,k)=>{
+      const ground=ramp[lower][k]*(1-wt)+ramp[lower+1][k]*wt;
+      const lit=ground*(.56+.61*lum)+(lum-.55)*63;
+      return clamp(Math.round(lit*(1-c*.09)+v*c*.09),0,255);
+    });
+    colors[c*2048+a*64+l]=0xff000000|(channels[2]<<16)|(channels[1]<<8)|channels[0];
   }
-  ctx.fillStyle=gold?'#111514':'#09141e';ctx.fillRect(0,0,w,h);
-  ctx.strokeStyle=gold?'#242b27':'#142b35';ctx.lineWidth=.6;
-  for(let x=0;x<w;x+=42){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke()}
-  for(let y=0;y<h;y+=42){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}
-  const path=(p:Pixel[])=>{ctx.beginPath();p.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath()};
-  if(f.span>2) for(const ring of land){
-    const pts=ring.map(p=>project(p[1],p[0]));path(pts);
-    ctx.fillStyle='#192e35';ctx.fill();ctx.strokeStyle='#4b676b';ctx.lineWidth=.7;ctx.stroke();
+  palettes.set(gold,colors);return colors;
+}
+function buffer(ctx:CanvasRenderingContext2D,w:number,h:number):Raster{
+  const old=rasters.get(ctx);if(old&&old.canvas.width===w&&old.canvas.height===h){old.pixels.fill(0);return old}
+  const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;
+  const context=canvas.getContext('2d')!,image=context.createImageData(w,h);
+  const surface={canvas,context,image,pixels:new Uint32Array(image.data.buffer)};
+  rasters.set(ctx,surface);return surface;
+}
+function drawGround(ctx:CanvasRenderingContext2D,w:number,h:number,f:Frame,g:Grid,s:Surface,
+  proj:(lat:number,lng:number,elevation?:number)=>Pixel,place:Placement,gold:boolean,contours:boolean){
+  const dpi=Math.min(ctx.canvas.width/w,ctx.canvas.height/h,2,Math.sqrt(1000000/(w*h)));
+  const raster=buffer(ctx,Math.max(1,Math.round(w*dpi)),Math.max(1,Math.round(h*dpi)));
+  const rw=raster.canvas.width,rh=raster.canvas.height,rx=rw/w,ry=rh/h;
+  const material=palette(gold);
+  const pixelsAcross=(g.n-g.s)*w/f.span;
+  // At card size, adjacent source vertices often land on the same display pixel.
+  let stride=1;
+  while((g.size-1)%(stride*2)===0&&(g.size-1)/stride>Math.max(32,pixelsAcross*dpi/2.5))stride*=2;
+  const last=g.size-1,n=last/stride+1,count=n*n;
+  const xs=new Float32Array(count),ys=new Float32Array(count),zs=new Float32Array(count),ls=new Float32Array(count);
+  const center=proj(g.n,g.w,s.low),dlng=(g.e-g.w)/(n-1),dlat=-(g.n-g.s)/(n-1);
+  const dx=place.xlng*dlng,dy=place.ylng*dlng,rowX=place.xlat*dlat,rowY=place.ylat*dlat;
+  for(let row=0;row<n;row++){
+    const x0=center[0]+row*rowX,y0=center[1]+row*rowY,sourceRow=row*stride*g.size;
+    for(let col=0;col<n;col++){
+      const index=row*n+col,source=sourceRow+col*stride,z=g.values[source];
+      xs[index]=(x0+col*dx)*rx;ys[index]=(y0+col*dy-(z-s.low)*place.lift)*ry;
+      zs[index]=z;ls[index]=s.light[source];
+    }
   }
-  if(g&&z){
-    const n=g.size, pts:Pixel[]=[];
-    for(let i=0;i<n*n;i++)pts.push(project(g.n-Math.floor(i/n)/(n-1)*(g.n-g.s),g.w+(i%n)/(n-1)*(g.e-g.w),g.values[i]));
-    // Paint from the far corner toward the camera at every bearing.
-    ctx.lineWidth=.65;ctx.lineJoin='round';
-    for(let y=0;y<n-1;y++)for(let x=0;x<n-1;x++){
-      const row=cs>=0?y:n-2-y,col=sn>=0?x:n-2-x,i=row*n+col;
-      const a=pts[i],b=pts[i+1],c=pts[i+n+1],d=pts[i+n];
-      path([a,b,c,d]);ctx.fillStyle=z.shades[i];ctx.fill();ctx.strokeStyle=z.shades[i];ctx.stroke();
-      if(contours){
-        const step=Math.max(2,Math.round((z.high-z.low)/16));
-        const es=[g.values[i],g.values[i+1],g.values[i+n+1],g.values[i+n]],corners=[a,b,c,d];
-        const max=Math.max(...es);
-        ctx.strokeStyle=gold?'rgba(246,219,159,.38)':'rgba(181,231,214,.36)';ctx.lineWidth=.55;
-        for(let level=Math.ceil(Math.min(...es)/step)*step;level<=max;level+=step){
-          const hits:Pixel[]=[];
-          for(let j=0;j<4;j++){const k=(j+1)%4;if((es[j]<level)===(es[k]<level))continue;
-            const t=(level-es[j])/(es[k]-es[j]);hits.push([corners[j][0]+(corners[k][0]-corners[j][0])*t,corners[j][1]+(corners[k][1]-corners[j][1])*t]);}
-          if(hits.length>=2){ctx.beginPath();ctx.moveTo(...hits[0]);ctx.lineTo(...hits[1]);ctx.stroke()}
+
+  if(f.tilt>.06){
+    const edges=[
+      Array.from({length:n},(_,k)=>k),Array.from({length:n},(_,k)=>k*n+n-1),
+      Array.from({length:n},(_,k)=>n*n-1-k),Array.from({length:n},(_,k)=>(n-1-k)*n)
+    ];
+    // A slim, unlabelled cut edge anchors the surveyed patch at an even datum.
+    const base=(i:number)=>ys[i]/ry+(zs[i]-s.low)*place.lift+clamp(pixelsAcross*.015,2,10)*Math.sin(f.tilt);
+    ctx.fillStyle=gold?'#504937':'#23464b';ctx.strokeStyle=gold?'#a4936266':'#81aca277';ctx.lineWidth=.65;
+    for(const edge of edges){
+      ctx.beginPath();ctx.moveTo(xs[edge[0]]/rx,base(edge[0]));
+      for(const i of edge)ctx.lineTo(xs[i]/rx,ys[i]/ry);
+      const end=edge[edge.length-1];ctx.lineTo(xs[end]/rx,base(end));ctx.closePath();ctx.fill();ctx.stroke();
+    }
+  }
+  const altScale=31/Math.max(1,s.high-s.low),interval=s.interval;
+  const {pixels}=raster;
+  function triangle(a:number,b:number,c:number){
+    const ax=xs[a],ay=ys[a],bx=xs[b],by=ys[b],cx=xs[c],cy=ys[c];
+    const ux=bx-ax,uy=by-ay,vx=cx-ax,vy=cy-ay,det=ux*vy-vx*uy;
+    if(Math.abs(det)<.00001)return;
+    const minY=Math.max(0,Math.ceil(Math.min(ay,by,cy)-.5)),maxY=Math.min(rh-1,Math.floor(Math.max(ay,by,cy)-.5));
+    if(minY>maxY||Math.max(ax,bx,cx)<0||Math.min(ax,bx,cx)>rw)return;
+    const za=zs[a],la=ls[a],zb=zs[b]-za,zc=zs[c]-za,lb=ls[b]-la,lc=ls[c]-la;
+    const zdx=(zb*vy-zc*uy)/det,zdy=(zc*ux-zb*vx)/det;
+    const ldx=(lb*vy-lc*uy)/det,ldy=(lc*ux-lb*vx)/det;
+    // Signed distances to the actual metre contour, in display pixels.
+    const lineWidth=Math.min(interval*.23,Math.max(.000001,Math.hypot(zdx,zdy)*dpi*.95));
+    for(let y=minY;y<=maxY;y++){
+      const py=y+.5;
+      let left=Infinity,right=-Infinity;
+      if((ay<=py&&by>py)||(by<=py&&ay>py)){const ix=ax+(py-ay)*ux/uy;left=right=ix}
+      if((by<=py&&cy>py)||(cy<=py&&by>py)){const ix=bx+(py-by)*(cx-bx)/(cy-by);left=Math.min(left,ix);right=Math.max(right,ix)}
+      if((cy<=py&&ay>py)||(ay<=py&&cy>py)){const ix=ax+(py-ay)*vx/vy;left=Math.min(left,ix);right=Math.max(right,ix)}
+      const x0=Math.max(0,Math.ceil(left-.5)),x1=Math.min(rw-1,Math.floor(right-.5));
+      if(x0>x1)continue;
+      let z=za+zdx*(x0+.5-ax)+zdy*(py-ay),light=la+ldx*(x0+.5-ax)+ldy*(py-ay);
+      let offset=y*rw+x0;
+      for(let x=x0;x<=x1;x++,offset++,z+=zdx,light+=ldx){
+        let coverage=0;
+        if(contours&&lineWidth>.000001){
+          const level=Math.round(z/interval),distance=Math.abs(z-level*interval);
+          if(distance<lineWidth)coverage=Math.round((1-distance/lineWidth)*(level%5===0?4:2));
         }
+        const height=clamp(Math.round((z-s.low)*altScale),0,31),shade=clamp(Math.round(light),0,63);
+        pixels[offset]=material[coverage*2048+height*64+shade];
       }
     }
   }
-  return (lat:number,lng:number)=>project(lat,lng,heightAt(lat,lng));
+  const forwardRows=Math.cos(f.turn)>=0,forwardCols=Math.sin(f.turn)>=0;
+  for(let r=0;r<n-1;r++)for(let c=0;c<n-1;c++){
+    const row=forwardRows?r:n-2-r,col=forwardCols?c:n-2-c,i=row*n+col;
+    triangle(i,i+1,i+n);triangle(i+1,i+n+1,i+n);
+  }
+  raster.context.putImageData(raster.image,0,0);
+  ctx.drawImage(raster.canvas,0,0,w,h);
+}
+
+export function drawMap(ctx: CanvasRenderingContext2D,w:number,h:number,f:Frame,g:Grid|null,land:Land,gold:boolean,contours:boolean,relief:number):Projector {
+  const scale=w/f.span,cos=Math.cos(f.lat*rad),sn=Math.sin(f.turn),cs=Math.cos(f.turn);
+  const tilt=Math.cos(f.tilt),rise=Math.sin(f.tilt),surface=g?prepare(g):null;
+  const lift=surface?scale/111320*surface.exaggeration*relief*rise:0;
+  const low=surface?.low??0,px=w*.5,py=h*.52;
+  const place={xlng:cs*cos*scale,xlat:sn*scale,ylng:sn*cos*scale*tilt,ylat:-cs*scale*tilt,lift,cx:px,cy:py};
+  function project(lat:number,lng:number,elevation=low):Pixel {
+    return [px+(lng-f.lng)*place.xlng+(lat-f.lat)*place.xlat,py+(lng-f.lng)*place.ylng+(lat-f.lat)*place.ylat-(elevation-low)*lift];
+  }
+  function invert(x:number,y:number,alt:number){
+    const u=(x-px)/scale,v=(y-py+(alt-low)*lift)/(tilt*scale);
+    return {lat:f.lat+u*sn-v*cs,lng:f.lng+(u*cs+v*sn)/cos};
+  }
+  ctx.fillStyle=gold?'#111916':'#0b171c';ctx.fillRect(0,0,w,h);
+  ctx.lineWidth=.65;ctx.strokeStyle=gold?'#344137':'#26383e';ctx.beginPath();
+  const spacing=niceInterval(f.span/7),radius=f.span*(2+h/w)/Math.max(.1,tilt);
+  const lonStep=spacing/cos;
+  for(let lng=Math.floor((f.lng-radius/cos)/lonStep)*lonStep;lng<=f.lng+radius/cos;lng+=lonStep){
+    ctx.moveTo(...project(f.lat-radius,lng));ctx.lineTo(...project(f.lat+radius,lng));
+  }
+  for(let lat=Math.floor((f.lat-radius)/spacing)*spacing;lat<=f.lat+radius;lat+=spacing){
+    ctx.moveTo(...project(lat,f.lng-radius/cos));ctx.lineTo(...project(lat,f.lng+radius/cos));
+  }
+  ctx.stroke();
+  if(f.span>2)for(const ring of land){
+    ctx.beginPath();ring.forEach(([lng,lat],i)=>{const [x,y]=project(lat,lng);if(i)ctx.lineTo(x,y);else ctx.moveTo(x,y)});
+    ctx.closePath();ctx.fillStyle='#192e35';ctx.fill();ctx.strokeStyle='#4b676b';ctx.lineWidth=.7;ctx.stroke();
+  }
+  if(g&&surface)drawGround(ctx,w,h,f,g,surface,project,place,gold,contours);
+  const projector=((lat:number,lng:number)=>project(lat,lng,g?sampleGround(g,lat,lng)??low:low)) as Projector;
+  projector.pick=(x,y)=>{
+    if(!g||!surface||x<0||y<0||x>w||y>h)return null;
+    // Descend from the camera along the viewing ray, so the first crossing is the visible hillside.
+    const top=surface.high+1,bottom=low-1,start=invert(x,y,top),end=invert(x,y,bottom);
+    const cells=Math.max(Math.abs(start.lng-end.lng)/(g.e-g.w),Math.abs(start.lat-end.lat)/(g.n-g.s))*(g.size-1);
+    const steps=Math.max(8,Math.min(g.size*4,Math.ceil(cells*3))),stride=(top-bottom)/steps;
+    let above=top;
+    for(let i=0;i<=steps;i++){
+      const altitude=top-i*stride,p=invert(x,y,altitude),elevation=sampleGround(g,p.lat,p.lng);
+      if(elevation!==null&&altitude<=elevation){
+        let lo=altitude,hi=above;
+        for(let j=0;j<16;j++){
+          const mid=(lo+hi)/2,hit=invert(x,y,mid),ground=sampleGround(g,hit.lat,hit.lng);
+          if(ground!==null&&mid<=ground)lo=mid;else hi=mid;
+        }
+        const hit=invert(x,y,lo),height=sampleGround(g,hit.lat,hit.lng);
+        // A ray entering the vertical cut edge below the surface is outside the selectable top.
+        if(height===null||Math.abs(height-lo)>.1)return null;
+        return {...hit,elevation:height};
+      }
+      above=altitude;
+    }
+    return null;
+  };
+  return projector;
 }

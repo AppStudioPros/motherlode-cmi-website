@@ -1,0 +1,27 @@
+.panel { color: #e6eeea; margin: 14px 0 16px; }
+.categories { display: flex; flex-wrap: wrap; gap: 5px 14px; border-bottom: 1px solid #3a4745; }
+.categories button { min-height: 40px; position: relative; border: 0; background: transparent; padding: 6px 1px; color: #b5c3bb; font: inherit; font-size: 13px; font-weight: 650; cursor: pointer; }
+.categories button[aria-pressed=true] { color: var(--atlas-accent); }
+.categories button[aria-pressed=true]::after { content: ''; position: absolute; height: 2px; left: 0; right: 0; bottom: -1px; background: var(--atlas-accent); }
+.body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); gap: 16px; align-items: start; padding-top: 12px; }
+.fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: 5px; }
+.fields button { display: grid; grid-template-rows: auto auto; min-width: 0; align-content: center; gap: 3px; padding: 9px 10px; text-align: left; border: 1px solid #394845; border-radius: 4px; background: #10191c; color: inherit; cursor: pointer; font-family: inherit; }
+.fields button:hover { border-color: #7e9286; }
+.fields button[aria-pressed=true] { background: color-mix(in srgb, var(--atlas-accent) 9%, #10191c); border-color: color-mix(in srgb, var(--atlas-accent) 75%, #45534e); }
+.fieldLabel, .fieldValue { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.fieldLabel { color: #c3cec6; font-size: 11px; }
+.fieldValue { font-size: 13px; font-weight: 650; line-height: 1.35; }
+.bar { display: block; height: 2px; width: 100%; margin-top: 3px; background: #35403e; }
+.bar i { display: block; height: 100%; background: var(--atlas-accent); opacity: .8; }
+.detail { min-width: 0; }
+.reading { border-left: 2px solid var(--atlas-accent); padding: 5px 0 5px 15px; }
+.readingLabel { font-size: 11px; font-weight: 650; color: #b4c4bf; }
+.readingValue { display: block; color: #f0f3e7; font-size: clamp(16px, 1.35vw, 20px); line-height: 1.32; margin: 5px 0; overflow-wrap: anywhere; }
+.reading p { color: #d3ded7; font-size: 13px; line-height: 1.5; margin: 6px 0; }
+.source { margin-top: 10px; color: #a7b9b0; font-size: 11px; }
+@media (max-width: 680px) {
+  .body { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .fields { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .fields button { min-height: 46px; }
+  .categories { gap: 3px 12px; }
+}
