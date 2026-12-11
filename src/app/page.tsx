@@ -1,3 +1,4 @@
+import HomeAtlas from '@/components/atlas/HomeAtlas';
 import { Reveal } from "@/components/Reveal";
 import { MobileNav } from "@/components/MobileNav";
 import { CommodityTicker } from "@/components/CommodityTicker";
@@ -43,6 +44,7 @@ export default function Home() {
           }}
         />
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-ink/60 pointer-events-none"></div>
+        <div className="cmi-atlas-hero"><HomeAtlas /></div>
       </section>
 
       {/* Quantified Savings strip */}

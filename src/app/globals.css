@@ -216,3 +216,6 @@ main {
   -webkit-text-fill-color: transparent;
   animation: goldShimmer 12s linear infinite;
 }
+
+.cmi-atlas-hero { position:absolute;right:5%;bottom:8%;width:clamp(270px,28vw,380px) }
+@media(max-width:850px){.cmi-atlas-hero{position:relative;right:auto;bottom:auto;width:min(380px,calc(100% - 32px));margin:16px auto 24px}}

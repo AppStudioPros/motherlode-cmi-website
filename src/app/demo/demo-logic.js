@@ -1,104 +1,13 @@
-// This file is the original demo's JS logic — loaded into a useEffect by DemoClient.tsx
-// ============================================================
-// MAP SETUP
-// ============================================================
-const MAPTILER_KEY = '0BmtzeAwpwMygWvhmjdq';
-const map = L.map('map', {
-  center: [39.85, -105.52],
-  zoom: 10,
-  zoomControl: true,
-});
-
-if (MAPTILER_KEY) {
-  L.tileLayer(`https://api.maptiler.com/maps/streets-v2-dark/{z}/{x}/{y}.png?key=${MAPTILER_KEY}`, {
-    tileSize: 512,
-    zoomOffset: -1,
-    minZoom: 1,
-    attribution: '\u00A9 MapTiler \u00A9 OpenStreetMap contributors',
-    crossOrigin: true,
-  }).addTo(map);
-} else {
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-    attribution: '\u00A9 OpenStreetMap contributors \u00A9 CARTO',
-    subdomains: 'abcd',
-    maxZoom: 19,
-  }).addTo(map);
-}
-
-let mines = [];
+// The React atlas supplies the selected demo record and hosts the completed scan map.
+export default function installDemo(mines, onComplete, onClear, setMapCollapsed) {
 let activeMine = null;
 let scanning = false;
-
 const dataSection = document.getElementById('dataSection');
-const mapWrap = document.getElementById('mapWrap');
-const mapToggleBtn = document.getElementById('mapToggleBtn');
-
-// Map toggle
-function setMapCollapsed(collapsed) {
-  if (collapsed) {
-    mapWrap.classList.add('collapsed');
-    mapToggleBtn.textContent = 'Expand Map';
-  } else {
-    mapWrap.classList.remove('collapsed');
-    mapToggleBtn.textContent = 'Collapse Map';
-    setTimeout(() => map.invalidateSize(), 550);
-  }
-}
-mapToggleBtn.addEventListener('click', () => {
-  setMapCollapsed(!mapWrap.classList.contains('collapsed'));
-});
-
-async function loadMines() {
-  const res = await fetch('/api/mines');
-  mines = await res.json();
-  renderPins();
-  // Deep-link: if the URL has #site=<id>, auto-select that site after pins render.
-  // Used for the 'Share this report' feature so a forwarded URL lands on a specific site.
-  try {
-    const hashMatch = window.location.hash.match(/site=([a-z0-9-]+)/i);
-    if (hashMatch) {
-      const target = mines.find(m => m.id === hashMatch[1].toLowerCase());
-      if (target) {
-        // Small delay so the map has a chance to finish its first paint before scrolling.
-        setTimeout(() => {
-          selectMine(target);
-          map.setView([target.lat, target.lng], 12);
-        }, 600);
-      }
-    }
-  } catch (e) {
-    console.warn('[demo] deep-link parse failed', e);
-  }
-}
-
-function pinColor(score) {
-  if (score >= 80) return '#4ade80';
-  if (score >= 60) return '#ffb547';
-  return '#64748b';
-}
-
-function renderPins() {
-  mines.forEach(mine => {
-    const color = pinColor(mine.redig_potential_score);
-    const icon = L.divIcon({
-      className: 'pin',
-      html: `<div style="width:18px;height:18px;border-radius:50%;background:${color};border:2px solid #fff;box-shadow:0 0 8px ${color};cursor:pointer;"></div>`,
-      iconSize: [22, 22],
-      iconAnchor: [11, 11],
-    });
-    const marker = L.marker([mine.lat, mine.lng], { icon }).addTo(map);
-    marker.bindTooltip(`${mine.name}<br/><small>Score ${mine.redig_potential_score}</small>`, {
-      direction: 'top',
-      offset: [0, -8],
-    });
-    marker.on('click', () => selectMine(mine));
-  });
-}
-
-// ============================================================
 // MINE SELECTION
 // ============================================================
 function selectMine(mine) {
+  if (scanning) return;
+  onClear();
   activeMine = mine;
   renderMineData(mine);
   dataSection.classList.add('active');
@@ -286,6 +195,7 @@ function renderMineData(mine) {
     <div class="comparison-panel" id="comparisonPanel"></div>
 
     <!-- ACI Bot chat -->
+    <div id="site-atlas-result"></div>
     <div class="chat-block" id="chatBlock">
       <div class="chat-header chat-header-spotlight">
         <span class="chat-pulse chat-pulse-live" aria-hidden="true"></span>
@@ -356,6 +266,8 @@ function renderMineData(mine) {
 // CLEAR / RESTART
 // ============================================================
 function clearAll() {
+  if (scanning) return;
+  onClear();
   activeMine = null;
   dataSection.innerHTML = '';
   dataSection.classList.remove('active');
@@ -623,9 +535,10 @@ function handleScanEvent(evt) {
     hideWorkingIndicator();
     // Reveal the post-scan actions block (Share + Compare with...) now that the scan is complete.
     revealPostScanActions();
+    onComplete(activeMine.id);
     const chat = document.getElementById('chatBlock');
     chat.classList.add('show');
-    setTimeout(() => chat.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 400);
+    document.getElementById('site-atlas-result')?.scrollIntoView({ block: 'start' });
     addBotMsg(`I have the data on **${activeMine.name}** loaded. What do you want to know about this site?`);
 
     // First-appearance input glow, draws the eye to where to actually type.
@@ -779,5 +692,8 @@ function addBotMsg(text) {
 // ============================================================
 // INIT
 // ============================================================
-loadMines();
-/* file ends */
+const linked = new URLSearchParams(location.hash.slice(1)).get('site');
+const open = id => { const mine = mines.find(m => m.id === id); if (mine) selectMine(mine); };
+if (linked) open(linked);
+return {open};
+}
