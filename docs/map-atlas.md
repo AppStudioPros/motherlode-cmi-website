@@ -1,6 +1,6 @@
 # MotherLode terrain atlas
 
-The homepage card opens the existing demo. The canvas keeps the featured record in view during its orbit. Reduced-motion mode uses a still view. The grade or recommendation buttons filter both visible markers and the record selector. Choose a record and use **Explore in 3D** to inspect local ground relief. **Back to overview** restores the prior selection, filter, and camera frame. The compass switches dragging between pan and orbit in 3D. A two-finger pinch or the zoom buttons change scale.
+The homepage card opens the existing demo. The canvas keeps the featured record in view during its orbit. Reduced-motion mode uses a still view. The grade or recommendation buttons filter both visible markers and the record selector. Choose a mine and use **Scan this mine**. Its screening metrics appear beside the picker before the same map flies into local terrain. Selecting a metric opens its exact evidence field. **Back to overview** restores the prior selection, filter, and camera frame. The compass switches dragging between pan and orbit in 3D. A two-finger pinch or the zoom buttons change scale.
 
 ## Elevation and coordinates
 
@@ -12,10 +12,12 @@ Run `python scripts/build-atlas-terrain.py` from an environment with Python 3, P
 
 ## Mine records and scan integration
 
-The atlas reads the same twelve representative Colorado mine records as the scanner (`src/app/demo/_data/mines-seed.json`). Lamartine follows the scanner record throughout. Predicted bycatch and estimated remaining grades describe demo records. The record inspector exposes the available mineral estimates, geology, workings, and conditions. Every field retains its demo-record units and context. **Open site scan** selects the same record in the existing scan workflow. A completed scan shows its local terrain before the existing chat.
+The atlas and scanner both read the twelve representative Colorado records in `src/app/demo/_data/mines-seed.json`. Choose a mine and use **Scan this mine** to review its estimated tailings, mineral prediction or remaining-grade estimate, and assigned reactivation score. The camera moves from the marker into the same local terrain. Metric selections open the corresponding stored evidence field. The initial result uses the bundled record and terrain, with no external service call.
+
+After the result, the mine dossier provides optional source review, side-by-side comparison, and site-scoped ACI chat. The eight review themes inherited from the original CMI demo expose record excerpts and identify sources for follow-up. Choosing **Generate site briefing** streams the selected themes and an opportunity assessment through the existing scan API. The service uses the configured synthesis provider when available, and otherwise returns a record-based assessment. Economic diligence identifies missing test and cost inputs. Comparison and sharing work without synthesis credentials. Share links reopen the selected 3D result, including support for the legacy `#site=<id>` format. Changing the active result clears the previous dossier and cancels outstanding client requests.
 
 ## Inspecting terrain and records
 
-A marker opens the corresponding record evidence in 2D and 3D. A small leader line connects crowded markers to their exact map positions. The compact map readout and full record inspector share the selected evidence category and field. Grade and recommendation filters apply to the markers and record picker.
+A marker in the picker selects a mine for screening. A marker in the local view opens the corresponding record evidence. A small leader line connects crowded markers to their exact map positions. The compact map readout and full record inspector share the selected evidence category and field. Grade and recommendation filters apply to the markers and record picker.
 
 Click or tap ground relief to sample its interpolated elevation. **Measure A–B** collects two ground points and draws a distance and elevation profile with a movable cursor. Keyboard users can focus the terrain, move the crosshair with the arrow keys, and press Enter to sample. Map sections measure surface relief only. The profile does not infer a subsurface deposit or well path.

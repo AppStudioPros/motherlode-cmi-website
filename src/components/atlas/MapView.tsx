@@ -8,14 +8,14 @@ import css from './atlas.module.css';
 
 type Props={ config:AtlasConfig; sites:Site[]; area:Site[]; focus?:Site; selected?:Site;
   band:string; scope:string; miniature?:boolean; labels?:boolean; contours?:boolean; evidence?:boolean;
-  individual?:boolean; measuring?:boolean; probe?:GroundPoint|null; section?:Section|null; cursor?:number;
+  screening?:boolean; individual?:boolean; measuring?:boolean; probe?:GroundPoint|null; section?:Section|null; cursor?:number;
   onSample?:(point:GroundPoint,grid:Grid)=>void;
   tilted?:boolean; onPick?:(id:string)=>void; onGroup?:(name:string)=>void; };
 type CameraChange={start:Frame;end:Frame;since:number;anchor:Site};
 function lerp(a:number,b:number,t:number){return a+(b-a)*t}
 export default function MapView(props:Props) {
   const box=useRef<HTMLDivElement>(null), canvas=useRef<HTMLCanvasElement>(null), marks=useRef<HTMLDivElement>(null);
-  const api=useRef<{refresh:()=>void;zoom:(by:number)=>void;sampleSite:(site:Site)=>void;fit:()=>void;startView:()=>void}|null>(null);
+  const api=useRef<{refresh:()=>void;zoom:(by:number)=>void;reveal:()=>void;sampleSite:(site:Site)=>void;fit:()=>void;startView:()=>void}|null>(null);
   const latest=useRef(props); latest.current=props;
   const [orbit,setOrbit]=useState(false),orbitRef=useRef(false),[error,setError]=useState(false);
   const previous=useRef<{scope:string;frame:Frame}|null>(null);
@@ -44,7 +44,7 @@ export default function MapView(props:Props) {
     function invalidate(){if(!dead&&!raf&&(visible||!latest.current.miniature)&&!document.hidden)raf=requestAnimationFrame(paint)}
     function measure(){const b=el.getBoundingClientRect();w=Math.max(b.width,1);h=Math.max(b.height,1);
       const d=Math.min(2,window.devicePixelRatio||1);cv.width=Math.round(w*d);cv.height=Math.round(h*d);
-      ctx!.setTransform(d,0,0,d,0,0);current=home();flight=undefined;invalidate()}
+      ctx!.setTransform(d,0,0,d,0,0);if(!current)current=home();invalidate()}
     function startView(){
       const p=latest.current, k=p.focus?.id||p.scope||(p.config.kind==='mine'?'overview':'national');
       if(!w||!p.area.length)return;
@@ -147,7 +147,12 @@ export default function MapView(props:Props) {
     function blur(){keyboard=null;invalidate()}
     cv.addEventListener('keydown',keyDown);cv.addEventListener('blur',blur);
     function visibility(){stamp=0;invalidate()}
-    api.current={refresh:invalidate,startView,zoom,sampleSite:site=>{
+    function reveal(){
+      const p=latest.current;if(!p.selected||p.focus||!projection)return;
+      const [x,y]=projection(p.selected.lat,p.selected.lng);
+      if(x<12||x>w-12||y<12||y>h-12){current=home();flight=undefined;invalidate()}
+    }
+    api.current={refresh:invalidate,startView,zoom,reveal,sampleSite:site=>{
       if(!g)return;const elevation=sampleGround(g,site.lat,site.lng);
       if(elevation!==null)latest.current.onSample?.({lat:site.lat,lng:site.lng,elevation},g)
     },fit:()=>{current=home();flight=undefined;invalidate()}};
@@ -159,10 +164,11 @@ export default function MapView(props:Props) {
       el.removeEventListener('pointerdown',down);el.removeEventListener('pointermove',move);el.removeEventListener('pointerup',up);el.removeEventListener('pointercancel',up)}
   },[]);
   useEffect(()=>{api.current?.startView()},[focus?.id,scope,props.tilted]);
+  useEffect(()=>{api.current?.reveal()},[selected?.id]);
   useEffect(()=>{api.current?.refresh()},[props.band,props.labels,props.contours,props.evidence,selected?.id,area,props.probe,props.section,props.cursor,props.measuring]);
-  return <div ref={box} className={miniature?css.miniScene:css.scene} aria-label={miniature?undefined:config.name+' interactive map'}>
-    <canvas ref={canvas} aria-hidden={miniature||isNational||undefined} tabIndex={miniature||isNational?undefined:0}
-      aria-label={miniature||isNational?undefined:'Surface sampler. Use arrow keys to position the crosshair and Enter to sample.'}/>
+  return <div ref={box} data-journey-scene={miniature?undefined:true} className={miniature?css.miniScene:css.scene} aria-label={miniature?undefined:config.name+' interactive map'}>
+    <canvas ref={canvas} aria-hidden={miniature||isNational||undefined} tabIndex={miniature||isNational||!props.onSample?undefined:0}
+      aria-label={miniature||isNational||!props.onSample?undefined:'Surface sampler. Use arrow keys to position the crosshair and Enter to sample.'}/>
     <div ref={marks} className={css.markers}>{items.map(s=>{
       const matches=!props.band||(grouped?area.some(r=>r.group===s.group&&r.band===props.band):s.band===props.band);
       if(!matches&&s.id!==focus?.id)return null;
@@ -171,7 +177,7 @@ export default function MapView(props:Props) {
       const style={'--pin':color} as CSSProperties;
       return miniature?<span key={s.id} data-lat={s.lat} data-lng={s.lng} className={css.miniPin} style={style}><i/>{s.name}</span>:
         <button type="button" key={s.id} data-record-id={grouped?undefined:s.id} data-lat={s.lat} data-lng={s.lng} style={style}
-          className={css.pin} data-group={grouped||undefined} data-selected={selected?.id===s.id} data-dim={!matches}
+          className={css.pin} data-group={grouped||undefined} data-screening={props.screening&&selected?.id===s.id||undefined} data-selected={selected?.id===s.id} data-dim={!matches}
           aria-label={label+(grouped?' overview':', '+s.band+', score '+s.score)} onClick={()=>grouped?props.onGroup?.(s.group):props.measuring?api.current?.sampleSite(s):props.onPick?.(s.id)}>
           <i>{grouped?s.score:''}</i>{(props.labels||grouped||selected?.id===s.id)&&<span>{label}</span>}</button>
     })}</div>
