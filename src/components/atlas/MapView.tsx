@@ -112,6 +112,9 @@ export default function MapView(props:Props) {
       if(visible&&(flight||(p.miniature&&!motion.matches)))invalidate();
     }
     function manual(){if(!current)current=home();flight=undefined;return current}
+    const atlas=el.closest('[data-journey-stage]');
+    function pauseFlight(){flight=undefined}
+    atlas?.addEventListener('atlas-field-depth-open',pauseFlight);
     function zoom(by:number){const f=manual();f.span=Math.max(.018,Math.min(120,f.span*by));invalidate()}
     const drag=new Map<number,{x:number;y:number}>();
     function down(e:PointerEvent){if(latest.current.miniature||(e.target as HTMLElement).closest('button'))return;
@@ -160,7 +163,7 @@ export default function MapView(props:Props) {
     const seen=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;stamp=0;invalidate()});seen.observe(el);
     motion.addEventListener('change',visibility);document.addEventListener('visibilitychange',visibility);
     el.addEventListener('pointerdown',down);el.addEventListener('pointermove',move);el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
-    return ()=>{cv.removeEventListener('keydown',keyDown);cv.removeEventListener('blur',blur);dead=true;cancelAnimationFrame(raf);resize.disconnect();seen.disconnect();motion.removeEventListener('change',visibility);document.removeEventListener('visibilitychange',visibility);api.current=null;
+    return ()=>{atlas?.removeEventListener('atlas-field-depth-open',pauseFlight);cv.removeEventListener('keydown',keyDown);cv.removeEventListener('blur',blur);dead=true;cancelAnimationFrame(raf);resize.disconnect();seen.disconnect();motion.removeEventListener('change',visibility);document.removeEventListener('visibilitychange',visibility);api.current=null;
       el.removeEventListener('pointerdown',down);el.removeEventListener('pointermove',move);el.removeEventListener('pointerup',up);el.removeEventListener('pointercancel',up)}
   },[]);
   useEffect(()=>{api.current?.startView()},[focus?.id,scope,props.tilted]);

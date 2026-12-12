@@ -6,6 +6,7 @@ import JourneyPanel, {type JourneyMetric,type JourneyStage} from './JourneyPanel
 import {journeyFor} from './journey';
 import flow from './journey.module.css';
 import EvidencePanel from './EvidencePanel';
+import FieldDepth from './FieldDepth';
 import { evidenceFor } from './product';
 import TerrainSurvey, {buildSection,type GroundPoint,type Section} from './TerrainSurvey';
 import ui from './inspector.module.css';
@@ -139,6 +140,8 @@ export function Atlas({config,sites,initial,onScan,onResultChange,onMapChange}:P
       {focus&&!initial?<button onClick={back}>← Back to overview</button>:state.scope&&!initial?<button onClick={()=>change({...overview,band:state.band})}>← All basins</button>:null}</header>
     <div className={flow.layout}>
       <div className={flow.map} data-detail={!!focus}>
+      <FieldDepth site="cmi" caseName="Ute–Ulay millsite" context="Borehole UU-2 · Hinsdale County, Colorado"
+        disabled={stage==='assessing'||stage==='results'}/>
       {!initial&&<div className={css.filters} aria-label="Map filters"><button aria-pressed={!state.band} onClick={()=>change({band:''})}>Show all · {area.length}</button>
         {config.bands.map(b=><button key={b.name} style={{'--tone':b.color} as CSSProperties} aria-pressed={state.band===b.name}
           onClick={()=>change({band:state.band===b.name?'':b.name,...(selected&&selected.band!==b.name?{id:'',focus:false}:{})})}><i/>{b.name} · {area.filter(s=>s.band===b.name).length}</button>)}</div>}

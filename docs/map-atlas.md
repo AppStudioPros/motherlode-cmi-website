@@ -21,3 +21,9 @@ After the result, the mine dossier provides optional source review, side-by-side
 A marker in the picker selects a mine for screening. A marker in the local view opens the corresponding record evidence. A small leader line connects crowded markers to their exact map positions. The compact map readout and full record inspector share the selected evidence category and field. Grade and recommendation filters apply to the markers and record picker.
 
 Click or tap ground relief to sample its interpolated elevation. **Measure A–B** collects two ground points and draws a distance and elevation profile with a movable cursor. Keyboard users can focus the terrain, move the crosshair with the arrow keys, and press Enter to sample. Map sections measure surface relief only. The profile does not infer a subsurface deposit or well path.
+
+## Ute–Ulay depth field case
+
+Select **Explore Depth** in the demo atlas for the Ute–Ulay millsite in Hinsdale County. This historical field case sits outside the twelve Front Range screening records. Its surface pin identifies the approximate mine and mill complex. The depth diagram shows three discrete environmental soil intervals from borehole UU-2, with a link to the original copper measurements in Table A1 of the [Colorado health consultation](https://www.atsdr.cdc.gov/HAC/pha/UteUlayWasteRockSite/Ute-UlayMillsiteTailingsandWasteRock_HC%28final%29_07-27-2015_508.pdf#page=50).
+
+The site serves the field case from `public/atlas/field-depth.html` at the same origin. The underlying atlas stays mounted in its original state and pauses any camera flight. The field case’s **Back to Surface**, the dialog’s close control, and Escape all restore the same screen position and focus to the launcher. New terrain, interval or source updates belong in the site-specific asset with its attribution.
