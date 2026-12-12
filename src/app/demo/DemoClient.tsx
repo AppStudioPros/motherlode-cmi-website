@@ -13,7 +13,6 @@ export function DemoClient() {
   const report = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    document.body.classList.add("demo-body-active");
     // Previously shared mine reports used a hash. Restore them to the same selected 3D result.
     const url = new URL(location.href);
     const oldSite = new URLSearchParams(url.hash.slice(1)).get("site");
@@ -24,9 +23,6 @@ export function DemoClient() {
       history.replaceState(history.state, "", url);
       window.dispatchEvent(new PopStateEvent("popstate"));
     }
-    return () => {
-      document.body.classList.remove("demo-body-active");
-    };
   }, []);
 
   const onResult = useCallback((id: string | null) => {
@@ -43,16 +39,7 @@ export function DemoClient() {
   const mine = result ? getMine(result) : null;
 
   return (
-    <>
-      <header className="topbar">
-        <div className="brand">
-          <a className="brand-name" href="/">
-            MotherLode CMI
-          </a>
-          <span className="brand-sub">Colorado Front Range</span>
-        </div>
-        <span className="badge">Investor demo</span>
-      </header>
+    <div className="cmi-demo-screen">
       <main className="container">
         <header className="cmi-intro">
           <p>Golden–Nederland corridor</p>
@@ -81,6 +68,6 @@ export function DemoClient() {
           </div>
         )}
       </main>
-    </>
+    </div>
   );
 }

@@ -1,17 +1,4 @@
-/* === Demo-only overrides: defeat the marketing layout's globals === */
-body.demo-body-active {
-  background: #0a0e1a !important;
-  color: #e8edf5 !important;
-  font-family: -apple-system, BlinkMacSystemFont, "Inter", "SF Pro Display", sans-serif !important;
-  font-size: 14px !important;
-}
-body.demo-body-active .ambient-bg { display: none !important; }
-/* Marketing layout uses Tailwind's text-text class; reset that for the demo */
-body.demo-body-active.min-h-full.text-text {
-  color: #e8edf5;
-}
-
-:root {
+.cmi-demo-screen {
   --bg: #0a0e1a;
   --bg-panel: #131826;
   --bg-elev: #1a2235;
@@ -29,8 +16,8 @@ body.demo-body-active.min-h-full.text-text {
   --blue: #60a5fa;
   --purple: #a78bfa;
 }
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html, body {
+.cmi-demo-screen :where(*) { box-sizing: border-box; }
+.cmi-demo-screen {
   background: var(--bg);
   color: var(--text);
   font-family: -apple-system, BlinkMacSystemFont, "Inter", "SF Pro Display", sans-serif;
@@ -1513,5 +1500,5 @@ html, body {
 .cmi-intro h1 {font-size:clamp(36px,6.2vw,78px);letter-spacing:-.05em;line-height:1;margin:0 0 12px}
 .cmi-intro div {max-width:62ch;font-size:clamp(15px,1.35vw,19px);color:var(--text);line-height:1.45}
 .cmi-intro small {display:block;margin:13px 0 0;color:var(--text-muted);font-size:12px}
-.cmi-dossier-anchor {scroll-margin-top:70px}
+.cmi-dossier-anchor {scroll-margin-top:108px}
 @media (max-width:640px){.cmi-intro{padding:6px 0 10px}}

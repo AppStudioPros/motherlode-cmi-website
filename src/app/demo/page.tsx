@@ -3,7 +3,7 @@ import { DemoClient } from "./DemoClient";
 
 export const metadata: Metadata = {
   title: "MotherLode CMI — Live Demo",
-  description: "MotherLode CMI live demonstration. Confidential.",
+  description: "Explore historical Colorado mine records and their supporting evidence in the public MotherLode CMI demo.",
   robots: { index: false, follow: false, noarchive: true, nosnippet: true },
 };
 
