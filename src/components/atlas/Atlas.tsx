@@ -140,14 +140,18 @@ export function Atlas({config,sites,initial,onScan,onResultChange,onMapChange}:P
       {focus&&!initial?<button onClick={back}>← Back to overview</button>:state.scope&&!initial?<button onClick={()=>change({...overview,band:state.band})}>← All basins</button>:null}</header>
     <div className={flow.layout}>
       <div className={flow.map} data-detail={!!focus}>
-      <FieldDepth selected={selected} site="cmi" caseName="Ute–Ulay millsite" context="Borehole UU-2 · Hinsdale County, Colorado"
-        disabled={stage==='assessing'||stage==='results'}/>
       {!initial&&<div className={css.filters} aria-label="Map filters"><button aria-pressed={!state.band} onClick={()=>change({band:''})}>Show all · {area.length}</button>
         {config.bands.map(b=><button key={b.name} style={{'--tone':b.color} as CSSProperties} aria-pressed={state.band===b.name}
           onClick={()=>change({band:state.band===b.name?'':b.name,...(selected&&selected.band!==b.name?{id:'',focus:false}:{})})}><i/>{b.name} · {area.filter(s=>s.band===b.name).length}</button>)}</div>}
       <div ref={mapZone} data-map-zone className={css.frame}><div className={css.toolbar}><span aria-live="polite">{focus?'Local terrain':!filtered.length?'No matching records':filtered.length+' '+(config.kind==='mine'?'mine sites':'demo wells')}</span>
         {national&&<div aria-label="National map markers">{['Basins','Wells'].map(label=><button type="button" key={label} aria-pressed={state.individual===(label==='Wells')} onClick={()=>change({individual:label==='Wells',id:''})}>{label}</button>)}</div>}
-        {focus&&<div>{['3D','2D'].map(mode=><button key={mode} aria-pressed={state.tilted===(mode==='3D')} onClick={()=>change({tilted:mode==='3D'})}>{mode}</button>)}</div>}</div>
+        {focus && (
+          <div role="group" aria-label="Result map controls">
+            {['3D','2D'].map(mode=><button key={mode} aria-pressed={state.tilted===(mode==='3D')} onClick={()=>change({tilted:mode==='3D'})}>{mode}</button>)}
+            <FieldDepth selected={focus} />
+          </div>
+        )}
+      </div>
       <div className={ui.stage} data-focused={!!focus}>
       <MapView config={config} sites={sites} area={initial?[initial]:area} selected={selected} focus={focus} band={state.band}
         scope={state.scope.toLowerCase().replaceAll(' ','-')} individual={state.individual} labels={labels} contours={contours} evidence={evidence}
