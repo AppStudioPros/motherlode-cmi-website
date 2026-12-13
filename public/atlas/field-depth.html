@@ -54,6 +54,8 @@
       .embedded .foot{margin-top:8px}
     }
 </style>
+<link rel="stylesheet" href="/atlas/mine-instruments.css">
+<script type="module" src="/atlas/mine-instruments.js"></script>
 </head>
 <body>
 <main><div class="frame">
@@ -61,6 +63,11 @@
   <div class="workspace">
     <section class="visual" aria-label="Interactive terrain and depth view">
       <div class="plot-head"><h2 class="plot-title" id="mode-label">Surface terrain</h2><button class="cta" id="depth-toggle" type="button">Explore Depth</button></div>
+      <div class="depth-views" id="depth-views" role="group" aria-label="Depth view" hidden>
+        <button type="button" id="view-samples" aria-pressed="true">Borehole samples</button>
+        <button type="button" id="view-instruments" aria-pressed="false">Pressure &amp; temperature</button>
+      </div>
+      <mine-instruments hidden></mine-instruments>
       <div class="plot"><canvas id="terrain-map" tabindex="0" aria-description="Drag or use the arrow keys to rotate the terrain." aria-label="Topographic terrain of the selected site">Site measurements and source records are available in the adjacent panel.</canvas></div>
       <div class="plot-foot"><span id="plot-foot-label">Copernicus GLO-30 · 30 m grid</span> <span>Drag to rotate</span><button type="button" class="quiet" id="reset-view">Reset view</button></div>
     </section>
@@ -397,13 +404,37 @@ function createDepthScene(canvas, initialData) {
     scene.setSelection(index);
   }
 
+  const workspace = document.querySelector(".workspace");
+  const instruments = document.querySelector("mine-instruments");
+  const instrumentButton = document.getElementById("view-instruments");
+  const sampleButton = document.getElementById("view-samples");
+  let instrumentView = false;
+
+  function setInstrumentView(enabled) {
+    instrumentView = enabled;
+    workspace.classList.toggle("show-instruments", enabled);
+    instruments.hidden = !enabled;
+    document.getElementById("site-title").textContent = enabled ? "Mine instrument records" : field.name;
+    document.getElementById("location").textContent = enabled
+      ? "Ute–Ulay, Colorado · Lucky Friday, Idaho"
+      : "Hinsdale County, Colorado";
+    document.getElementById("coordinates").hidden = enabled;
+    instrumentButton.setAttribute("aria-pressed", String(enabled));
+    sampleButton.setAttribute("aria-pressed", String(!enabled));
+    document.getElementById("mode-label").textContent = enabled ? "Instrument records" : "Depth section";
+  }
+  instrumentButton.addEventListener("click", () => setInstrumentView(true));
+  sampleButton.addEventListener("click", () => setInstrumentView(false));
+
   function showDepth(enabled) {
+    document.getElementById("depth-views").hidden = !enabled;
+    setInstrumentView(enabled && instrumentView);
     depth = enabled;
     document.getElementById("surface-panel").hidden = enabled;
     document.getElementById("depth-panel").hidden = !enabled;
     surfaceToDepth.textContent = enabled ? "Back to Surface" : "Explore Depth";
     const caption = document.getElementById("mode-label");
-    caption.textContent = enabled ? "Depth section" : "Surface terrain";
+    caption.textContent = enabled ? (instrumentView ? "Instrument records" : "Depth section") : "Surface terrain";
     document.getElementById("plot-foot-label").textContent = enabled ? field.depthCaption : "Copernicus GLO-30 · 30 m grid";
     canvas.setAttribute("aria-label", field.name + (enabled ? " terrain and depth schematic" : " terrain"));
     scene.setDepthMode(enabled);

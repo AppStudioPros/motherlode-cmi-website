@@ -63,10 +63,26 @@
   cursor: pointer;
 }
 .dialogBar button:hover { background: #293634; }
+.selection {
+  border-bottom: 1px solid #384845;
+  background: #182525;
+  color: #e4ede7;
+  font-size: 13px;
+  max-height: 36%;
+  overflow-y: auto;
+}
+.selection summary { padding: 10px 15px; cursor: pointer; font-weight: 600; }
+.selection summary:focus-visible { outline: 2px solid var(--atlas-accent); outline-offset: -3px; }
+.selectionBody { padding: 0 15px 10px; }
+.selectionBody dl { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 0; }
+.selectionBody dt { color: #b7c7c3; }
+.selectionBody dd { margin: 0; }
+.selectionBody p { margin: 8px 0 0; color: #c4d2cc; }
 .frame { display: block; flex: 1; width: 100%; min-height: 0; border: 0; }
 @media (max-width: 650px) {
   .dialog { width: 100vw; height: 100dvh; border: 0; border-radius: 0; }
   .case { padding: 10px; }
+  .selection summary { min-height: 44px; }
   .enter { min-height: 44px; padding-inline: 10px; }
   .dialogBar button { width: 44px; height: 44px; }
 }

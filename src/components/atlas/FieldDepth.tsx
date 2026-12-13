@@ -1,16 +1,18 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import type { Site } from './model';
 import css from './FieldDepth.module.css';
 
 type Props = {
   site: 'cmi' | 'reservoir';
+  selected?: Site;
   caseName: string;
   context: string;
   disabled?: boolean;
 };
 
-export default function FieldDepth({ site, caseName, context, disabled }: Props) {
+export default function FieldDepth({ site, caseName, context, disabled, selected }: Props) {
   const trigger = useRef<HTMLButtonElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const frame = useRef<HTMLIFrameElement>(null);
@@ -47,23 +49,36 @@ export default function FieldDepth({ site, caseName, context, disabled }: Props)
   return (
     <div className={css.case}>
       <div>
-        <small>Depth field case</small>
-        <strong>{caseName}</strong>
-        <span>{context}</span>
+        <small>{selected ? 'Selected mine' : 'Depth field case'}</small>
+        <strong>{selected?.name || caseName}</strong>
+        <span>{selected ? 'Depth references · Ute–Ulay and Lucky Friday' : context}</span>
       </div>
       <button ref={trigger} className={css.enter} data-field-depth-open type="button"
         aria-haspopup="dialog" disabled={disabled} onClick={open}>
         Explore Depth
       </button>
       <dialog ref={dialog} data-field-depth-dialog className={css.dialog}
-        aria-label={caseName + ' depth field case'} onClose={restoreSurface}>
+        aria-label="Mine depth references" onClose={restoreSurface}>
         <div className={css.inner}>
           <div className={css.dialogBar}>
-            <span>{caseName} · Depth field case</span>
+            <span>Mine depth references</span>
             <button type="button" aria-label="Close depth view" onClick={() => dialog.current?.close()}>×</button>
           </div>
+          {active && selected && (
+            <details className={css.selection}>
+              <summary>Selected mine · {selected.name}</summary>
+              <div className={css.selectionBody}>
+                <dl>
+                  {selected.facts.map(([name, value]) => (
+                    <div key={name}><dt>{name}</dt><dd>{value}</dd></div>
+                  ))}
+                </dl>
+                <p>This representative mine record has no depth-resolved pressure, stress or temperature log. The field cases below identify their own locations.</p>
+              </div>
+            </details>
+          )}
           {active && <iframe ref={frame} className={css.frame}
-            title={caseName + ' interactive depth records'}
+            title="Mine depth references and observations"
             src={'/atlas/field-depth.html?site=' + site + '&embed=1&mode=depth'} />}
         </div>
       </dialog>
