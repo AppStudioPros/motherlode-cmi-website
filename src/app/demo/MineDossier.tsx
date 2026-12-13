@@ -17,9 +17,9 @@ type ScanEvent = {
   value?: number;
 };
 const compareFields: [string, (m: Mine) => string][] = [
-  ["Reactivation score", (m) => m.redig_potential_score + " / 100"],
+  ["Reactivation score", (m) => m.redig_potential_score === null ? "Unscored" : m.redig_potential_score + " / 100"],
   ["Primary commodity", (m) => m.commodity_primary],
-  ["Secondary commodities", (m) => m.commodities_secondary.join(", ")],
+  ["Secondary commodities", (m) => m.commodities_secondary.join(", ") || "Unreported"],
   [
     "Predicted bycatch",
     (m) => m.critical_minerals_bycatch?.join("; ") || "Unreported",
@@ -28,6 +28,7 @@ const compareFields: [string, (m: Mine) => string][] = [
   [
     "Remaining grade estimate",
     (m) =>
+      m.estimated_remaining_grade_low === m.estimated_remaining_grade_high ? m.estimated_remaining_grade_low :
       m.estimated_remaining_grade_low +
       " to " +
       m.estimated_remaining_grade_high,
@@ -38,7 +39,7 @@ const compareFields: [string, (m: Mine) => string][] = [
   ["Mercury risk in record", (m) => m.mercury_risk],
   ["Claim description", (m) => m.claim_status],
   [
-    "Funding programs listed",
+    "Funding references · eligibility unverified",
     (m) => m.federal_funding_eligible?.join(" · ") || "Unreported",
   ],
 ];
@@ -214,7 +215,22 @@ export default function MineDossier({
           </button>
         )}
       </div>
-      {expanded && tab === "sources" && (
+      {expanded && tab === "sources" && mine.historical_review && (
+        <div className={styles.body}>
+          <h3>{mine.historical_review.name}</h3>
+          <p>{mine.historical_review.finding}</p>
+          <p>
+            <a href={mine.historical_review.sourceURL}>{mine.historical_review.sourceTitle}, p. {mine.historical_review.sourcePage}</a> ·{" "}
+            <a href={mine.historical_review.publicationURL}>USGS publication record</a>
+          </p>
+          <h4>What still needs verification</h4>
+          <ul>{mine.historical_review.unresolved.map(question => <li key={question}>{question}</li>)}</ul>
+          <p>{mine.historical_review.nextStep}</p>
+          <p>{mine.historical_review.mapNote} <a href={mine.historical_review.mapSourceURL}>View USGS plate 1</a></p>
+          <a href="/sample-report.pdf">Download the dated sample report (PDF)</a>
+        </div>
+      )}
+      {expanded && tab === "sources" && !mine.historical_review && (
         <div className={styles.body}>
           <h3>Review the mine record</h3>
           <p>
@@ -358,6 +374,7 @@ export default function MineDossier({
               Ask ACI
             </button>
           </form>
+          <p>AI chat uses Anthropic. Use public information only. <a href="/privacy">Privacy</a></p>
           {chatError && <p role="alert">{chatError}</p>}
         </div>
       )}

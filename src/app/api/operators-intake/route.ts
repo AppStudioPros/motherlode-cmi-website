@@ -111,7 +111,7 @@ export async function POST(request: NextRequest) {
             from: "MotherLode Intake <onboarding@resend.dev>",
             to: ["info@webdesignpros365.com"],
             reply_to: email,
-            subject: `[MotherLode Operator Intake] ${name}${row.entity ? " · " + row.entity : ""}${row.has_doe_award ? " · DOE-funded" : ""}`,
+            subject: `[MotherLode Operator Intake] ${name}${row.entity ? " · " + row.entity : ""}${row.has_doe_award ? " · public funding" : ""}`,
             html: buildEmail(row),
           }),
         });
@@ -124,7 +124,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json(
       {
         ok: true,
-        message: "Submission received. We respond within 5 business days.",
+        message: "Your screening inquiry has been saved.",
       },
       { status: 200 }
     );
@@ -157,7 +157,7 @@ function buildEmail(row: {
     <p><strong>Email:</strong> <a href="mailto:${escapeHtml(row.email)}">${escapeHtml(row.email)}</a></p>
     ${row.phone ? `<p><strong>Phone:</strong> <a href="tel:${escapeHtml(row.phone)}">${escapeHtml(row.phone)}</a></p>` : ""}
     ${row.site_location ? `<p><strong>Site location:</strong> ${escapeHtml(row.site_location)}</p>` : ""}
-    ${row.has_doe_award ? `<p><strong>Federal funding flag:</strong> Yes</p>` : ""}
+    ${row.has_doe_award ? `<p><strong>Public funding indicated:</strong> Yes</p>` : ""}
     ${row.funding_source ? `<p><strong>Funding source:</strong> ${escapeHtml(row.funding_source)}</p>` : ""}
     ${row.funding_award_id ? `<p><strong>Award ID:</strong> ${escapeHtml(row.funding_award_id)}</p>` : ""}
     ${row.message ? `<p><strong>Message:</strong></p><p>${escapeHtml(row.message).replace(/\n/g, "<br>")}</p>` : ""}

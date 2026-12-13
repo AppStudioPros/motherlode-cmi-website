@@ -21,9 +21,9 @@ function read(sites:Site[],config:AtlasConfig,initial?:Site):State{
   const scope=config.kind==='well'?(sites.find(r=>r.group===u.searchParams.get('basin'))?.group||(!individual&&s?.group)||''):'';
   return {scope,individual,id:s?.id||'',focus,band:config.bands.find(b=>b.name===u.searchParams.get('band'))?.name||'',tilted:focus||u.searchParams.get('tilt')==='1'};
 }
-export function HomeCard({config,sites}:{config:AtlasConfig;sites:Site[]}){
+export function HomeCard({config,sites,href = '/demo'}:{config:AtlasConfig;sites:Site[];href?:string}){
   const site=sites.find(s=>s.id===config.featured)!;
-  return <a href="/demo" className={css.card} style={{'--atlas-accent':config.accent} as CSSProperties} aria-label={config.caption+' — open the '+config.name+' demo'}>
+  return <a href={href} className={css.card} style={{'--atlas-accent':config.accent} as CSSProperties} aria-label={config.caption+' — open the '+config.name+' demo'}>
     <MapView config={config} sites={sites} area={[site]} focus={site} scope="" band="" miniature contours/>
     <div className={css.caption}><small>{config.kind==='mine'?'Colorado Front Range':'Smackover Formation · demo well'}</small><strong>{config.caption}</strong></div>
   </a>;
@@ -158,7 +158,7 @@ export function Atlas({config,sites,initial,onScan,onResultChange,onMapChange}:P
         measuring={measuring} section={section} cursor={cursor} probe={probe} onSample={focus?sample:undefined} screening={stage==='assessing'}
         tilted={state.tilted} onPick={select} onGroup={scope=>change({scope,id:'',focus:false,tilted:false},true)}/>
       {focus&&panel&&selected&&group&&item&&<section className={ui.inspector} aria-label="Map evidence">
-        <div className={ui.inspectTitle}><strong>{selected.name}</strong><span>{selected.band} · {selected.score}/100</span>
+        <div className={ui.inspectTitle}><strong>{selected.name}</strong><span>{selected.score === null ? 'Unscored' : selected.band + ' · ' + selected.score + '/100'}</span>
         <button type="button" aria-label="Close map evidence" onClick={()=>setPanel(false)}>×</button></div>
         <div className={ui.choices}>{groups.map(g=><button type="button" key={g.id} aria-pressed={group.id===g.id} onClick={()=>{setGroupId(g.id);setItemId('')}}>{g.label}</button>)}</div>
         <div className={ui.inspectValue} aria-live="polite"><b>{item.label}</b><strong>{item.value}</strong>
@@ -185,10 +185,11 @@ export function Atlas({config,sites,initial,onScan,onResultChange,onMapChange}:P
       </div></details>
       </aside>
       {focus&&selected&&<article className={css.record+' '+flow.record} tabIndex={-1} ref={detail}><div className={css.recordHead}><div><small>{selected.place} · {selected.band}</small><h3>{selected.name}</h3></div>
-        <div className={css.score}><b>{selected.score}</b> / 100<small>{config.unit}</small></div></div>
+        {selected.score !== null && <div className={css.score}><b>{selected.score}</b> / 100<small>{config.unit}</small></div>}</div>
         <div className={css.facts}>{selected.facts.map(([k,v])=><div key={k}><small>{k}</small><strong>{v}</strong></div>)}</div>
         <div className={css.links}>
           {onScan&&!initial&&<button onClick={()=>onScan(selected.id)}>Open mine dossier →</button>}
+          {selected.source&&<><a href={selected.source.href}>{selected.source.label} ↗</a><a href={selected.source.sample}>Download sample report (PDF)</a></>}
           {selected.report&&!initial&&<a href={selected.report}>Full well report →</a>}</div>
         <EvidencePanel key={selected.id} site={selected} groups={groups} activeGroup={group?.id} activeItem={item?.id}
           onGroupChange={setGroupId} onItemChange={setItemId}/>

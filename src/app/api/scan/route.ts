@@ -14,6 +14,9 @@ async function opportunity(
   excerpts: string[],
   signal: AbortSignal,
 ) {
+  if (mine.historical_review) {
+    return { title: "Historical source review", body: mine.historical_review.finding + " " + mine.historical_review.nextStep };
+  }
   const fallback =
     mine.name +
     " has a recorded tailings estimate of " +
@@ -153,8 +156,9 @@ export async function POST(request: Request) {
           type: "result",
           block: "roi",
           title: "Economic diligence",
-          body:
-            "The recorded processing option is " +
+          body: mine.historical_review
+            ? "Economic value is unresolved. A current material inventory, representative assays, recovery tests and cost estimates would be needed."
+            : "The recorded processing option is " +
             mine.modern_recovery_method +
             ". A site-specific return requires verified tonnage and assay grades, measured recovery, capital and operating costs, product pricing and a remediation estimate.",
         });

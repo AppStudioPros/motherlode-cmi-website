@@ -9,9 +9,9 @@ interface Msg {
 
 const SUGGESTIONS = [
   "What is MotherLode CMI?",
-  "How does the scoring work?",
+  "Which site has published measurements?",
   "Who is this platform for?",
-  "How do I get access?",
+  "How do I discuss a screening pilot?",
 ];
 
 export function ACIBot() {
@@ -19,7 +19,7 @@ export function ACIBot() {
   const [msgs, setMsgs] = useState<Msg[]>([
     {
       role: "bot",
-      text: "Hi, I'm ACI Bot — the MotherLode CMI assistant. I can answer questions about the platform, the data, and how to get access. What would you like to know?",
+      text: "I can help you explore the Colorado mine records, find the Ute–Ulay measurements, or ask about a screening pilot.",
     },
   ]);
   const [input, setInput] = useState("");
@@ -56,7 +56,8 @@ export function ACIBot() {
       {/* Floating button */}
       <button
         onClick={() => setOpen((o) => !o)}
-        aria-label="Open ACI Bot"
+        aria-label={open ? "Close ACI Bot" : "Open ACI Bot"}
+        aria-expanded={open}
         className="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full flex items-center justify-center shadow-2xl transition-all duration-200 hover:scale-105"
         style={{ background: "linear-gradient(135deg, #F8AB20, #c87d10)" }}
       >
@@ -76,8 +77,8 @@ export function ACIBot() {
         <div
           className="fixed bottom-24 right-6 z-50 flex flex-col rounded-2xl overflow-hidden shadow-2xl"
           style={{
-            width: "340px",
-            maxHeight: "520px",
+            width: "min(340px, calc(100vw - 3rem))",
+            maxHeight: "min(520px, calc(100dvh - 7rem))",
             background: "#0d1117",
             border: "1px solid rgba(248,171,32,0.25)",
           }}
@@ -90,10 +91,6 @@ export function ACIBot() {
             <div>
               <div className="text-sm font-semibold text-white">ACI Bot</div>
               <div className="text-[10px] text-gold/70">MotherLode CMI Assistant</div>
-            </div>
-            <div className="ml-auto flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
-              <span className="text-[10px] text-white/40">online</span>
             </div>
           </div>
 
@@ -144,17 +141,20 @@ export function ACIBot() {
 
           {/* Input */}
           <div className="px-4 pb-4 pt-2 border-t border-white/10">
+            <p className="pb-2 text-xs text-white/65">AI chat uses Anthropic. Use public information only. <a className="underline" href="/privacy">Privacy</a></p>
             <div className="flex gap-2">
               <input
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(); } }}
+                aria-label="Question about MotherLode CMI"
                 placeholder="Ask about the platform..."
-                className="flex-1 rounded-lg px-3 py-2 text-sm outline-none"
+                className="min-w-0 flex-1 rounded-lg px-3 py-2 text-sm"
                 style={{ background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.1)", color: "#fff" }}
               />
               <button
                 onClick={() => send()}
+                aria-label="Send question"
                 disabled={!input.trim() || loading}
                 className="px-3 py-2 rounded-lg text-sm font-semibold transition-opacity disabled:opacity-40"
                 style={{ background: "linear-gradient(135deg, #F8AB20, #c87d10)", color: "#0d1117" }}

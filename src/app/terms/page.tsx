@@ -24,7 +24,7 @@ export default function TermsPage() {
       <article className="max-w-3xl mx-auto px-6 py-20 prose-content">
         <p className="text-sm text-muted uppercase tracking-wider mb-4">Legal</p>
         <h1 className="text-4xl md:text-5xl font-bold tracking-tight mb-4">Terms of Service</h1>
-        <p className="text-muted mb-12">Effective Date: May 24, 2026</p>
+        <p className="text-muted mb-12">Updated December 13, 2026</p>
 
         <Section title="1. Acceptance of Terms">
           <p>
@@ -44,9 +44,9 @@ export default function TermsPage() {
           </p>
         </Section>
 
-        <Section title="4. Restricted Demo and Confidentiality">
+        <Section title="4. Demonstration Access and Confidentiality">
           <p>
-            The Services include restricted-access demonstrations available only to invited users with credentials issued by Lucid Tech. You agree not to share access credentials, reproduce, screenshot, record, distribute, or disclose the demonstration content to any third party without written permission. Any content marked or identified as confidential is the confidential information of Lucid Tech and may not be used for any purpose other than evaluation of the Services.
+            The Colorado atlas, field case and sample report are public. If Lucid Tech separately provides a restricted demonstration, you agree not to share its access credentials, reproduce, screenshot, record, distribute, or disclose its content to any third party without written permission. Any content marked or identified as confidential is the confidential information of Lucid Tech and may not be used for any purpose other than evaluation of the Services.
           </p>
         </Section>
 
