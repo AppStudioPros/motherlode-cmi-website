@@ -22,6 +22,12 @@ const programs = [
     action: "Discuss a screening pilot",
   },
   {
+    title: "MotherLode Marketplace",
+    body: "Introduce a claim, mineral rights or a lot of material. Buyers and brokers can bring an existing listing for a review of the records behind it.",
+    link: "/marketplace",
+    action: "Explore the marketplace",
+  },
+  {
     title: "Processor sourcing",
     body: "Start with the elements you accept, impurity limits and minimum lot size. The team can review your specification and discuss what an operator would need to document.",
     link: "/sourcing",
@@ -148,9 +154,6 @@ export default function Home() {
               </article>
             ))}
           </div>
-          <p className={styles.marketLink}>
-            Interested in listing a site? <a className={styles.textLink} href="/marketplace">See the marketplace concept <span aria-hidden="true">→</span></a>
-          </p>
         </div>
       </section>
 

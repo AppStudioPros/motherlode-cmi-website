@@ -4,7 +4,7 @@ import { MobileNav } from "@/components/MobileNav";
 export const metadata: Metadata = {
   title: "Marketplace | MotherLode CMI",
   description:
-    "Explore plans for a mineral marketplace and request a source review for a mine claim, mineral-rights inquiry or material lot.",
+    "Introduce a mining claim, mineral rights or a feedstock lot. Buyers and brokers can request a records review, and processors can share their specifications.",
 };
 
 export default function MarketplacePage() {
@@ -34,40 +34,49 @@ export default function MarketplacePage() {
 
       <section className="blueprint-bg border-b border-white/10">
         <div className="max-w-5xl mx-auto px-5 sm:px-6 py-16 sm:py-20 md:py-24">
-          <p className="text-sm font-semibold tracking-widest uppercase text-gold mb-4">Marketplace in development</p>
-          <h1 className="max-w-3xl text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight tracking-tight mb-5">What can a buyer verify before making an offer?</h1>
+          <p className="text-sm font-semibold tracking-widest uppercase text-gold mb-4">MotherLode Marketplace</p>
+          <h1 className="max-w-3xl text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight tracking-tight mb-5">Mine claims, mineral rights and feedstock.</h1>
           <p className="max-w-3xl text-base sm:text-lg md:text-xl text-light leading-relaxed">
-            We are developing a marketplace for mine claims, mineral rights and mineral-bearing material.
-            Public listings and bidding are planned. For a property or lot already under consideration,
-            a buyer or broker can ask us to scope a review of its supporting records.
+            A claim for sale, a mineral lease and a lot of tailings each need different evidence.
+            Owners can introduce an opportunity, buyers and brokers can request a records review,
+            and processors can tell us what their plants can accept.
           </p>
+          <p className="mt-4 max-w-3xl text-light">The team handles inquiries directly. Public listings and bidding are in development.</p>
           <div className="flex flex-wrap gap-3 mt-8">
-            <a href="mailto:marketplace@motherlodecmi.com?subject=Pre-purchase%20record%20review" className="inline-flex items-center justify-center px-6 py-3 rounded-lg bg-gradient-to-r from-gold to-copper text-ink font-semibold hover:opacity-90 transition-opacity">Discuss a buyer review</a>
-            <a href="/demo" className="inline-flex items-center justify-center px-6 py-3 rounded-lg border border-gold/40 text-gold hover:bg-gold/10 transition-colors">Explore the Colorado demo</a>
+            <a href="#inquiries" className="inline-flex items-center justify-center px-6 py-3 rounded-lg bg-gradient-to-r from-gold to-copper text-ink font-semibold hover:opacity-90 transition-opacity">Start a marketplace inquiry</a>
+            <a href="/sample-report.pdf" className="inline-flex items-center justify-center px-6 py-3 rounded-lg border border-gold/40 text-gold hover:bg-gold/10 transition-colors">Read a sample records review (PDF)</a>
           </div>
         </div>
       </section>
 
-      <section className="max-w-5xl mx-auto px-5 sm:px-6 py-14 sm:py-20">
-        <h2 className="text-2xl sm:text-3xl font-bold tracking-tight mb-4">What to ask about a listing</h2>
+      <section id="inquiries" className="scroll-mt-24 max-w-5xl mx-auto px-5 sm:px-6 py-14 sm:py-20" aria-labelledby="inquiry-title">
+        <h2 id="inquiry-title" className="text-2xl sm:text-3xl font-bold tracking-tight mb-4">What would you like to bring to the market?</h2>
         <div className="grid md:grid-cols-3 gap-5 mt-7">
-          <article className="rounded-2xl border border-white/10 bg-white/[0.04] p-6 sm:p-8">
-            <h3 className="text-xl font-semibold text-gold mb-3">The property</h3>
-            <p className="text-base text-light leading-relaxed">Which claim, parcel or workings does the seller mean? A district name on a historical map can cover several mines.</p>
+          <article className="flex flex-col items-start rounded-2xl border border-white/10 bg-white/[0.04] p-6">
+            <h3 className="text-xl font-semibold text-gold mb-3">Owners and sellers</h3>
+            <p className="text-base text-light leading-relaxed mb-5">For a sale or lease, describe the claim or rights you represent and the terms you’re considering. For a material lot, identify its origin, approximate quantity and which samples belong to it.</p>
+            <a className="mt-auto text-gold underline underline-offset-4" href="mailto:info@webdesignpros365.com?subject=MotherLode%20Marketplace%20%E2%80%94%20seller%20introduction">Email a seller introduction</a>
           </article>
-          <article className="rounded-2xl border border-white/10 bg-white/[0.04] p-6 sm:p-8">
-            <h3 className="text-xl font-semibold text-gold mb-3">The material</h3>
-            <p className="text-base text-light leading-relaxed">Did anyone sample this particular pile? Check the sample ID, collection date, units and whether the material has since moved or been milled.</p>
+          <article className="flex flex-col items-start rounded-2xl border border-white/10 bg-white/[0.04] p-6">
+            <h3 className="text-xl font-semibold text-gold mb-3">Buyers and brokers</h3>
+            <p className="text-base text-light leading-relaxed mb-5">Already looking at a property or lot? Send the public listing and the question that would change your offer. We can scope a review even when the listing is on another marketplace.</p>
+            <a className="mt-auto text-gold underline underline-offset-4" href="mailto:info@webdesignpros365.com?subject=MotherLode%20Marketplace%20%E2%80%94%20buyer%20or%20broker%20review">Request a listing review</a>
           </article>
-          <article className="rounded-2xl border border-white/10 bg-white/[0.04] p-6 sm:p-8">
-            <h3 className="text-xl font-semibold text-gold mb-3">The next decision</h3>
-            <p className="text-base text-light leading-relaxed">Which missing record or field test would change the terms of an offer? Identify it before budgeting for sampling or processing.</p>
+          <article className="flex flex-col items-start rounded-2xl border border-white/10 bg-white/[0.04] p-6">
+            <h3 className="text-xl font-semibold text-gold mb-3">Processors and refiners</h3>
+            <p className="text-base text-light leading-relaxed mb-5">Specify the material your plant accepts, the minimum lot, payable elements, impurity limits and delivery region. Those criteria guide a manual comparison with material an operator authorizes for review.</p>
+            <a className="mt-auto text-gold underline underline-offset-4" href="/sourcing">Share a feedstock specification</a>
           </article>
         </div>
-        <p className="mt-8 text-base text-light leading-relaxed">
-          Operators can <a href="/operators#intake" className="text-gold underline underline-offset-4">request a screening pilot</a>.
-          Processors can <a href="/sourcing" className="text-gold underline underline-offset-4">share material requirements</a>.
-        </p>
+        <p className="mt-5 text-sm text-muted">Start with public or nonconfidential information. A marketplace inquiry goes to the team for review.</p>
+      </section>
+
+      <section className="border-t border-white/10 bg-surface/30">
+        <div className="max-w-5xl mx-auto px-5 sm:px-6 py-12 sm:py-16">
+          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight mb-4">What would change the deal?</h2>
+          <p className="max-w-3xl text-light leading-relaxed">A seller may have an assay from a historic mill. A processor needs to know whether the sample represents the lot on offer today. Checking the sample date, the pile it came from and what has moved since can tell both parties whether a new test is worth paying for.</p>
+          <a className="mt-5 inline-block text-gold underline underline-offset-4" href="/operators#intake">Discuss screening a specific pile</a>
+        </div>
       </section>
 
       {/* Footer */}
