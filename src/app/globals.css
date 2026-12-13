@@ -217,5 +217,20 @@ main {
   animation: goldShimmer 12s linear infinite;
 }
 
-.cmi-atlas-hero { position:absolute;right:5%;bottom:8%;width:clamp(270px,28vw,380px) }
-@media(max-width:850px){.cmi-atlas-hero{position:relative;right:auto;bottom:auto;width:min(380px,calc(100% - 32px));margin:16px auto 24px}}
+.cmi-atlas-hero {
+  position: relative;
+  width: min(380px, calc(100% - 32px));
+  margin: 16px auto 24px;
+}
+
+@media (width > 850px) {
+  .cmi-atlas-hero {
+    position: absolute;
+    left: 58%;
+    /* The headline is part of the hero artwork and scales with its width. */
+    top: min(25.8vw, 64%);
+    width: clamp(270px, 28vw, 380px);
+    margin: 0;
+    transform: translate(-50%, -50%);
+  }
+}
