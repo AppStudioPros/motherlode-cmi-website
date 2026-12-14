@@ -5,10 +5,10 @@ import type { EvidenceGroup, EvidenceItem } from './evidence';
 export const config: AtlasConfig = {
   name: 'MotherLode CMI', kind: 'mine', unit: 'Redig potential',
   region: 'Golden–Nederland corridor', accent: '#deb66b', featured: 'lamartine',
-  caption: 'Lamartine Mine, Colorado', preview: 'Predicted Ge · 12–40 g/t',
+  caption: 'Freeland–Lamartine district', preview: 'Historic shaft dump · district reference',
   bands: [
     { name: 'High', color: '#77d4a0' }, { name: 'Medium', color: '#e4b466' },
-    { name: 'Lower', color: '#a7bac3' },
+    { name: 'Lower', color: '#a7bac3' }, { name: 'Unscored', color: '#adab9e' },
   ],
 };
 
@@ -24,6 +24,20 @@ function predictedMineral(description: string, index: number): EvidenceItem {
 }
 
 function groupsFor(m: Mine): EvidenceGroup[] {
+  const review = m.historical_review;
+  if (review) {
+    return [
+      { id: 'history', label: 'Documented history', items: [
+        { id: 'processing', label: 'Dump material milled', value: review.period, detail: review.finding },
+        { id: 'material', label: 'Material in the source', value: 'Shaft dump', detail: review.material },
+        { id: 'region', label: 'Regional map reference', value: 'District only', detail: review.mapNote },
+      ] },
+      { id: 'diligence', label: 'Open questions', items: [
+        { id: 'status', label: 'Current inventory', value: 'Unverified', detail: review.unresolved.join(' · ') },
+        { id: 'next', label: 'Next field decision', value: 'Locate material', detail: review.nextStep },
+      ] },
+    ];
+  }
   const predictions = (m.critical_minerals_bycatch || []).map(predictedMineral);
   return [
     { id: 'minerals', label: 'Minerals', items: [
@@ -58,7 +72,7 @@ function groupsFor(m: Mine): EvidenceGroup[] {
       { id: 'operating-period', label: 'Operating period', value: m.operational_period, detail: m.close_reason },
     ] },
     { id: 'site', label: 'Site record', items: [
-      { id: 'score', label: 'Redig potential', value: m.redig_potential_score + ' / 100', score: m.redig_potential_score,
+      { id: 'score', label: 'Redig potential', value: m.redig_potential_score === null ? 'Unscored' : m.redig_potential_score + ' / 100', score: m.redig_potential_score ?? undefined,
         detail: 'Screening score assigned to this representative mine record.' },
       { id: 'mercury', label: 'Mercury risk in demo', value: m.mercury_risk,
         detail: 'The record identifies the historical recovery method as ' + m.recovery_method_used + '.' },
@@ -78,7 +92,16 @@ export function evidenceFor(id: string): EvidenceGroup[] {
 export const sites: Site[] = MINES.map(m => ({
   id: m.id, name: m.name, lat: m.lat, lng: m.lng, place: m.town, group: 'Front Range',
   formation: m.geological_formation, score: m.redig_potential_score,
-  band: m.redig_potential_score >= 80 ? 'High' : m.redig_potential_score >= 60 ? 'Medium' : 'Lower',
-  facts: [['Primary commodity', m.commodity_primary], ['Operating period', m.operational_period], ['Geology', m.geological_formation]],
+  band: m.redig_potential_score === null ? 'Unscored' : m.redig_potential_score >= 80 ? 'High' : m.redig_potential_score >= 60 ? 'Medium' : 'Lower',
+  source: m.historical_review ? {
+    label: 'USGS Bulletin 1032-B, p. ' + m.historical_review.sourcePage,
+    href: m.historical_review.sourceURL,
+    sample: '/sample-report.pdf',
+  } : undefined,
+  facts: m.historical_review ? [
+    ['Historical material', 'Lamartine shaft dump'],
+    ['Milling documented', m.historical_review.period],
+    ['Map position', 'Regional reference only'],
+  ] : [['Primary commodity', m.commodity_primary], ['Operating period', m.operational_period], ['Geology', m.geological_formation]],
   evidence: evidenceFor(m.id)[0].items.map(i => ({ name: i.label, text: i.value })),
 }));

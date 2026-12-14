@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
 import "./globals.css";
 
+const description =
+  "Explore historical mine records and documented field measurements in Colorado. Discuss a desktop review of the evidence for sampling a specific mine waste site.";
+
 export const metadata: Metadata = {
   title: "MotherLode CMI — Per-Site Critical Minerals Intelligence",
-  description:
-    "AI-powered per-site critical-minerals intelligence across the entire mining-active United States. Built for the institutions advancing domestic supply.",
+  description,
   metadataBase: new URL("https://motherlodecmi.com"),
   openGraph: {
     title: "MotherLode CMI",
-    description:
-      "Per-site critical-minerals intelligence across the entire mining-active United States.",
+    description,
     url: "https://motherlodecmi.com",
     siteName: "MotherLode CMI",
     locale: "en_US",
@@ -18,8 +19,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "MotherLode CMI",
-    description:
-      "Per-site critical-minerals intelligence across the entire mining-active United States.",
+    description,
   },
   robots: {
     index: true,

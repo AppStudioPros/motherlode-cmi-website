@@ -24,7 +24,7 @@ export default function DisclosuresPage() {
       <article className="max-w-3xl mx-auto px-6 py-20">
         <p className="text-sm text-muted uppercase tracking-wider mb-4">Legal</p>
         <h1 className="text-4xl md:text-5xl font-bold tracking-tight mb-4">Disclosures</h1>
-        <p className="text-muted mb-12">Effective Date: May 24, 2026</p>
+        <p className="text-muted mb-12">Updated December 13, 2026</p>
 
         <Section title="Forward-Looking Statements">
           <p>
@@ -46,7 +46,7 @@ export default function DisclosuresPage() {
 
         <Section title="Demonstration Material">
           <p>
-            Restricted demonstrations may display synthetic, illustrative, or partial data intended to communicate platform capability. Demonstration outputs do not represent final commercial deliverables and should not be relied upon for operational decisions.
+            The public Colorado atlas uses representative mine records. The Ute–Ulay field case identifies measurements from a historical environmental investigation. A screening estimate, an AI summary and a reported laboratory measurement carry different evidentiary weight. Check the original source, material and units before using a figure to plan fieldwork.
           </p>
         </Section>
 

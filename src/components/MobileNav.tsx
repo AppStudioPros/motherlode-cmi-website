@@ -12,7 +12,8 @@ const NAV_ITEMS = [
   { href: "/#contact", label: "Contact", primary: true },
 ];
 
-export function MobileNav() {
+export function MobileNav({ includeTablets = false }: { includeTablets?: boolean }) {
+  const visibility = includeTablets ? "lg:hidden" : "md:hidden";
   const [open, setOpen] = useState(false);
 
   // Close the menu on Escape + lock body scroll while open
@@ -37,7 +38,7 @@ export function MobileNav() {
         onClick={() => setOpen((v) => !v)}
         aria-label={open ? "Close menu" : "Open menu"}
         aria-expanded={open}
-        className="md:hidden flex items-center justify-center w-11 h-11 rounded text-gold hover:bg-gold/10 transition-colors"
+        className={`${visibility} flex shrink-0 items-center justify-center w-11 h-11 rounded text-gold hover:bg-gold/10 transition-colors`}
       >
         <svg
           width="22"
@@ -68,7 +69,7 @@ export function MobileNav() {
       {/* Mobile menu sheet, slide-in from the right */}
       {open && (
         <div
-          className="md:hidden fixed inset-0 z-40"
+          className={`${visibility} fixed inset-0 z-40`}
           onClick={() => setOpen(false)}
         >
           {/* Backdrop */}

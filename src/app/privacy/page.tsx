@@ -24,7 +24,7 @@ export default function PrivacyPage() {
       <article className="max-w-3xl mx-auto px-6 py-20">
         <p className="text-sm text-muted uppercase tracking-wider mb-4">Legal</p>
         <h1 className="text-4xl md:text-5xl font-bold tracking-tight mb-4">Privacy Policy</h1>
-        <p className="text-muted mb-12">Effective Date: May 24, 2026</p>
+        <p className="text-muted mb-12">Updated December 13, 2026</p>
 
         <Section title="1. Overview">
           <p>
@@ -38,7 +38,7 @@ export default function PrivacyPage() {
           </p>
           <ul>
             <li>Information you provide directly (name, organization, email, role, and any messages or inquiries you submit)</li>
-            <li>Information you provide as part of a restricted demonstration (institutional affiliation, project context, and demonstration interactions)</li>
+            <li>Information you enter in a public demo chat or operator pilot inquiry, including the selected mine or project information you share</li>
             <li>Information collected automatically when you visit the site (IP address, browser type, device information, referring URL, and pages viewed)</li>
             <li>Standard server logs maintained for security, performance, and abuse-prevention purposes</li>
           </ul>
@@ -51,7 +51,7 @@ export default function PrivacyPage() {
           <ul>
             <li>Operate, maintain, and improve the Services</li>
             <li>Respond to inquiries and provide requested information</li>
-            <li>Authenticate and authorize access to restricted demonstrations</li>
+            <li>Generate site and mine chat replies and summaries of selected demonstration records</li>
             <li>Detect, investigate, and prevent fraudulent, abusive, or unauthorized activity</li>
             <li>Comply with legal obligations and enforce our Terms of Service</li>
           </ul>
@@ -62,10 +62,19 @@ export default function PrivacyPage() {
             We do not sell personal information. We share information only with:
           </p>
           <ul>
-            <li>Service providers acting on our behalf under contractual confidentiality obligations (hosting, analytics, email)</li>
+            <li>Service providers used for hosting, analytics, AI responses, operator intake and email</li>
             <li>Authorized institutional partners with whom you have a legitimate engagement</li>
             <li>Authorities when required by law or to protect rights, safety, or property</li>
           </ul>
+        </Section>
+
+        <Section title="AI chat and operator inquiries">
+          <p>
+            When AI chat is available, we send your question to Anthropic to generate a reply. On a mine page, we include the selected demonstration record. A generated site briefing may also send selected fields from the record to Anthropic. Please use public information in chat.
+          </p>
+          <p>
+            We store operator inquiry submissions in Supabase, including the contact and project details you enter, your IP address and browser information when available. If email notifications are enabled, Resend delivers those details to the team.
+          </p>
         </Section>
 
         <Section title="5. Cookies and Analytics">
@@ -76,7 +85,7 @@ export default function PrivacyPage() {
 
         <Section title="6. Data Security">
           <p>
-            The Services are served over HTTPS with current TLS standards. Restricted-demonstration access is gated by credentials. We maintain administrative, technical, and physical safeguards designed to protect information against unauthorized access, loss, or alteration. No system is perfectly secure; we make commercially reasonable efforts to protect information.
+            The Services are served over HTTPS with current TLS standards. The public Colorado demonstration can be explored without signing in. We maintain administrative, technical, and physical safeguards designed to protect information against unauthorized access, loss, or alteration. No system is perfectly secure; we make commercially reasonable efforts to protect information.
           </p>
         </Section>
 

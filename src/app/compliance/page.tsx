@@ -1,188 +1,91 @@
 import type { Metadata } from "next";
-import { MobileNav } from "@/components/MobileNav";
+import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 
 export const metadata: Metadata = {
-  title: "Compliance & Regulatory Posture | MotherLode CMI",
+  title: "Compliance and federal research programs | MotherLode CMI",
   description:
-    "MotherLode CMI's regulatory and compliance framework for federal program managers, sovereign-tier counterparties, and operators.",
+    "How to scope a mine-screening review, document permission to use site records, and identify requirements for federal research.",
 };
+
+const sourceLink = "font-medium text-gold underline decoration-gold/40 underline-offset-4 hover:decoration-gold";
 
 export default function CompliancePage() {
   return (
-    <main className="relative min-h-screen text-text">
-      {/* Top Bar */}
-      <header className="sticky top-0 z-50 backdrop-blur bg-ink/70 border-b border-white/5">
-        <nav className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-          <a href="/" className="flex items-center gap-3 group">
-            <div className="w-8 h-8 rounded bg-gradient-to-br from-gold to-copper flex items-center justify-center">
-              <span className="text-ink font-bold text-sm">M</span>
+    <div className="relative min-h-screen text-text">
+      <SiteHeader />
+      <main>
+        <section className="blueprint-bg border-b border-white/10">
+          <div className="max-w-5xl mx-auto px-6 py-16 md:py-24">
+            <p className="mb-4 text-sm uppercase tracking-widest text-gold">Compliance</p>
+            <h1 className="max-w-3xl text-4xl font-bold tracking-tight sm:text-5xl">
+              What can a site review establish?
+            </h1>
+            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-light">
+              A historical assay can tell you what was measured in a particular sample.
+              Deciding whether to take a new sample also requires knowing where the
+              material came from, what processing it underwent and who can authorize access.
+            </p>
+          </div>
+        </section>
+
+        <div className="max-w-5xl mx-auto px-6 py-14 md:py-20 space-y-14">
+          <section aria-labelledby="records">
+            <h2 id="records" className="mb-6 text-2xl font-bold sm:text-3xl">Before sharing site records</h2>
+            <dl className="max-w-3xl divide-y divide-white/10">
+              <div className="pb-5">
+                <dt className="text-lg font-semibold">Identify the material</dt>
+                <dd className="mt-2 text-light leading-relaxed">Identify the pile, workings or sample interval. Include the document date, source and units for each measurement. Note whether the material has since moved or been processed.</dd>
+              </div>
+              <div className="py-5">
+                <dt className="text-lg font-semibold">Establish permission</dt>
+                <dd className="mt-2 text-light leading-relaxed">Start an inquiry with a general site description. Before exchanging private maps, assays or ownership records, agree who may review them and whether findings may be shared or published.</dd>
+              </div>
+              <div className="pt-5">
+                <dt className="text-lg font-semibold">Define the decision</dt>
+                <dd className="mt-2 text-light leading-relaxed">A desktop review can identify a gap worth sampling. Estimating recoverable metal requires representative sampling and recovery testing. Land access and rights to the material require their own verification.</dd>
+              </div>
+            </dl>
+          </section>
+
+          <section id="federal" className="scroll-mt-28 border-t border-white/10 pt-10" aria-labelledby="federal-title">
+            <h2 id="federal-title" className="mb-4 text-2xl font-bold sm:text-3xl">Federal research and pilot programs</h2>
+            <p className="max-w-3xl leading-relaxed text-light">
+              Two public programs illustrate where site evidence could contribute to recovery research.
+              The agencies publish their own eligibility criteria, selections and reporting requirements.
+            </p>
+            <div className="mt-6 grid gap-5 md:grid-cols-2">
+              <article className="rounded-xl border border-white/10 bg-surface/50 p-6">
+                <h3 className="text-lg font-semibold">EPA research on waste materials</h3>
+                <p className="mt-3 mb-4 text-light leading-relaxed">
+                  EPA’s STAR opportunity covers recovery and recycling of critical minerals from waste.
+                  A potential research lead can use the notice to check applicant eligibility and how it would test and share a recovery method.
+                </p>
+                <a className={sourceLink} href="https://simpler.grants.gov/opportunity/12cc1bc5-fd12-479e-ae59-fb959d4c8b03">Read the EPA funding notice</a>
+              </article>
+              <article className="rounded-xl border border-white/10 bg-surface/50 p-6">
+                <h3 className="text-lg font-semibold">DOE industrial recovery projects</h3>
+                <p className="mt-3 mb-4 text-light leading-relaxed">
+                  DOE’s 2026 selections describe bench and pilot projects for specific industrial feedstocks.
+                  An operator can compare the material named in a project with what its own site records and assays establish.
+                </p>
+                <a className={sourceLink} href="https://www.energy.gov/cmei/articles/does-office-critical-minerals-and-energy-innovation-announces-162-million-accelerate">Read the DOE project selections</a>
+              </article>
             </div>
-            <span className="font-semibold tracking-tight">MotherLode CMI</span>
-          </a>
-          <div className="hidden md:flex items-center gap-6 lg:gap-7 text-sm">
-            <a href="/#platform" className="text-muted hover:text-text transition-colors">Platform</a>
-            <a href="/marketplace" className="text-muted hover:text-text transition-colors">Marketplace</a>
-            <a href="/sourcing" className="text-muted hover:text-text transition-colors">Sourcing</a>
-            <a href="/operators" className="text-muted hover:text-text transition-colors">Operators</a>
-            <a href="/compliance" className="text-gold transition-colors">Compliance</a>
-            <a href="/#team" className="text-muted hover:text-text transition-colors">Team</a>
-            <a href="/#contact" className="px-4 py-1.5 rounded border border-gold/40 text-gold hover:bg-gold/10 transition-colors">Contact</a>
-          </div>
-          <MobileNav />
-        </nav>
-      </header>
+          </section>
 
-      {/* Hero */}
-      <section className="relative overflow-hidden blueprint-bg">
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-surface/30 to-transparent"></div>
-        <div className="relative max-w-5xl mx-auto px-5 sm:px-6 pt-20 pb-12 sm:pt-24 sm:pb-16 md:pt-28 md:pb-20">
-          <span className="inline-block px-3 py-1 rounded-full text-xs font-medium tracking-wider uppercase border border-gold/30 text-gold bg-gold/5 mb-5 sm:mb-6">
-            Compliance &amp; Regulatory Posture
-          </span>
-          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-tight tracking-tight mb-5 sm:mb-6">
-            Regulatory framework and compliance posture.
-          </h1>
-          <p className="text-base sm:text-lg md:text-xl text-light max-w-3xl leading-relaxed">
-            MotherLode CMI operates under a federal-procurement-aware compliance framework. This page
-            summarizes our posture for federal program managers, sovereign-tier counterparties, operators,
-            and partner organizations evaluating engagement with the platform.
-          </p>
+          <section className="border-t border-white/10 pt-10">
+            <h2 className="text-2xl font-bold">Discuss a project requirement</h2>
+            <p className="mt-3 mb-5 max-w-2xl leading-relaxed text-light">
+              Include the public notice or project reference and the evidence you need. For a mine-site review, use the operator inquiry.
+            </p>
+            <div className="flex flex-wrap gap-x-6 gap-y-3">
+              <a className={sourceLink} href="mailto:info@webdesignpros365.com?subject=MotherLode%20CMI%20program%20inquiry">Email a program inquiry</a>
+              <a className={sourceLink} href="/operators#intake">Discuss a screening pilot</a>
+            </div>
+          </section>
         </div>
-      </section>
-
-      {/* Sections */}
-      <section className="py-12 sm:py-16 md:py-20">
-        <div className="max-w-4xl mx-auto px-5 sm:px-6 space-y-10 sm:space-y-12">
-          <ComplianceSection title="FinCEN and the Bank Secrecy Act">
-            MotherLode CMI&rsquo;s Sourcing Network, when activated, includes Money Services Business (MSB)
-            analysis under FinCEN guidance. Specialist legal counsel is engaged to scope the MSB posture
-            applicable to each operational configuration of the network. Bank Secrecy Act (BSA) compliance
-            program elements &mdash; including a designated compliance officer, written policies and procedures,
-            ongoing training, and independent review &mdash; will be operational at Phase 1 launch of the
-            transactional layer.
-          </ComplianceSection>
-
-          <ComplianceSection title="State precious-metals dealer licensing">
-            Several U.S. states require licensing for any party facilitating physical precious-metals
-            transactions. Our state-by-state analysis is under way with specialist counsel. Where applicable,
-            we obtain dealer licensing prior to facilitating physical metal transactions in or through that
-            jurisdiction. Operators participating in the network are independently responsible for their own
-            state dealer licensing posture and are vetted on that requirement during onboarding.
-          </ComplianceSection>
-
-          <ComplianceSection title="OFAC sanctions screening">
-            All counterparties &mdash; both supply-side and buy-side &mdash; are screened against the OFAC Specially
-            Designated Nationals and Blocked Persons (SDN) list, OFAC sectoral sanctions lists, and
-            jurisdiction-specific blocked-party lists at onboarding and on a continuous basis thereafter.
-            Screening is operational from Phase 1 of any transactional functionality. Hits are reviewed by
-            the compliance officer and escalated where appropriate to OFAC under licensed disclosure
-            mechanisms.
-          </ComplianceSection>
-
-          <ComplianceSection title="AML and Know-Your-Customer (KYC)">
-            The Sourcing Network requires KYC verification on every supply-side and buy-side participant.
-            Verification includes entity-level KYC, beneficial-ownership KYC under the Corporate
-            Transparency Act framework, source-of-funds attestation, and source-of-metal attestation where
-            applicable. Anti-Money-Laundering (AML) attestations are generated by the platform from
-            documentary input and screening output, hash-signed, and stored with the closed-deal audit
-            trail. The KYC/AML stack is operational from Phase 1.
-          </ComplianceSection>
-
-          <ComplianceSection title="Chain-of-custody and provenance documentation">
-            Every supply-side listing on the Sourcing Network is accompanied by chain-of-custody
-            documentation: assay results, geographic origin, regulatory framework, prior-owner history,
-            and (where applicable) DOE / DOD / ARPA-E or state critical-minerals funding flags. Documents
-            are hash-signed and bound to the listing&rsquo;s identity record. Sovereign-tier counterparties receive
-            full chain-of-custody packages as part of every closed deal.
-          </ComplianceSection>
-
-          <ComplianceSection title="Federal contractor and subcontractor posture">
-            Lucid Tech LLC operates within an active federal contracting partnership. MotherLode CMI&rsquo;s
-            product architecture reflects federal-procurement-aware design from inception &mdash; including
-            audit-trail-complete output, methodology binding (every prediction traces back to its source
-            records), and provenance documentation suitable for direct submission alignment with DOE,
-            DOD, and other federal program reporting requirements. Federal contractor and subcontractor
-            compliance obligations are honored as a matter of standard operating procedure.
-          </ComplianceSection>
-
-          <ComplianceSection title="Patent posture and intellectual property integrity">
-            A U.S. Provisional Patent Application has been filed covering MotherLode CMI&rsquo;s integrated
-            architecture: AI-driven identification of per-site critical-minerals content, confidence-scored
-            outputs, real-world outcome feedback into the model, and the integrated provenance
-            documentation framework. Continuation filing analysis is in progress with patent counsel to
-            cover the expanded scope of the standalone intelligence/verification authority and the
-            Sourcing Network architecture. Intellectual property integrity is core to the platform&rsquo;s
-            value to federal and sovereign-tier counterparties.
-          </ComplianceSection>
-
-          <ComplianceSection title="Data handling and privacy">
-            Supply-side and buy-side counterparties remain in control of their data. The platform stores
-            KYC and AML documentation under the minimum-necessary principle, hash-signs documents for
-            audit-trail integrity, and discloses identity only as required for closed-deal documentation.
-            The platform does not sell counterparty data. Aggregated and anonymized behavioral data may
-            be used internally to tighten the model and may be made available under explicit subscription
-            agreements to federal program managers and institutional research subscribers in Phase 2.
-          </ComplianceSection>
-
-          <ComplianceSection title="Specialist legal counsel and ongoing review">
-            MotherLode CMI engages specialist legal counsel for FinCEN/BSA, state precious-metals
-            dealer licensing, OFAC screening operational design, federal contractor compliance, patent
-            posture, and Sourcing Network architectural compliance. The compliance program is subject to
-            ongoing review and refinement as the platform scales and as customer-set composition evolves.
-          </ComplianceSection>
-        </div>
-      </section>
-
-      {/* Closing block */}
-      <section className="py-14 sm:py-20 md:py-24 bg-surface/30 backdrop-blur-sm border-t border-white/5">
-        <div className="max-w-4xl mx-auto px-5 sm:px-6 text-center">
-          <h2 className="text-xl sm:text-2xl md:text-3xl font-bold tracking-tight mb-5 sm:mb-6">
-            Full compliance program operational at Phase 1 launch.
-          </h2>
-          <p className="text-base sm:text-lg text-light leading-relaxed mb-8 sm:mb-10 max-w-3xl mx-auto">
-            Inquiries from regulatory counterparties, federal program managers, and sovereign-tier
-            counsel are welcome. Specialist legal review is ongoing; this page reflects the current posture
-            and will be updated as the compliance program is formalized.
-          </p>
-          <a
-            href="mailto:info@webdesignpros365.com?subject=MotherLode%20CMI%20%E2%80%94%20Compliance%20inquiry"
-            className="inline-flex items-center gap-2 px-6 sm:px-8 py-3 rounded-lg bg-gradient-to-r from-gold to-copper text-ink font-semibold hover:opacity-90 transition-opacity break-all"
-          >
-            Compliance inquiry
-          </a>
-        </div>
-      </section>
-
-      {/* Footer */}
-      <footer className="border-t border-white/5">
-        <div className="max-w-6xl mx-auto px-6 py-10 text-center">
-          <div className="text-sm text-muted mb-2">
-            MotherLode CMI is a product of{" "}
-            <a href="https://lucidtechlabsllc.com" className="text-gold hover:underline">Lucid Tech LLC</a>.
-          </div>
-          <div className="text-xs text-muted">
-            &copy; {new Date().getFullYear()} Lucid Tech LLC. All rights reserved. U.S. Provisional Patent Application Filed.
-          </div>
-          <div className="text-xs text-muted mt-4 flex items-center justify-center gap-4">
-            <a href="/terms" className="hover:text-gold transition-colors">Terms of Service</a>
-            <span>&middot;</span>
-            <a href="/privacy" className="hover:text-gold transition-colors">Privacy Policy</a>
-            <span>&middot;</span>
-            <a href="/disclosures" className="hover:text-gold transition-colors">Disclosures</a>
-          </div>
-        </div>
-      </footer>
-    </main>
-  );
-}
-
-function ComplianceSection({ title, children }: { title: string; children: React.ReactNode }) {
-  return (
-    <section>
-      <h2 className="text-lg sm:text-xl md:text-2xl font-bold tracking-tight mb-3 sm:mb-4 text-gold">
-        {title}
-      </h2>
-      <p className="text-base sm:text-lg text-light leading-relaxed">{children}</p>
-    </section>
+      </main>
+      <SiteFooter />
+    </div>
   );
 }

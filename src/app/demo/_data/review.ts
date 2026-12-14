@@ -25,6 +25,20 @@ export const reviewThemes = [
 export type ThemeId = (typeof reviewThemes)[number]["id"];
 
 export function reviewField(mine: Mine, key: ThemeId): string {
+  if (mine.historical_review) {
+    const record = mine.historical_review;
+    const answers: Record<ThemeId, string> = {
+      mrds: 'Present mineral grade and inventory are unverified.',
+      blm: 'Ownership, current claim status and access authority remain unresolved.',
+      ussbulletin: record.finding + ' ' + record.sourceTitle + ', p. ' + record.sourcePage + '.',
+      sentinel: 'No satellite scene is included in this historical review.',
+      statesurvey: record.mapNote,
+      marketplace: 'Sale or lease availability has not been verified.',
+      newspapers: 'The available record documents dump processing. A full operating chronology is unresolved.',
+      superfund: 'Site-specific environmental status has not been verified.',
+    };
+    return answers[key];
+  }
   switch (key) {
     case "mrds":
       return (

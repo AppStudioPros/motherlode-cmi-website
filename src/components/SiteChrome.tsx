@@ -1,29 +1,25 @@
-import { CommodityTicker } from "./CommodityTicker";
 import { MobileNav } from "./MobileNav";
 
 export function SiteHeader() {
   return (
-    <>
-      <CommodityTicker />
-      <header data-site-header className="sticky top-0 z-50 backdrop-blur bg-ink/70 border-b border-white/5">
-        <nav className="max-w-6xl mx-auto px-6 h-24 flex items-center justify-between">
-          <a href="/" className="flex items-center gap-3 group">
-            <img src="/motherlode-cmi-mark.png" alt="MotherLode CMI" style={{height: "72px", width: "auto"}} />
-            <span className="font-semibold tracking-tight text-lg">MotherLode CMI</span>
-          </a>
-          <div className="hidden md:flex items-center gap-6 lg:gap-7 text-sm">
-            <a href="/#platform" className="text-muted hover:text-text transition-colors">Platform</a>
-            <a href="/marketplace" className="text-muted hover:text-text transition-colors">Marketplace</a>
-            <a href="/sourcing" className="text-muted hover:text-text transition-colors">Sourcing</a>
-            <a href="/operators" className="text-muted hover:text-text transition-colors">Operators</a>
-            <a href="/compliance" className="text-muted hover:text-text transition-colors">Compliance</a>
-            <a href="/#team" className="text-muted hover:text-text transition-colors">Team</a>
-            <a href="/#contact" className="px-4 py-1.5 rounded border border-gold/40 text-gold hover:bg-gold/10 transition-colors">Contact</a>
-          </div>
-          <MobileNav />
-        </nav>
-      </header>
-    </>
+    <header data-site-header className="sticky top-0 z-50 backdrop-blur bg-ink/70 border-b border-white/5">
+      <nav className="max-w-6xl mx-auto px-6 h-24 flex items-center justify-between">
+        <a href="/" className="flex items-center gap-3 group">
+          <img src="/motherlode-cmi-mark.png" alt="MotherLode CMI" style={{height: "72px", width: "auto"}} />
+          <span className="font-semibold tracking-tight text-lg">MotherLode CMI</span>
+        </a>
+        <div className="hidden lg:flex items-center gap-7 text-sm">
+          <a href="/#platform" className="text-muted hover:text-text transition-colors">Platform</a>
+          <a href="/marketplace" className="text-muted hover:text-text transition-colors">Marketplace</a>
+          <a href="/sourcing" className="text-muted hover:text-text transition-colors">Sourcing</a>
+          <a href="/operators" className="text-muted hover:text-text transition-colors">Operators</a>
+          <a href="/compliance" className="text-muted hover:text-text transition-colors">Compliance</a>
+          <a href="/#team" className="text-muted hover:text-text transition-colors">Team</a>
+          <a href="/#contact" className="px-4 py-1.5 rounded border border-gold/40 text-gold hover:bg-gold/10 transition-colors">Contact</a>
+        </div>
+        <MobileNav includeTablets />
+      </nav>
+    </header>
   );
 }
 

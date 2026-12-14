@@ -16,7 +16,8 @@ export function OperatorIntakeForm() {
     e.preventDefault();
     setState({ kind: "submitting" });
 
-    const fd = new FormData(e.currentTarget);
+    const form = e.currentTarget;
+    const fd = new FormData(form);
     const payload = {
       name: String(fd.get("name") || ""),
       entity: String(fd.get("entity") || ""),
@@ -40,9 +41,9 @@ export function OperatorIntakeForm() {
       if (resp.ok) {
         setState({
           kind: "success",
-          message: data.message || "Submission received. We respond within 5 business days.",
+          message: data.message || "Your screening inquiry has been saved.",
         });
-        (e.target as HTMLFormElement).reset();
+        form.reset();
         setHasFunding(false);
       } else {
         setState({
@@ -60,12 +61,12 @@ export function OperatorIntakeForm() {
 
   if (state.kind === "success") {
     return (
-      <div className="rounded-2xl border border-gold/40 bg-gold/10 p-6 sm:p-8 text-center">
+      <div role="status" className="rounded-2xl border border-gold/40 bg-gold/10 p-6 sm:p-8 text-center">
         <div className="text-3xl mb-3">✓</div>
         <h3 className="text-lg font-bold text-gold mb-2">Submission received</h3>
         <p className="text-base text-light leading-relaxed">{state.message}</p>
         <p className="text-sm text-muted mt-4">
-          For urgent inquiries: <a href="mailto:info@webdesignpros365.com" className="text-gold hover:underline">info@webdesignpros365.com</a>
+          For follow-up, email <a href="mailto:info@webdesignpros365.com" className="text-gold hover:underline">info@webdesignpros365.com</a>
         </p>
       </div>
     );
@@ -85,7 +86,7 @@ export function OperatorIntakeForm() {
 
       <div className="grid sm:grid-cols-2 gap-4 sm:gap-5">
         <Field label="Name" name="name" required placeholder="Your full name" />
-        <Field label="Entity" name="entity" placeholder="Company / mine / partnership name" />
+        <Field label="Company or organization" name="entity" placeholder="Company / mine / partnership name" />
       </div>
 
       <div className="grid sm:grid-cols-2 gap-4 sm:gap-5">
@@ -96,7 +97,7 @@ export function OperatorIntakeForm() {
       <Field
         label="Site location"
         name="site_location"
-        placeholder="City, state, and county or coordinates if known"
+        placeholder="County and state, or nearest town"
       />
 
       {/* Funding flag — toggles two extra fields */}
@@ -110,8 +111,7 @@ export function OperatorIntakeForm() {
             className="mt-1 w-4 h-4 rounded border-gold/40 bg-transparent text-gold focus:ring-gold focus:ring-offset-0 cursor-pointer"
           />
           <span className="text-[15px] sm:text-base text-light leading-relaxed">
-            We have federal critical-minerals funding (DOE, DOD, ARPA-E, or state critical-minerals
-            commission award).
+            A public funding award is relevant to this inquiry.
           </span>
         </label>
         {hasFunding && (
@@ -119,7 +119,7 @@ export function OperatorIntakeForm() {
             <Field
               label="Funding source"
               name="funding_source"
-              placeholder="DOE OCM, DPA Title III, ARPA-E, etc."
+              placeholder="Agency or program name"
             />
             <Field
               label="Award ID (if public)"
@@ -131,18 +131,20 @@ export function OperatorIntakeForm() {
       </div>
 
       <div>
-        <label className="block text-sm font-medium mb-2">Brief message</label>
+        <label htmlFor="pilot-question" className="block text-sm font-medium mb-2">What decision are you trying to make?</label>
         <textarea
+          id="pilot-question"
           name="message"
           rows={5}
-          placeholder="What you have, what you're looking for, anything we should know."
+          placeholder="Which pile or sample are you considering? What would change your next step?"
           className="w-full px-4 py-3 rounded-lg bg-ink/40 border border-white/15 text-text placeholder:text-muted focus:border-gold/60 focus:outline-none focus:ring-2 focus:ring-gold/20 transition-colors"
         />
       </div>
 
       {state.kind === "error" && (
-        <div className="rounded-lg border border-red-500/40 bg-red-500/10 px-4 py-3 text-sm text-red-200">
-          {state.message}
+        <div role="alert" className="rounded-lg border border-red-500/40 bg-red-500/10 px-4 py-3 text-sm text-red-200">
+          {state.message}{" "}
+          <a href="mailto:info@webdesignpros365.com?subject=MotherLode%20screening%20inquiry" className="underline">Email the team</a>.
         </div>
       )}
 
@@ -152,10 +154,10 @@ export function OperatorIntakeForm() {
           disabled={state.kind === "submitting"}
           className="inline-flex items-center justify-center gap-2 px-6 sm:px-8 py-3 rounded-lg bg-gradient-to-r from-gold to-copper text-ink font-semibold hover:opacity-90 transition-opacity disabled:opacity-60 disabled:cursor-not-allowed"
         >
-          {state.kind === "submitting" ? "Submitting..." : "Request consideration"}
+          {state.kind === "submitting" ? "Submitting..." : "Send pilot inquiry"}
         </button>
         <p className="text-sm text-muted leading-relaxed">
-          We respond within 5 business days. All submissions confidential.
+          See how we handle inquiries in our <a href="/privacy" className="text-gold underline">privacy policy</a>.
         </p>
       </div>
     </form>

@@ -5,6 +5,19 @@ import type { Journey } from "./JourneyPanel";
 export function journeyFor(id: string): Journey | undefined {
   const mine = getMine(id);
   if (!mine) return;
+  if (mine.historical_review) {
+    const review = mine.historical_review;
+    return {
+      title: 'What remains after historical dump processing?',
+      context: review.sourceTitle + ', p. ' + review.sourcePage + '. ' + review.mapNote,
+      metrics: [
+        { label: 'Processing documented', value: review.period, group: 'history', item: 'processing' },
+        { label: 'Material described', value: 'Shaft dump', group: 'history', item: 'material' },
+        { label: 'Current inventory', value: 'Unverified', group: 'diligence', item: 'status' },
+      ],
+      stages: ['Identify the historical material', 'Read the milling record', 'Review remaining questions'],
+    };
+  }
   const minerals = evidenceFor(id).find((g) => g.id === "minerals")!.items;
   const mineral = minerals.find(
     (item) =>

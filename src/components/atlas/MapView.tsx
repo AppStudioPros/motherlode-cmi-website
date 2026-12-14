@@ -181,7 +181,7 @@ export default function MapView(props:Props) {
       return miniature?<span key={s.id} data-lat={s.lat} data-lng={s.lng} className={css.miniPin} style={style}><i/>{s.name}</span>:
         <button type="button" key={s.id} data-record-id={grouped?undefined:s.id} data-lat={s.lat} data-lng={s.lng} style={style}
           className={css.pin} data-group={grouped||undefined} data-screening={props.screening&&selected?.id===s.id||undefined} data-selected={selected?.id===s.id} data-dim={!matches}
-          aria-label={label+(grouped?' overview':', '+s.band+', score '+s.score)} onClick={()=>grouped?props.onGroup?.(s.group):props.measuring?api.current?.sampleSite(s):props.onPick?.(s.id)}>
+          aria-label={label+(grouped?' overview':', '+s.band+(s.score === null?'':', score '+s.score))} onClick={()=>grouped?props.onGroup?.(s.group):props.measuring?api.current?.sampleSite(s):props.onPick?.(s.id)}>
           <i>{grouped?s.score:''}</i>{(props.labels||grouped||selected?.id===s.id)&&<span>{label}</span>}</button>
     })}</div>
     {!miniature&&<div className={css.tools} data-map-tools>

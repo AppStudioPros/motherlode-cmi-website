@@ -1,7 +1,8 @@
 export type Site = {
-  id: string; name: string; lat: number; lng: number; score: number; band: string;
+  id: string; name: string; lat: number; lng: number; score: number | null; band: string;
   place: string; group: string; formation: string; facts: [string, string][];
   evidence: { name: string; text: string }[]; report?: string;
+  source?: { label: string; href: string; sample: string };
 };
 export type AtlasConfig = {
   name: string; region: string; unit: string; accent: string; kind: 'mine' | 'well';

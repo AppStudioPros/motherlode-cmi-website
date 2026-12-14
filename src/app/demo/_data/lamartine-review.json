@@ -1,0 +1,22 @@
+{
+  "id": "lamartine",
+  "revised": "2026-12-13",
+  "name": "Lamartine shaft dump",
+  "district": "Freeland–Lamartine district, Clear Creek County, Colorado",
+  "material": "Material from the dump at the Lamartine shaft",
+  "finding": "The Lamartine mill processed material from the dump at the Lamartine shaft in 1951–52.",
+  "period": "1951–52",
+  "sourceTitle": "Harrison and Wells (1956), USGS Bulletin 1032-B",
+  "sourceURL": "https://pubs.usgs.gov/bul/1032b/report.pdf#page=82",
+  "publicationURL": "https://www.usgs.gov/publications/geology-and-ore-deposits-freeland-lamartine-district-clear-creek-county-colorado",
+  "sourcePage": "106",
+  "nextStep": "Identify any remaining material, document its processing history and confirm who can authorize access before designing a sampling program.",
+  "unresolved": [
+    "Location and extent of any remaining material",
+    "Current ownership, access and availability",
+    "Present tonnage, grade and recoverability",
+    "Screening score and economic value"
+  ],
+  "mapSourceURL": "https://pubs.usgs.gov/bul/1032b/plate-01.pdf",
+  "mapNote": "The map marker identifies a regional grid reference on USGS plate 1. The location of any remaining dump material is unresolved."
+}
