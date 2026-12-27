@@ -1,0 +1,81 @@
+.bridge {
+  background: linear-gradient(112deg, #1f2220, #141b1d 52%);
+  border-bottom: 1px solid #ffffff20;
+}
+.bridge a {
+  width: var(--shell);
+  margin: auto;
+  display: flex;
+  align-items: center;
+  gap: clamp(22px, 3vw, 54px);
+  padding: 30px 0;
+}
+.caseTime {
+  border-right: 1px solid #eee3;
+  padding-right: clamp(22px, 3vw, 54px);
+  display: grid;
+  gap: 6px;
+  flex-shrink: 0;
+  color: var(--ore);
+}
+.caseTime span {
+  font: 500 11px/1.2 var(--mono);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+.caseTime strong {
+  font: 480 38px/1.1 var(--font-sans);
+  letter-spacing: -0.05em;
+}
+.caseTime small {
+  font-size: 15px;
+  letter-spacing: 0;
+}
+.bridge h2 {
+  font: 430 clamp(28px, 2.25vw, 37px) / 1.2 var(--font-display);
+  letter-spacing: -0.03em;
+}
+.bridge p {
+  color: #b7c1bf;
+  font-size: 16px;
+  margin-top: 3px;
+}
+.go {
+  margin-left: auto;
+  color: var(--ore);
+  font-size: 16px;
+  font-weight: 560;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.go svg {
+  transition: transform 0.22s;
+}
+.bridge a:hover .go svg {
+  transform: translateX(6px);
+}
+@media (max-width: 850px) {
+  .bridge a {
+    flex-wrap: wrap;
+    gap: 13px;
+  }
+  .caseTime {
+    display: flex;
+    align-items: center;
+    flex-direction: row-reverse;
+    gap: 12px;
+    border: 0;
+    width: 100%;
+    justify-content: flex-end;
+  }
+  .caseTime strong {
+    font-size: 25px;
+  }
+  .go {
+    margin-left: 0;
+  }
+  .bridge p {
+    font-size: 15px;
+  }
+}
