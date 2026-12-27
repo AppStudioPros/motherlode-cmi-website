@@ -85,9 +85,20 @@ function lamartine(q, record) {
     record.sourcePage +
     ".";
   if (
-    /\b(map|pin|where|coordinates|marker|location|terrain|district)\b/.test(q)
+    /\b(map|pins?|where|coordinates|marker|location|terrain|district|portal|gps|directions)\b/.test(
+      q,
+    )
   )
     return answer(record.district + ". " + record.mapNote, terrain);
+  if (
+    /\b(sale|available|lease|asking price|listing|listed|buy|access|visit|claims?|ownership|owns?|owners?)\b/.test(
+      q,
+    )
+  )
+    return answer(
+      "Ownership, sale or lease availability, claim status and access for Lamartine remain unverified. Confirm the property and responsible party before discussing terms or fieldwork.",
+      history,
+    );
   if (
     /\b(close|closed|closure|shut|shutdown|reopen|operate|operating)\b/.test(q)
   )
@@ -110,41 +121,18 @@ function lamartine(q, record) {
   );
 }
 
-// Only summarize the closure narratives. Some seed descriptions also contain
-// unsupported claims about present operations or what might remain underground.
-const closure = {
-  argo: "The example cites wartime restrictions on gold mining in 1942 followed by the 1943 tunnel collapse.",
-  phoenix:
-    "The example describes intermittent activity starting in 1871. It establishes neither a final closure date nor present operating status.",
-  bobtail:
-    "The example attributes closure to flooding, rising costs and declining grades.",
-  gloryhole:
-    "The example attributes closure in 1937 to exhaustion of ore that could be worked economically at the time.",
-  cardinal: "The example attributes the 1958 closure to lower tungsten prices.",
-  comet:
-    "The example links the 1928 closure to the owner’s death and dissolution of the estate.",
-  fivetwenty:
-    "The example cites the silver crash and limits on what contemporary methods could recover from accessible veins.",
-  russell:
-    "The example describes a decline after the 1893 silver crash and lower-grade operations through 1916.",
-  barneymike:
-    "The example links the end of operations to costs after intermittent production through 1925.",
-  alpsmine:
-    "The example describes a 1907 cave-in and a decision to close the mine.",
-};
+// Read the same dated sources as the tablet. Never infer closure from the last event.
 function timeline(m) {
-  if (m.id === "caribou") {
-    return "Caribou’s reviewed record includes a 1948 reopening (USGS TEI 228) and silver concentrate production in early 1953 (Colorado Bureau of Mines, p. 17). A 1947 end date misses both events. The final closure date and cause are unresolved.";
-  }
-  const span = m.operational_period.split(" (")[0].replace(" - ", "–");
-  return (
-    m.name +
-    " appears in the demo for " +
-    span +
-    ". " +
-    closure[m.id] +
-    " Verify the account against dated mine records."
-  );
+  if (!m.history_events?.length)
+    return (
+      m.name +
+      " has no verified operating timeline or closure account in this demo. " +
+      m.close_reason
+    );
+  const events = m.history_events
+    .map((e) => e.year + " · " + e.text + " (" + e.source + ")")
+    .join(" ");
+  return m.name + " — " + events + " " + m.close_reason;
 }
 
 function overview(m) {
@@ -152,7 +140,7 @@ function overview(m) {
     m.name +
     " is shown near " +
     m.town +
-    ". The example lists " +
+    ". The modeled example uses " +
     m.commodity_primary.toLowerCase() +
     " as the primary commodity and " +
     m.commodities_secondary.join(", ") +
@@ -165,6 +153,14 @@ function overview(m) {
 
 export function mineAnswer(question, mine, mines, lamartineReview) {
   const q = words(question);
+  if (
+    /\b(evidence (labels|key|classes|classifications)|what (is|does) (verified|unverified|modeled|historical)( mean)?)\b/.test(
+      q,
+    )
+  )
+    return answer(
+      "Verified means a particular value matches the cited source. Historical describes a dated record. Modeled covers illustrative inputs, calculations and simulations. Unverified means the evidence is missing or unresolved. A verified historical value cannot establish current grade or access rights.",
+    );
   const named = mentioned(q, mines);
   const m = named[0] ?? mine;
   if (
@@ -259,7 +255,7 @@ export function mineAnswer(question, mine, mines, lamartineReview) {
       );
       if (hits.length)
         return answer(
-          "The demo lists " +
+          "The model lists " +
             metal +
             " among the commodities for " +
             hits.map((site) => site.name).join(", ") +
@@ -283,8 +279,7 @@ export function mineAnswer(question, mine, mines, lamartineReview) {
     if (named.length === 2) {
       const caption = (site) => {
         if (site.id === "lamartine") return lamartineReview.finding;
-        if (site.id === "caribou")
-          return "Caribou’s reviewed record documents silver concentrate production in 1953. Its final closure date is unresolved.";
+        if (site.history_events?.length) return timeline(site);
         return (
           site.name +
           " is a " +
@@ -333,19 +328,25 @@ export function mineAnswer(question, mine, mines, lamartineReview) {
 
   if (m.id === "lamartine")
     return named.length ||
-      /\b(process|processed|milled|mill|closed?|closure|history|1951|dump|source|record|site|material|access|grade|inventory|score|tonnage|mine|ownership|owners?|owns?|claim|verify|remaining|recover|recovery|profit|value|methods?|modern|metals?|minerals?|worth|safe|date|test|sample|sampling|reopened|shutdown|location|satellites?|map|terrain|imagery|tonnes|proven)\b/.test(
+      /\b(process|processed|milled|mill|closed?|closure|history|1951|dump|source|record|site|material|access|grade|inventory|score|tonnage|mine|ownership|owners?|owns?|claims?|sale|available|lease|asking price|listing|listed|buy|visit|pins?|coordinates|marker|portal|gps|directions|where|verify|remaining|recover|recovery|profit|value|methods?|modern|metals?|minerals?|worth|safe|date|test|sample|sampling|reopened|shutdown|location|satellites?|map|terrain|imagery|tonnes|proven)\b/.test(
         q,
       )
       ? lamartine(q, lamartineReview)
       : null;
 
   const say = (text) => answer(text, card(m));
+  if (
+    /\b(pin|pins|marker|location|portal|shaft location|coordinates|gps|directions|where is)\b/.test(
+      q,
+    )
+  )
+    return say(m.name + " · " + m.town + ". " + m.location_basis);
   if (m.id === "caribou" && /\b(pitchblende|uranium|1040 level)\b/.test(q))
     return say(
       "USGS TEI 228 (1954) reports that crews found pitchblende while reopening Caribou’s 1040 level in 1948. The record does not establish a current uranium inventory.",
     );
   if (
-    /\b(owns?|ownership|owned|owners?|access|permissions?|claims?|available for sale|sale|lease|buy|visit|enter|safe|safety|hazards?|mercury)\b/.test(
+    /\b(owns?|ownership|owned|owners?|access|permissions?|claims?|available for sale|available|asking price|listing|listed|sale|lease|buy|visit|enter|safe|safety|hazards?|mercury)\b/.test(
       q,
     )
   )
@@ -367,7 +368,7 @@ export function mineAnswer(question, mine, mines, lamartineReview) {
     );
 
   if (
-    /\b(close[ds]?|closing|closure|shut|shutdown|abandoned|stopped|reopen(ed)?|operated|operating period|timeline|history|what happened|1947|1948|1953|last production|historical records?)\b/.test(
+    /\b(close[ds]?|closing|closure|shut|shutdown|abandoned|stopped|reopen(ed)?|operated|operating period|timeline|history|what happened|1947|1948|1953|last production|historical records?|cave in|collapse|fatalities|production history|source|sources|documented|evidence|proof|production|concentrate)\b/.test(
       q,
     )
   )
@@ -440,7 +441,7 @@ export function mineAnswer(question, mine, mines, lamartineReview) {
 
   if (/\b(geology|geological|formation|host rock)\b/.test(q))
     return say(
-      "The example lists this setting for " +
+      "The model assumes this geological setting for " +
         m.name +
         " — " +
         m.geological_formation +
@@ -460,13 +461,6 @@ export function mineAnswer(question, mine, mines, lamartineReview) {
             ", start with dated operating and process records. Trace the material to a present inventory, check for overlapping piles and establish who can authorize access before designing tests.",
     );
 
-  if (
-    m.id === "caribou" &&
-    /\b(source|sources|documented|evidence|proof|production|concentrate|pitchblende)\b/.test(
-      q,
-    )
-  )
-    return say(timeline(m));
   if (
     named.length ||
     /\b(this mine|selected mine|this site|mined|minerals|metals|commodit(y|ies)|located|where is (it|the mine|that mine)|location|what is here|what is there|what did they mine)\b/.test(

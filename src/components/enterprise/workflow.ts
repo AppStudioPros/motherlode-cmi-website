@@ -13,7 +13,7 @@ export type Tools = {
   data: CaseState;
   patch: (p: Partial<CaseState>) => void;
   go: (area: Area) => void;
-  advance: (p?: Partial<CaseState>) => void;
+  advance: () => void;
 };
 export const names: Record<Area, string> = {
   Case: "Command center",

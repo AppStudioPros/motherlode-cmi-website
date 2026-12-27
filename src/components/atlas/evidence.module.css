@@ -7,6 +7,7 @@
 .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: 5px; }
 .fields button { display: grid; grid-template-rows: auto auto; min-width: 0; align-content: center; gap: 3px; padding: 9px 10px; text-align: left; border: 1px solid #394845; border-radius: 4px; background: #10191c; color: inherit; cursor: pointer; font-family: inherit; }
 .fields button:hover { border-color: #7e9286; }
+.fields [data-evidence] { justify-self: start; margin-bottom: 2px; }
 .fields button[aria-pressed=true] { background: color-mix(in srgb, var(--atlas-accent) 9%, #10191c); border-color: color-mix(in srgb, var(--atlas-accent) 75%, #45534e); }
 .fieldLabel, .fieldValue { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .fieldLabel { color: #c3cec6; font-size: 11px; }
@@ -15,7 +16,7 @@
 .bar i { display: block; height: 100%; background: var(--atlas-accent); opacity: .8; }
 .detail { min-width: 0; }
 .reading { border-left: 2px solid var(--atlas-accent); padding: 5px 0 5px 15px; }
-.readingLabel { font-size: 11px; font-weight: 650; color: #b4c4bf; }
+.readingLabel { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; font-size: 11px; font-weight: 650; color: #b4c4bf; }
 .readingValue { display: block; color: #f0f3e7; font-size: clamp(16px, 1.35vw, 20px); line-height: 1.32; margin: 5px 0; overflow-wrap: anywhere; }
 .reading p { color: #d3ded7; font-size: 13px; line-height: 1.5; margin: 6px 0; }
 .source { margin-top: 10px; color: #a7b9b0; font-size: 11px; }

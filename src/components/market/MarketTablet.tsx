@@ -1,6 +1,8 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import Icon from "@/components/FieldIcons";
+import { EvidenceBadge } from "@/components/Evidence";
+import { publicListing } from "./publicListing";
 import {
   LOT,
   marketKey,
@@ -8,7 +10,6 @@ import {
   plans,
   currency,
   readCase,
-  lotStatus,
   startCase,
 } from "./case";
 import { opportunities as items } from "./records";
@@ -63,21 +64,9 @@ export default function MarketTablet() {
         ?.focus();
   }, [expanded]);
   const item = items[choice],
-    hero = choice === 0,
+    hero = item.id === LOT.id,
     reviewed = hero && assayShared(sc);
-  const status = hero
-    ? lotStatus(sc)
-    : ["", "Survey review", "Access pending", "Sample needed"][choice];
-  const comment =
-    hero && sc.step > 1
-      ? sc.step === 2
-        ? "A new sample was requested. The lot is on hold until current results are reviewed."
-        : sc.step === 3
-          ? "New assay received. The operator is reviewing it before release."
-          : !reviewed
-            ? "Additional evidence requested. The offer remains on hold."
-            : "The buyer requested a pilot. Commercial terms are still open."
-      : item.question;
+  const { status, comment, match } = publicListing(item, sc.step, reviewed);
   const visible = all.filter(
     (n) =>
       (!watch || saved.includes(n)) && (!filter || items[n].kind === filter),
@@ -198,7 +187,8 @@ export default function MarketTablet() {
                   <div className={s.headline}>
                     <div>
                       <small>
-                        {item.id} &nbsp;·&nbsp; {item.region}
+                        {item.id} &nbsp;·&nbsp; {item.region}{" "}
+                        <EvidenceBadge kind="Modeled" />
                       </small>
                       <h2>{item.name}</h2>
                     </div>
@@ -283,18 +273,12 @@ export default function MarketTablet() {
                         {item.party} → {item.partner}
                       </p>
                       <dl>
-                        {item.match.map(([label, requested, value], i) => (
+                        {match.map(([label, requested, value]) => (
                           <div key={label}>
                             <dt>
                               {label} · {requested}
                             </dt>
-                            <dd>
-                              {reviewed && i > 0
-                                ? i === 1
-                                  ? LOT.newGrade
-                                  : LOT.impurity
-                                : value}
-                            </dd>
+                            <dd>{value}</dd>
                           </div>
                         ))}
                       </dl>
@@ -356,6 +340,8 @@ export default function MarketTablet() {
                                   ? "Seller countered at "
                                   : "Seller will consider "}
                                 {currency(revised)} {item.unit}.
+                                {proposed > ask &&
+                                  " This demo caps replies at the asking price."}
                               </p>
                               {offer.phase === "counter" ? (
                                 <button
@@ -427,7 +413,14 @@ export default function MarketTablet() {
     </div>
   );
   return (
-    <section data-aci-lot={item.id} data-aci-name={item.name} data-aci-release={reviewed ? "shared" : "private"} id="market-demo" className={s.hero}>
+    <section
+      data-aci-lot={visible.length ? item.id : undefined}
+      data-aci-name={visible.length ? item.name : undefined}
+      data-aci-stage={visible.length && hero ? sc.step : undefined}
+      data-aci-release={reviewed ? "shared" : "private"}
+      id="market-demo"
+      className={s.hero}
+    >
       <div className={s.inner}>
         <div className={s.copy}>
           <p className={s.label}>MotherLode Marketplace</p>
@@ -455,7 +448,8 @@ export default function MarketTablet() {
         </div>
         <div className={s.device}>{!expanded && screen(false)}</div>
       </div>
-      <dialog data-aci-host="market"
+      <dialog
+        data-aci-host="market"
         aria-label="Expanded marketplace"
         ref={dialog}
         className={s.dialog}

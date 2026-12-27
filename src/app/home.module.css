@@ -430,3 +430,13 @@
     width: 18px;
   }
 }
+
+.evidenceGuide {
+  width: var(--shell);
+  margin: clamp(36px, 4vw, 64px) auto 0;
+}
+.evidenceGuide h3 {
+  color: var(--fg);
+  font: 450 clamp(24px, 2.2vw, 32px)/1.15 var(--font-display);
+  letter-spacing: -0.02em;
+}

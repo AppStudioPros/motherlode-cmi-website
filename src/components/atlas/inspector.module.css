@@ -1,7 +1,8 @@
 .stage{position:relative;isolation:isolate}
+.pinNote{display:flex;align-items:center;gap:8px;padding:8px 12px;color:#c5cfcb;font-size:12px;line-height:1.45;border-top:1px solid #34413f}
 .inspector{color:#eef2ec;border-top:1px solid #41524f;background:linear-gradient(115deg,#182729,#101b20);padding:10px 14px}
 .inspectTitle,.inspectValue,.choices,.readout,.profileTitle,.profileFoot,.commands{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.inspectTitle{justify-content:space-between;margin-bottom:8px}.inspectTitle strong{font-size:15px}.inspectTitle span{color:var(--atlas-accent);font:600 12px/1.35 ui-monospace,monospace}
+.inspectTitle{position:relative;padding-right:28px;row-gap:2px;margin-bottom:8px}.inspectTitle strong{font-size:15px}.inspectTitle span{color:var(--atlas-accent);font:600 12px/1.35 ui-monospace,monospace}
 .inspector button,.commands button,.readout button,.profile button{border:1px solid #50615e;border-radius:4px;padding:5px 9px;background:#132022;color:#e5ebe8;font-family:inherit;font-weight:600;line-height:1.4;font-size:12px;cursor:pointer}
 .choices button[aria-pressed=true],.commands button[aria-pressed=true]{border-color:var(--atlas-accent);color:var(--atlas-accent);background:#26302d}
 .inspectValue{font-size:13px;margin:9px 0 0;align-items:baseline}.inspectValue b{font-weight:550;color:#afbfbb}.inspectValue strong{color:#f4f3e7;font-size:14px}.inspectValue button{margin-left:auto;text-decoration:underline;border:0;background:transparent;color:var(--atlas-accent)}
@@ -11,4 +12,4 @@
 @media(min-width:950px){.stage[data-focused=true] .inspector{position:absolute;left:12px;bottom:12px;border:1px solid #536261;border-radius:7px;width:min(400px,48%);background:linear-gradient(120deg,#172427f7,#0f191cf5);box-shadow:0 6px 20px #0005}.stage[data-focused=true]:has(.inspector) [class*="annotation"]{left:auto;right:9px}}
 @media(max-width:600px){.inspector{padding:9px}.choices{gap:4px}.choices button{min-height:34px}.commands{gap:5px;padding:6px 9px}.profileFoot{font-size:10px}}
 
-.inspectTitle button{margin-left:auto;background:transparent;border:0;padding:2px 6px;font-size:18px}
+.inspectTitle button{position:absolute;right:-3px;top:-4px;background:transparent;border:0;padding:2px 6px;font-size:18px}

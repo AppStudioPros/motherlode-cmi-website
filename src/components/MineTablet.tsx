@@ -5,6 +5,7 @@ import { MINES, getMine, type Mine } from "@/app/demo/_data/mines";
 import { loadGround, sampleGround, type Grid } from "./atlas/model";
 import { drawMap } from "./atlas/draw";
 import Icon from "./FieldIcons";
+import { EvidenceBadge } from "./Evidence";
 import s from "./MineTablet.module.css";
 
 const views = [
@@ -109,7 +110,8 @@ function Terrain({
             onLostPointerCapture={() => (drag.current = null)}
           />
           <span className={s.coords}>
-            {mine.lat.toFixed(4)}° N &nbsp; {Math.abs(mine.lng).toFixed(4)}° W
+            <EvidenceBadge kind={mine.evidence.location} />{" "}
+            {mine.historical_review ? "District reference" : "Approximate pin"}
           </span>
           <button
             className={s.marker}
@@ -177,6 +179,7 @@ function SiteHistory({ mine, next }: { mine: Mine; next: () => void }) {
   const ref = mine.historical_review;
   return (
     <>
+      <EvidenceBadge kind={mine.evidence.history} />
       <h3>{mine.name}</h3>
       {ref ? (
         <>
@@ -200,15 +203,17 @@ function SiteHistory({ mine, next }: { mine: Mine; next: () => void }) {
               </a>
             </div>
           ))}
-          <p>Final closure date and cause remain unresolved.</p>
+          <p>
+            <EvidenceBadge kind="Unverified" /> {mine.close_reason}
+          </p>
         </>
       ) : (
         <>
-          <strong>Illustrative record · {mine.operational_period}</strong>
+          <strong>Operating history needs a dated source.</strong>
           <p>{mine.close_reason}</p>
           <p>
             {mine.inventory_note ||
-              "Check this account against dated mine records before relying on it."}
+              "The map pin is approximate. Confirm the site identity, access rights and material location before planning fieldwork."}
           </p>
         </>
       )}
@@ -232,12 +237,12 @@ function ReviewPanel({
 }) {
   const proposal = mine.historical_review
     ? "Locate inventory records after the 1951–52 mill run."
-    : mine.history_events
+    : mine.id === "caribou"
       ? "Request mill logs for the 1953 production period before choosing a sample."
       : "Verify the process records and trace the material to its present location.";
   return (
     <>
-      <strong>Simulated review · local to this page</strong>
+      <EvidenceBadge kind="Modeled" /> Simulation · this page only
       <h3>{mine.name}</h3>
       <p>
         <b>ACI suggestion</b> · {proposal}
@@ -408,10 +413,16 @@ export default function MineTablet() {
                   <SiteHistory mine={mine} next={() => goto(2)} />
                 ) : tab === 2 ? (
                   <>
-                    <strong>Screening example · untested</strong>
+                    <EvidenceBadge kind="Modeled" /> Screening example ·
+                    untested
                     <h3>Then and now</h3>
                     <p>
-                      <b>Historic process</b> · {mine.recovery_method_used}
+                      <b>
+                        {mine.historical_review
+                          ? "Documented process"
+                          : "Assumed past process"}
+                      </b>{" "}
+                      · {mine.recovery_method_used}
                     </p>
                     <p>
                       <b>Option to investigate</b> ·{" "}
@@ -444,13 +455,15 @@ export default function MineTablet() {
               {mine.town}
             </div>
             <div>
-              <small>Elevation</small>
+              <small>Map elevation</small>
               {level == null
                 ? "—"
                 : Math.round(level).toLocaleString("en-US") + " m"}
             </div>
             <div>
-              <small>Primary metal</small>
+              <small>
+                {mine.historical_review ? "Record" : "Metal in model"}
+              </small>
               {mine.historical_review ? "Multiple" : mine.commodity_primary}
             </div>
             <a href={href}>
@@ -463,7 +476,13 @@ export default function MineTablet() {
     );
   }
   return (
-    <section data-aci-mine={mine.id} data-aci-name={mine.name} id="demo" aria-label="Interactive mine demo" className={s.hero}>
+    <section
+      data-aci-mine={mine.id}
+      data-aci-name={mine.name}
+      id="demo"
+      aria-label="Interactive mine demo"
+      className={s.hero}
+    >
       <div className={s.inner}>
         <div className={s.copy}>
           <p className={s.kicker}>Critical minerals intelligence</p>
@@ -489,7 +508,8 @@ export default function MineTablet() {
         </div>
         <div className={s.device}>{!expanded && device(false)}</div>
       </div>
-      <dialog data-aci-host="mine"
+      <dialog
+        data-aci-host="mine"
         className={s.dialog}
         ref={dialog}
         onClose={() => expand(false)}

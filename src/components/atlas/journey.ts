@@ -8,6 +8,7 @@ export function journeyFor(id: string): Journey | undefined {
   if (mine.historical_review) {
     const review = mine.historical_review;
     return {
+      kind: "Historical",
       title: 'What remains after historical dump processing?',
       context: review.sourceTitle + ', p. ' + review.sourcePage + '. ' + review.mapNote,
       metrics: [
@@ -40,14 +41,11 @@ export function journeyFor(id: string): Journey | undefined {
   const primary = mine.commodity_primary;
   const bycatch = mineral?.label.toLowerCase();
   return {
+    kind: "Modeled",
     title: bycatch
       ? primary + " workings with potential " + bycatch + " bycatch"
       : primary + " remaining-grade and tailings screen",
-    context:
-      "Illustrative grades, tonnages and scores · " +
-      mine.town +
-      " · " +
-      mine.operational_period,
+    context: "Illustrative grades, tonnages and scores. No current assay or site access is established.",
     metrics: [
       {
         label: tailingsLabel,

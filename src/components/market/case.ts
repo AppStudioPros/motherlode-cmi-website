@@ -92,14 +92,17 @@ export function assayShared(st: CaseState) {
     st.step === 4 &&
     st.decision === "pilot" &&
     st.checks.length === gates.length &&
-    st.checks.every(Boolean)
+    st.checks.every((checked) => checked === true)
   );
 }
 export function lotStatus(st: CaseState) {
-  if (st.step < 2) return "Review needed";
-  if (st.step === 2) return "Sample pending";
-  if (st.step === 3) return "Lab review";
-  return assayShared(st) ? "Pilot requested" : "On hold";
+  return publicLotStatus(st.step, assayShared(st));
+}
+export function publicLotStatus(step: number, shared: boolean) {
+  if (step < 2) return "Review needed";
+  if (step === 2) return "Sample pending";
+  if (step === 3) return "Lab review";
+  return step === 4 && shared ? "Pilot requested" : "On hold";
 }
 export const caseKey = "mlcmi:market-cb18:v1";
 export const marketKey = "mlcmi:watch:v1";
@@ -125,7 +128,9 @@ export function readCase(): CaseState {
       (v.step < 3 || v.checks.every(Boolean)) &&
       typeof v.reviewSaved === "boolean" &&
       (!v.reviewSaved || v.step === 4) &&
-      (v.step === 4 ? v.decision !== "" : v.decision === "")
+      // Lab review can hold an unfinished draft. Day 30 requires an explicit choice.
+      (v.step >= 3 || v.decision === "") &&
+      (v.step !== 4 || v.decision !== "")
     )
       return v;
   } catch {}

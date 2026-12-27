@@ -1,8 +1,10 @@
+import type { EvidenceKind } from '@/components/Evidence';
+
 export type Site = {
   id: string; name: string; lat: number; lng: number; score: number | null; band: string;
-  place: string; group: string; formation: string; facts: [string, string][];
-  evidence: { name: string; text: string }[]; report?: string;
-  source?: { label: string; href: string; sample: string };
+  place: string; group: string; formation: string; facts: [string, string, EvidenceKind][];
+  report?: string; sample?: string;
+  sources: { label: string; href: string }[];
 };
 export type AtlasConfig = {
   name: string; region: string; unit: string; accent: string; kind: 'mine' | 'well';

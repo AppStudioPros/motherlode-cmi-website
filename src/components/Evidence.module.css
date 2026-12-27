@@ -1,0 +1,76 @@
+.badge[data-evidence] {
+  --tone: #92dec8;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  vertical-align: middle;
+  gap: 6px;
+  color: var(--tone);
+  border: 1px solid color-mix(in srgb, var(--tone) 34%, transparent);
+  background: color-mix(in srgb, var(--tone) 8%, #101616);
+  border-radius: 4px;
+  padding: 4px 7px;
+  letter-spacing: 0.045em;
+  font:
+    650 11px/1.1 ui-monospace,
+    monospace;
+  text-transform: none;
+  white-space: nowrap;
+}
+.badge[data-evidence="Historical"] {
+  --tone: #f0c881;
+}
+.badge[data-evidence="Modeled"] {
+  --tone: #accef3;
+}
+.badge[data-evidence="Unverified"] {
+  --tone: #d3c8c0;
+}
+.badge[data-evidence]::before {
+  content: "";
+  display: block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  background: currentColor;
+}
+.badge[data-evidence="Unverified"]::before {
+  background: transparent;
+}
+.key {
+  margin: 16px 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 185px), 1fr));
+  gap: 14px 20px;
+  padding: 16px 0;
+  border-block: 1px solid #ffffff24;
+  text-align: left;
+}
+.key dt,
+.key dd {
+  margin: 0;
+  padding: 0;
+  font: 400 13px/1.45 var(--font-sans, system-ui);
+  letter-spacing: normal;
+  text-transform: none;
+  color: #c4cfcc;
+}
+.key dd {
+  margin-top: 6px;
+}
+@media (max-width: 520px) {
+  .key {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .key > div {
+    display: grid;
+    grid-template-columns: 103px 1fr;
+    align-items: baseline;
+    gap: 6px;
+  }
+  .key dd {
+    margin: 0;
+  }
+}

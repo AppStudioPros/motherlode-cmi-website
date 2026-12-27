@@ -1,10 +1,17 @@
 import { upperTailings, luckyFriday } from "./mine-monitoring-records.js";
+import { colors, stressDiagram } from "./mine-stress.js";
 
 const axisNames = ["Maximum", "Intermediate", "Minimum"];
-const colors = ["#f4c27c", "#8dd7d2", "#b2afd7"];
+
+function evidence(kind) {
+  return `<span class="mi-evidence" data-evidence="${kind}">${kind}</span>`;
+}
 
 function sourceLink(url, label) {
-  return `<a href="${url}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`;
+  return `<a href="${url}" target="_blank" rel="noopener noreferrer">${label}
+    <svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+      <path d="M3 13 13 3M5 3h8v8"/>
+    </svg></a>`;
 }
 
 function checkbox(id, label) {
@@ -25,44 +32,13 @@ function levelControl(label) {
   </div>`;
 }
 
-// Orthographic projection. Bearings are clockwise from north, with plunge positive down.
-function stressDiagram(level, rotation) {
-  const rad = Math.PI / 180;
-  const yaw = rotation * rad;
-  const pitch = 23 * rad;
-  function project(bearing, plunge, magnitude) {
-    const horizontal = magnitude * Math.cos(plunge * rad);
-    const east = horizontal * Math.sin(bearing * rad);
-    const north = horizontal * Math.cos(bearing * rad);
-    const down = magnitude * Math.sin(plunge * rad);
-    return {
-      x: (east * Math.cos(yaw) - north * Math.sin(yaw)) * 0.65,
-      y: (down * Math.cos(pitch) - (east * Math.sin(yaw) + north * Math.cos(yaw)) * Math.sin(pitch)) * 0.65,
-    };
-  }
-  const axes = level.axes.map((axis, i) => {
-    const d = project(axis.bearing, axis.plunge, axis.magnitude);
-    return `<g stroke="${colors[i]}" stroke-width="2.4">
-      <path d="M${145 - d.x},${68 - d.y}L${145 + d.x},${68 + d.y}"/>
-      <circle cx="${145 + d.x}" cy="${68 + d.y}" r="3" fill="${colors[i]}"/></g>`;
-  }).join("");
-  const north = project(0, 0, 68);
-  return `<svg class="mi-diagram" viewBox="0 0 295 138" aria-hidden="true">
-    <g fill="none" stroke="#34433c" stroke-dasharray="3 4">
-      <ellipse cx="145" cy="68" rx="88" ry="33"/><ellipse cx="145" cy="68" rx="53" ry="20"/>
-      <path d="M145 4V131"/></g>
-    <path d="M145 68l${north.x} ${north.y}" stroke="#67766c" stroke-dasharray="2 3"/>
-    <text x="${145 + north.x}" y="${64 + north.y}" text-anchor="middle">N</text>
-    ${axes}<circle cx="145" cy="68" r="3.5" fill="#ecf1e4"/></svg>`;
-}
-
 function waterDiagram(record) {
   if (record.waterDepthFt === null) {
-    return `<p class="mi-value">${record.status}</p>
+    return `${evidence("Historical")}<p class="mi-value">${record.status}</p>
       <span class="mi-visit">Pore-pressure sign · negative</span>`;
   }
   // Draw only the measured ground-to-water distance. Well depths and positions are unreported here.
-  return `<p class="mi-value">≈ ${record.waterDepthFt} ft <small>below local ground</small></p>
+  return `${evidence("Verified")}<p class="mi-value">≈ ${record.waterDepthFt} ft <small>below local ground</small></p>
     <svg class="mi-diagram mi-water" viewBox="0 0 300 80" aria-hidden="true">
       <path d="M15 14H285" stroke="#a99b73"/><text x="21" y="10">Ground</text>
       <path d="M42 15V64m-4 -45l4 -4l4 4m-8 40l4 4l4 -4" stroke="#97c9b9" fill="none"/>
@@ -88,7 +64,7 @@ class MineInstruments extends HTMLElement {
           </div>
         </section>
         <section class="mi-case stress-case" data-case="stress" aria-label="Rock stress at Lucky Friday Mine">
-          <div class="mi-header"><p class="mi-section">Rock stress · ${luckyFriday.location}</p>
+          <div class="mi-header"><p class="mi-section">${evidence("Historical")} Rock stress · ${luckyFriday.location}</p>
             <h3>${luckyFriday.site}</h3><p>${luckyFriday.method}. A stress survey for Ute–Ulay has yet to be verified.</p></div>
           <div class="mi-body">
             ${levelControl("Mine level")}
@@ -163,17 +139,18 @@ class MineInstruments extends HTMLElement {
     });
     this.updateDiagram();
     const readings = level.axes.map((axis, i) => `<div class="mi-result"><span class="mi-row">
-      <i class="mi-axis" aria-hidden="true" style="--axis:${colors[i]}"></i>${axisNames[i]} principal stress</span>
+      <i class="mi-axis" aria-hidden="true" style="--axis:${colors[i]}"></i><span>${axisNames[i]} principal stress
+        <span class="mi-direction">${axis.bearing}° azimuth · ${axis.plunge}° plunge</span></span></span>
       <b>${axis.magnitude} MPa</b></div>`).join("");
     this.querySelector("[data-stress-info]").innerHTML = `${readings}
       <div class="mi-result mi-rule"><span>Vertical stress</span><b>${level.verticalMPa} MPa</b></div>
       <p class="mi-note">${level.note}</p>
-      ${sourceLink(luckyFriday.source, luckyFriday.sourceLabel)}`;
+      ${sourceLink(luckyFriday.source, luckyFriday.sourceLabel + level.table)}`;
     const rockTemperature = level.rockTempC === null
-      ? '<strong>Unreported</strong>'
-      : `<strong>${level.rockTempC} °C</strong> ${sourceLink(luckyFriday.temperatureSource, "Test-site rock temperature · p. 10")}`;
+      ? `${evidence("Unverified")} <strong>Unreported</strong>`
+      : `${evidence("Verified")} <strong>${level.rockTempC} °C</strong> ${sourceLink(luckyFriday.temperatureSource, "Test-site rock temperature · p. 10")}`;
     this.querySelector("[data-thermal-info]").innerHTML = `<p>${luckyFriday.site} · ${level.level} &nbsp; ${rockTemperature}</p>
-      <p class="mi-caption">Ute–Ulay · No verified downhole temperature log in the cited records.</p>`;
+      <p class="mi-caption">${evidence("Unverified")} Ute–Ulay · No verified downhole temperature log in the cited records.</p>`;
   }
 }
 customElements.define("mine-instruments", MineInstruments);

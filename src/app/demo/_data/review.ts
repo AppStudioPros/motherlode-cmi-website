@@ -3,7 +3,7 @@ import type { Mine } from "./mines";
 export const reviewThemes = [
   { id: "mrds", label: "Mineral inventory", source: "USGS MRDS" },
   { id: "blm", label: "Land & claims", source: "BLM MLRS" },
-  { id: "ussbulletin", label: "Historic production", source: "USGS bulletins" },
+  { id: "ussbulletin", label: "Historical records", source: "USGS bulletins" },
   { id: "sentinel", label: "Surface signatures", source: "Sentinel-2" },
   {
     id: "statesurvey",
@@ -13,7 +13,7 @@ export const reviewThemes = [
   { id: "marketplace", label: "Listing evidence", source: "Public listings" },
   {
     id: "newspapers",
-    label: "Operating history",
+    label: "Closure history",
     source: "Historical newspapers",
   },
   {
@@ -24,62 +24,85 @@ export const reviewThemes = [
 ] as const;
 export type ThemeId = (typeof reviewThemes)[number]["id"];
 
+// These are review destinations, not services queried by the demo.
+export function themeEvidence(mine: Mine, key: ThemeId) {
+  switch (key) {
+    case "mrds":
+      return mine.evidence.inventory;
+    case "blm":
+      return mine.evidence.claims;
+    case "ussbulletin":
+      return mine.evidence.history;
+    case "newspapers":
+      return mine.evidence.closure;
+    case "statesurvey":
+      return mine.evidence.geology;
+    case "sentinel":
+      return mine.evidence.satellite;
+    case "marketplace":
+      return mine.evidence.availability;
+    case "superfund":
+      return mine.evidence.hazards;
+  }
+}
+
 export function reviewField(mine: Mine, key: ThemeId): string {
   if (mine.historical_review) {
     const record = mine.historical_review;
     const answers: Record<ThemeId, string> = {
-      mrds: 'Present mineral grade and inventory are unverified.',
-      blm: 'Ownership, current claim status and access authority remain unresolved.',
-      ussbulletin: record.finding + ' ' + record.sourceTitle + ', p. ' + record.sourcePage + '.',
-      sentinel: 'No satellite scene is included in this historical review.',
+      mrds: "Present mineral grade and inventory are unverified.",
+      blm: "Ownership, current claim status and access authority remain unresolved.",
+      ussbulletin:
+        record.finding +
+        " " +
+        record.sourceTitle +
+        ", p. " +
+        record.sourcePage +
+        ".",
+      sentinel: "No satellite scene is included in this historical review.",
       statesurvey: record.mapNote,
-      marketplace: 'Sale or lease availability has not been verified.',
-      newspapers: 'The available record documents dump processing. A full operating chronology is unresolved.',
-      superfund: 'Site-specific environmental status has not been verified.',
+      marketplace: "Sale or lease availability has not been verified.",
+      newspapers:
+        "The available record documents dump processing. A full operating chronology is unresolved.",
+      superfund: "Site-specific environmental status has not been verified.",
     };
     return answers[key];
   }
   switch (key) {
     case "mrds":
       return (
+        "Screening assumptions for " +
         [mine.commodity_primary, ...mine.commodities_secondary].join(", ") +
-        ". Remaining grade estimate: " +
+        ". Modeled grade range from " +
         mine.estimated_remaining_grade_low +
         " to " +
         mine.estimated_remaining_grade_high +
-        "."
+        ". Current inventory and grade still require field evidence."
       );
     case "blm":
-      return (
-        mine.claim_status + ". Ownership category: " + mine.owner_type + "."
-      );
+      return "Ownership, current claims and permission to enter remain unverified.";
     case "ussbulletin":
       return (
-        mine.production_volume +
-        ". Historical recovery: " +
-        mine.recovery_method_used +
-        "."
+        mine.history_events
+          ?.map((e) => e.year + " · " + e.text + " (" + e.source + ")")
+          .join(" ") ||
+        "No dated production record has been verified for these workings."
       );
     case "sentinel":
-      return (
-        mine.satellite_signature +
-        ". The imagery itself is unavailable in this record."
-      );
+      return "No satellite scene has been verified for this example. There is no confirmed surface signature.";
     case "statesurvey":
-      return mine.geological_formation;
-    case "marketplace":
-      return mine.for_sale
-        ? "Listing recorded in the sample at " +
-            (mine.listing_price || "an unspecified asking price") +
-            ". Current availability needs confirmation."
-        : "The sample records no listing for this site.";
-    case "newspapers":
-      return mine.operational_period + ". " + mine.close_reason;
-    case "superfund":
       return (
-        "Recorded mercury risk: " +
-        mine.mercury_risk +
-        ". Regulatory and cleanup status require a separate registry check."
+        "Illustrative geological setting for review — " +
+        mine.geological_formation +
+        "."
       );
+    case "marketplace":
+      return "Sale or lease availability and any asking price remain unverified.";
+    case "newspapers":
+      return mine.history_events?.length
+        ? "The dates refer to selected records only. " + mine.close_reason
+        : "Operating history is unverified. " + mine.close_reason;
+    case "superfund":
+      return "Mercury exposure, cleanup and current regulatory status require a site-specific review.";
   }
 }

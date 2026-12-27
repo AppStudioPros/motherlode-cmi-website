@@ -7,7 +7,7 @@ import { frameFor, loadGround, rad, type AtlasConfig, type Frame, type Grid, typ
 import css from './atlas.module.css';
 
 type Props={ config:AtlasConfig; sites:Site[]; area:Site[]; focus?:Site; selected?:Site;
-  band:string; scope:string; miniature?:boolean; spinning?:boolean; labels?:boolean; contours?:boolean; evidence?:boolean;
+  band:string; scope:string; miniature?:boolean; spinning?:boolean; labels?:boolean; contours?:boolean; evidence?:boolean; evidenceLabel?:string;
   screening?:boolean; individual?:boolean; measuring?:boolean; probe?:GroundPoint|null; section?:Section|null; cursor?:number;
   onSample?:(point:GroundPoint,grid:Grid)=>void;
   tilted?:boolean; onPick?:(id:string)=>void; onGroup?:(name:string)=>void; };
@@ -183,14 +183,14 @@ export default function MapView(props:Props) {
       return miniature?<span key={s.id} data-lat={s.lat} data-lng={s.lng} className={css.miniPin} style={style}><i/>{s.name}</span>:
         <button type="button" key={s.id} data-record-id={grouped?undefined:s.id} data-lat={s.lat} data-lng={s.lng} style={style}
           className={css.pin} data-group={grouped||undefined} data-screening={props.screening&&selected?.id===s.id||undefined} data-selected={selected?.id===s.id} data-dim={!matches}
-          aria-label={label+(grouped?' overview':', '+s.band+(s.score === null?'':', score '+s.score))} onClick={()=>grouped?props.onGroup?.(s.group):props.measuring?api.current?.sampleSite(s):props.onPick?.(s.id)}>
+          aria-label={label+(grouped?' overview':', '+s.band+(s.score === null?'':(config.kind==='mine'?', modeled score ':', score ')+s.score)+(config.kind==='mine'?', approximate location':''))} onClick={()=>grouped?props.onGroup?.(s.group):props.measuring?api.current?.sampleSite(s):props.onPick?.(s.id)}>
           <i>{grouped?s.score:''}</i>{(props.labels||grouped||selected?.id===s.id)&&<span>{label}</span>}</button>
     })}</div>
     {!miniature&&<div className={css.tools} data-map-tools>
       <button type="button" aria-label="Rotate or tilt by dragging" aria-pressed={orbit&&!!props.tilted} disabled={!props.tilted} title="Rotate or tilt by dragging" onClick={()=>{orbitRef.current=!orbit;setOrbit(!orbit)}}>✥</button>
       <button type="button" aria-label="Zoom in" onClick={()=>api.current?.zoom(.72)}>+</button><button type="button" aria-label="Zoom out" onClick={()=>api.current?.zoom(1/.72)}>−</button>
       <button type="button" aria-label="Fit map and reset north" title="Fit map · north up" onClick={()=>api.current?.fit()}>⌖</button></div>}
-    {(miniature||focus&&props.evidence)&&<div className={css.annotation} aria-hidden="true">{miniature?config.preview:config.kind==='well'?'Wellbore schematic · illustrative':focus?.evidence[0]?.name}</div>}
+    {(miniature||focus&&props.evidence&&(config.kind==='well'||props.evidenceLabel))&&<div className={css.annotation} aria-hidden="true">{miniature?config.preview:config.kind==='well'?'Wellbore schematic · illustrative':props.evidenceLabel}</div>}
     {error&&<span className={css.warning}>Terrain layer unavailable</span>}
   </div>;
 }

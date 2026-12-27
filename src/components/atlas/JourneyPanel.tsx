@@ -1,10 +1,11 @@
 'use client';
 import { useEffect, useState } from 'react';
+import { EvidenceBadge, type EvidenceKind } from '@/components/Evidence';
 import type { AtlasConfig, Site } from './model';
 import css from './journey.module.css';
 
 export type JourneyMetric = {label:string; value:string; group:string; item:string; detail?:string};
-export type Journey = {title:string; context:string; metrics:JourneyMetric[]; stages:string[]};
+export type Journey = {title:string; context:string; kind:EvidenceKind; metrics:JourneyMetric[]; stages:string[]};
 export type JourneyStage = 'pick'|'ready'|'assessing'|'results'|'detail';
 
 type Props = {
@@ -46,7 +47,7 @@ export default function JourneyPanel({config,stage,site,journey,step,basin,sampl
     <header className={css.selected}>
       <small>{mine?site.place:site.group+' · '+site.place.split(' · ').at(-1)}</small>
       <h3>{mine?site.name:site.formation+' well'}</h3>
-      <p>{mine?site.facts[0]?.[1]+' · '+site.facts[1]?.[1]:site.name}</p>
+      <p>{mine?<><EvidenceBadge kind={site.facts[0][2]}/> {site.facts[0][0]} · {site.facts[0][1]}</>:site.name}</p>
     </header>
     {stage==='ready'&&<button type="button" onClick={onStart} className={css.primary}>{action} <span aria-hidden="true">→</span></button>}
     {stage==='assessing'&&<div className={css.processing} role="status" aria-label={mine?'Screening mine':'Assessing well'}>
@@ -55,7 +56,7 @@ export default function JourneyPanel({config,stage,site,journey,step,basin,sampl
       <button type="button" onClick={onSkip}>Show results now</button>
     </div>}
     {complete&&<section aria-label={mine?'Screening results':'Assessment results'} className={css.results}>
-      <small>{mine?'Screening result':'Recommended pathway'}</small>
+      <small>{mine?<><EvidenceBadge kind={journey.kind}/> Screening result</>:'Recommended pathway'}</small>
       <h4>{journey.title}</h4>
       <div className={css.metrics}>{journey.metrics.map(m=><button type="button" key={m.group+'/'+m.item}
         aria-label={m.label+' · '+m.value} data-evidence-group={m.group} data-evidence-item={m.item}

@@ -2,8 +2,11 @@
 import { useEffect, useRef, useState } from "react";
 import { Brand } from "../SiteChrome";
 import Icon from "../FieldIcons";
+import { EvidenceBadge } from "../Evidence";
 import {
   startCase,
+  assayShared,
+  gates,
   type CaseState,
   lotStatus,
   readCase,
@@ -60,14 +63,15 @@ export default function CommandCenter() {
       window.scrollTo({ top: 0, behavior: "instant" });
     });
   }
-  function advance(updates: Partial<CaseState> = {}) {
+  function advance() {
     if (
       step >= 4 ||
-      (step === 2 && !data.checks.every(Boolean)) ||
-      (step === 3 && !updates.decision)
+      (step >= 2 &&
+        (data.checks.length !== gates.length || !data.checks.every(Boolean))) ||
+      (step === 3 && !["hold", "pilot"].includes(data.decision))
     )
       return;
-    patch({ ...updates, step: step + 1 });
+    patch({ step: step + 1 });
     go("Case");
   }
   const reset = () => {
@@ -93,11 +97,12 @@ export default function CommandCenter() {
     );
   }
   return (
-    <div className={s.app}
+    <div
+      className={s.app}
       data-aci-stage={step}
       data-aci-area={area}
-      data-aci-plan={step >= 2 ? data.plan : undefined}
-      data-aci-release={final && !hold ? "shared" : "private"}
+      data-aci-plan={area !== "Buyer" && step >= 2 ? data.plan : undefined}
+      data-aci-release={assayShared(data) ? "shared" : "private"}
     >
       <header data-site-header className={s.header}>
         <Brand />
@@ -170,6 +175,7 @@ export default function CommandCenter() {
           <div className={s.title}>
             <div>
               <p>
+                <EvidenceBadge kind="Modeled" />{" "}
                 {area === "Portfolio"
                   ? "Highridge Mining · Operations"
                   : "Copper Basin, CO  /  Lot CB-18"}

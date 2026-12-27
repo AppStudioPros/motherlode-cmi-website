@@ -8,8 +8,17 @@ export const metadata: Metadata = {
 export default async function DepthPage({
   searchParams,
 }: {
-  searchParams: Promise<{ mode?: string | string[] }>;
+  searchParams: Promise<{
+    mode?: string | string[];
+    sample?: string | string[];
+  }>;
 }) {
-  const { mode } = await searchParams;
-  return <DepthDocument title="Ute–Ulay millsite depth explorer" mode={mode === "depth" ? "depth" : "surface"} />;
+  const { mode, sample } = await searchParams;
+  return (
+    <DepthDocument
+      title="Ute–Ulay millsite depth explorer"
+      mode={mode === "depth" ? "depth" : "surface"}
+      sample={typeof sample === "string" ? sample : undefined}
+    />
+  );
 }

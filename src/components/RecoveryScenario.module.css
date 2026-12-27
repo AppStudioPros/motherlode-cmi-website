@@ -317,3 +317,10 @@
     appearance: auto;
   }
 }
+
+.header .unit {
+  display: flex;
+  gap: 5px 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}

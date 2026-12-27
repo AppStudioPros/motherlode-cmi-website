@@ -173,7 +173,9 @@ function Plan({ data, patch, go, advance }: Tools) {
           {plans.map((plan, i) => (
             <button
               key={i}
-              onClick={() => patch({ plan: i, reason: "", why: "" })}
+              onClick={() => {
+                if (data.plan !== i) patch({ plan: i, reason: "", why: "" });
+              }}
               aria-pressed={data.plan === i}
             >
               <div>
@@ -404,13 +406,13 @@ function LabDecision({ data, patch, advance, go }: Tools) {
         </div>
         <h2>What should the buyer see?</h2>
         <p className={s.sub}>
-          Share only the approved result or hold it for a second check. Crew
-          details and notes remain internal.
+          Choose one option. Your draft stays private until you advance to day 30.
+          Crew details, costs and notes stay internal.
         </p>
         <div className={s.options}>
           <button
             onClick={() => patch({ decision: "pilot" })}
-            aria-pressed={!hold}
+            aria-pressed={data.decision === "pilot"}
           >
             <b>Share the assay for pilot review</b>
             <p>
@@ -437,7 +439,8 @@ function LabDecision({ data, patch, advance, go }: Tools) {
         </label>
         <button
           className={s.primary}
-          onClick={() => advance({ decision: hold ? "hold" : "pilot" })}
+          disabled={!data.decision}
+          onClick={() => advance()}
         >
           Advance to day 30 <Icon name="arrow" size={17} />
         </button>

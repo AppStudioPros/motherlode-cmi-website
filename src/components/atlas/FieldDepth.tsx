@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { EvidenceBadge } from '@/components/Evidence';
 import type { Site } from './model';
 import css from './FieldDepth.module.css';
 
@@ -56,8 +57,8 @@ export default function FieldDepth({ selected }: { selected: Site }) {
               <summary>Selected mine · {selected.name}</summary>
               <div className={css.selectionBody}>
                 <dl>
-                  {selected.facts.map(([name, value]) => (
-                    <div key={name}><dt>{name}</dt><dd>{value}</dd></div>
+                  {selected.facts.map(([name, value, kind]) => (
+                    <div key={name}><dt>{name}</dt><dd>{value} <EvidenceBadge kind={kind}/></dd></div>
                   ))}
                 </dl>
                 <p>This representative mine record has no depth-resolved pressure, stress or temperature log. The field cases below identify their own locations.</p>

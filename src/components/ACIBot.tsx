@@ -28,6 +28,8 @@ export function ACIBot() {
     selection.mine_id,
     selection.item,
     selection.stage,
+    selection.plan,
+    selection.shared,
     selection.area === "Buyer",
   ].join("|");
   const info = pageInfo(selection, name);
@@ -146,10 +148,16 @@ export function ACIBot() {
           ...selection,
           message: question,
           guided,
-          history: turns
-            .filter((t) => !t.retry)
-            .slice(-3)
-            .map((t) => [t.question.slice(0, 600), t.reply.slice(0, 800)]),
+          history:
+            selection.area === "Buyer"
+              ? []
+              : turns
+                  .filter((t) => !t.retry)
+                  .slice(-3)
+                  .map((t) => [
+                    t.question.slice(0, 600),
+                    t.reply.slice(0, 800),
+                  ]),
         }),
       });
       if (!response.ok) throw new Error();

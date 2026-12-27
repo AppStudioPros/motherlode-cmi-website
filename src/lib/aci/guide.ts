@@ -1,6 +1,12 @@
 import { MINES, type Mine } from "@/app/demo/_data/mines";
 import review from "@/app/demo/_data/lamartine-review.json";
-import { currency, LOT, plans } from "@/components/market/case";
+import {
+  currency,
+  LOT,
+  plans,
+  publicLotStatus,
+} from "@/components/market/case";
+import { publicListing } from "@/components/market/publicListing";
 import { opportunities } from "@/components/market/records";
 import type { Selection } from "./pages";
 import { mineAnswer, resolveMine } from "./mines.mjs";
@@ -114,11 +120,164 @@ export function caseSummary(s: Selection): string {
     " No sale was recorded."
   );
 }
+
+const assayQuestion =
+  /\b(assays?|grades?|arsenic|copper content|copper concentration|impurities|impurity|pad b (?:result|sample)|new readings?|lab results?)\b/;
+const buyerQuestion =
+  /\b(buyer (?:see|view|know|receive|access|preview)|what (?:is|was) shared|was (?:the )?assay shared|what stays (?:internal|private))\b/;
+
+function buyerBrief(s: Selection): string {
+  const released = s.stage === 4 && s.shared === true;
+  return [
+    "Copper Basin (CB-18) · " +
+      LOT.amount +
+      " · " +
+      publicLotStatus(s.stage ?? 0, released) +
+      ".",
+    released
+      ? "The shared sample reports " +
+        LOT.newGrade +
+        " and " +
+        LOT.impurity +
+        "."
+      : "The updated assay has not been shared.",
+    "There is no sale agreement.",
+  ].join(" ");
+}
+
+// Buyer preview only uses approved fields. Never use operator topics, earlier
+// exchanges or free-form generation to decide what to disclose in this role.
+export function buyerAnswer(raw: string, s: Selection): Answer {
+  const q = plain(raw);
+  const intro = introduction(q);
+  if (intro === identity || intro === chatPrivacy || intro === processing)
+    return intro;
+  const limited =
+    /\b(crew|costs?|budget|plan|spend|actual|variance|notes?|charges?|how much|aspen|cedar|price|who|paid)\b/.test(
+      q,
+    );
+  return {
+    reply: (limited ? "Operator details stay internal. " : "") + buyerBrief(s),
+  };
+}
+
+const listingLink = ["Review the listings", "/marketplace#market-demo"];
+function listingAnswer(q: string, s: Selection): Answer | undefined {
+  const market = s.path === "/marketplace";
+  const named = opportunities.find(
+    (o) => q.includes(plain(o.name)) || q.includes(plain(o.id)),
+  );
+  if (!market && !named) return;
+  const selected = opportunities.find((o) => o.id === s.item);
+  const item = named ?? selected;
+  const assay = assayQuestion.test(q);
+  const offer =
+    /\b(offers?|counter ?offers?|countered|conditional draft|bids?|seller reply)\b/.test(
+      q,
+    );
+  const match =
+    /\b(requirements?|criteria|specs|match|limits?|minimum lot)\b/.test(q);
+  const alert = /\b7 ?42(?:am)?\b/.test(q);
+  const brief =
+    /\b(this (?:listing|lot|claim|one|site)|how much|ask(?:ing)? price|records|need to check|check (?:here|on)|what should i|how many|status|brief|pilot|next step|what (?:is|s) next|what now|sample|results?)\b/.test(
+      q,
+    );
+  if (
+    !named &&
+    !assay &&
+    !offer &&
+    !match &&
+    !alert &&
+    !brief &&
+    !buyerQuestion.test(q)
+  )
+    return;
+  if (!item)
+    return {
+      reply:
+        "Choose a listing on the map or clear the Saved filter to see its current evidence.",
+      link: listingLink,
+    };
+  if (market && named && named.id !== selected?.id)
+    return {
+      reply:
+        "Select " +
+        named.name +
+        " (" +
+        named.id +
+        ") on the map to check that listing’s current evidence.",
+      link: listingLink,
+    };
+  if (!market && item.id === LOT.id) return; // Outside Marketplace there is no selected listing or public release signal.
+  const snapshot = publicListing(item, s.stage, s.shared);
+  const label = item.name + " (" + item.id + ")";
+  if (offer && !assay)
+    return {
+      reply:
+        label +
+        " has an example ask of " +
+        currency(item.ask) +
+        " " +
+        item.unit +
+        ". Open Offer, preview a price and simulate the seller’s reply. The demo caps the reply at the asking price. No bid leaves this page.",
+      link: listingLink,
+    };
+  if (alert && item.id === LOT.id)
+    return {
+      reply:
+        "At 7:42 AM, Summit Metals requested a current assay for Copper Basin after the pile moved to Pad B. " +
+        snapshot.comment,
+      link: command,
+    };
+  const title = label + " · " + snapshot.status + ". ";
+  if (assay || buyerQuestion.test(q)) {
+    if (item.id === LOT.id)
+      return {
+        reply:
+          title +
+          (s.shared && s.stage === 4
+            ? "The shared Pad B sample reports " +
+              LOT.newGrade +
+              " and " +
+              LOT.impurity +
+              ". "
+            : "No new result is shared. The March assay predates the move to Pad B and cannot establish the current grade. ") +
+          snapshot.comment,
+        link: command,
+      };
+    return {
+      reply:
+        title +
+        (item.id === "MM-04"
+          ? "The feed assay is pending. No copper grade or impurity result is available. "
+          : "This listing has no reported assay or grade. ") +
+        snapshot.comment,
+      link: listingLink,
+    };
+  }
+  const details = match
+    ? snapshot.match
+        .map(
+          ([label, target, recorded]) =>
+            label + " · " + target + " (" + recorded + ")",
+        )
+        .join(", ") + ". "
+    : item.scale +
+      " at an example ask of " +
+      currency(item.ask) +
+      " " +
+      item.unit +
+      ". ";
+  return {
+    reply: title + details + snapshot.comment,
+    link: item.id === LOT.id ? command : listingLink,
+  };
+}
+
 function walkthrough(q: string, s: Selection): Answer | undefined {
-  const op = s.path === "/enterprise";
+  if (s.path !== "/enterprise") return listingAnswer(q, s);
   const stage = s.stage ?? 0;
   if (
-    op &&
     /\b(replay|reset|restart|another plan|start over|try again|switch crew)\b/.test(
       q,
     )
@@ -127,8 +286,28 @@ function walkthrough(q: string, s: Selection): Answer | undefined {
       reply:
         "Use Restart demo in the top bar and confirm Restart case. That clears this simulated case and the supervisor’s notes. Select a different crew to compare the two paths.",
     };
+  if (buyerQuestion.test(q)) return { reply: buyerBrief(s) };
+  if (assayQuestion.test(q)) {
+    if (stage < 3)
+      return {
+        reply: "The March assay predates the move to Pad B. " + next[stage],
+      };
+    return {
+      reply:
+        "The " +
+        (s.shared ? "shared" : "internal") +
+        " Pad B example reports " +
+        LOT.newGrade +
+        " and " +
+        LOT.impurity +
+        ". The example buyer asks for at least " +
+        LOT.minimum +
+        " and at most " +
+        LOT.limit +
+        ". This sample meets those limits. Process recovery is untested.",
+    };
+  }
   if (
-    op &&
     stage === 4 &&
     s.plan != null &&
     /\b(outcome|results?|my plan|turn out|my crew|how did|actual|budget|day 30|how much|cost|saved|overrun)\b/.test(
@@ -137,73 +316,11 @@ function walkthrough(q: string, s: Selection): Answer | undefined {
   )
     return { reply: caseSummary(s) };
   if (
-    op &&
     /\b(what (?:do i do|should i do|now|next|s next)|what is next|what should we|help me|where do i start|stuck|next step|this screen|how do i (?:move|continue|advance))\b/.test(
       q,
     )
   )
     return { reply: next[stage] };
-  if (
-    (op || s.path === "/marketplace") &&
-    /\b(buyer see|what (?:is|was) shared|new assay|new readings?|pad b (?:grade|result|sample)|updated assay|current assay|new grade|assay results?|arsenic|copper grade|lot grade|show me the (?:grade|assay))\b/.test(
-      q,
-    )
-  ) {
-    if (s.shared || (op && stage === 3 && s.area !== "Buyer"))
-      return {
-        reply:
-          "The " +
-          (s.shared ? "shared" : "internal") +
-          " Pad B example reports " +
-          LOT.newGrade +
-          " and " +
-          LOT.impurity +
-          ". The example buyer asks for at least " +
-          LOT.minimum +
-          " and at most " +
-          LOT.limit +
-          ". This sample meets those limits. Process recovery is untested.",
-      };
-    return {
-      reply:
-        "The buyer has no approved Pad B result. The March assay predates the move, so it cannot establish the lot’s current grade. The operator must review and share a new result first.",
-      link: command,
-    };
-  }
-  const named = opportunities.find(
-    (o) => q.includes(plain(o.name)) || q.includes(plain(o.id)),
-  );
-  const item = named ?? opportunities.find((o) => o.id === s.item);
-  if (
-    item &&
-    (named || s.path === "/marketplace") &&
-    /\b(listing|this (?:lot|claim|one|site)|how much|ask(?:ing)? price|requirements?|records|need to check|check (?:here|on)|what should i|how many|tell me about|what is|what s)\b/.test(
-      q,
-    ) &&
-    !/\b(7 42|how to list|how do i list|day 30|make an offer)\b/.test(q)
-  ) {
-    const brief =
-      item.name +
-      " is a fictional " +
-      item.kind.toLowerCase() +
-      " listing for " +
-      item.scale +
-      ". The example ask is " +
-      currency(item.ask) +
-      " " +
-      item.unit +
-      ". ";
-    const details = /\b(requirements?|criteria|specs|match)\b/.test(q)
-      ? item.match.map((row) => row[0] + " · " + row[1]).join(", ") + "."
-      : item.question;
-    return {
-      reply: brief + details,
-      link:
-        item.id === LOT.id
-          ? command
-          : ["Review the listings", "/marketplace#market-demo"],
-    };
-  }
 }
 export function currentMine(
   question: string,
@@ -232,6 +349,8 @@ export function guide(
   history: Exchange[],
   mine: Mine | null,
 ): Answer | undefined {
+  if (s.path === "/enterprise" && s.area === "Buyer")
+    return buyerAnswer(raw, s);
   const q = plain(raw);
   const a = introduction(q) ?? walkthrough(q, s);
   if (a) return a;
@@ -348,6 +467,14 @@ export function handoff(): Answer {
   };
 }
 export function publicFacts(s: Selection) {
+  if (s.path === "/enterprise" && s.area === "Buyer") return buyerBrief(s);
+  if (s.path === "/marketplace") {
+    const item = opportunities.find((o) => o.id === s.item);
+    return item
+      ? "Only use this fictional listing. The current status and comment supersede older file notes. Do not infer pending or unreleased results. " +
+          JSON.stringify(publicListing(item, s.stage, s.shared))
+      : "No listing is selected. Ask the visitor to select a listing.";
+  }
   return topics
     .filter(
       (t) =>

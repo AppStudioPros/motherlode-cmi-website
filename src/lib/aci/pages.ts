@@ -182,8 +182,34 @@ export function pageInfo(s: Selection, name?: string) {
       ],
     };
   }
-  if (s.path === "/marketplace" && s.item)
-    return { ...base, label: "Marketplace · " + name };
+  if (s.path === "/marketplace") {
+    if (!s.item)
+      return {
+        ...base,
+        intro:
+          "Choose a listing to review the evidence and try a simulated offer.",
+        prompts: ["How does the Marketplace work?", "How do I list a claim?"],
+      };
+    return {
+      ...base,
+      label: "Marketplace · " + (name || s.item),
+      prompts:
+        s.item === "CB-18"
+          ? base.prompts
+          : [base.prompts[0], base.prompts[1], "What are the requirements?"],
+    };
+  }
+  if (s.path === "/enterprise" && s.area === "Buyer")
+    return {
+      label: "CB-18 · Buyer preview",
+      intro:
+        "I can show the current lot status and evidence released to the buyer.",
+      prompts: [
+        "What can the buyer see?",
+        "Was the assay shared?",
+        "Has a sale been agreed?",
+      ],
+    };
   if (s.path === "/enterprise" && s.stage != null) {
     const prompts =
       [

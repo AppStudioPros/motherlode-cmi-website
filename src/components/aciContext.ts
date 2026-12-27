@@ -21,7 +21,8 @@ function selected(path: string): Context {
   if (source?.aciStage != null) {
     selection.stage = Number(source.aciStage);
     selection.area = source.aciArea;
-    if (source.aciPlan != null) selection.plan = Number(source.aciPlan);
+    if (selection.area !== "Buyer" && source.aciPlan != null)
+      selection.plan = Number(source.aciPlan);
   }
   if (source?.aciRelease) selection.shared = source.aciRelease === "shared";
   return { host, selection, name: source?.aciName };

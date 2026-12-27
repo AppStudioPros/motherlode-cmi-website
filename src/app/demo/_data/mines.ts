@@ -1,3 +1,4 @@
+import type { EvidenceKind } from "@/components/Evidence";
 import lamartineReview from "./lamartine-review.json";
 import seedData from "./mines-seed.json";
 
@@ -30,19 +31,60 @@ export interface Mine {
   tailings_volume_estimate: string;
   redig_potential_score: number | null;
   inventory_note?: string;
-  history_events?: { year: number; text: string; source: string; url: string }[];
-  location_basis?: string;
+  history_events?: {
+    year: number;
+    text: string;
+    source: string;
+    url: string;
+  }[];
+  location_basis: string;
+  evidence: Record<
+    | "production"
+    | "location"
+    | "history"
+    | "inventory"
+    | "commodities"
+    | "recovery"
+    | "geology"
+    | "claims"
+    | "closure"
+    | "hazards"
+    | "satellite"
+    | "availability",
+    EvidenceKind
+  >;
   historical_review?: typeof lamartineReview;
 }
 
-const minesArray: Mine[] = seedData.map(mine =>
-  mine.id === lamartineReview.id ? { ...mine, historical_review: lamartineReview } : mine
-);
-export const MINES: Mine[] = minesArray;
+export const MINES: Mine[] = seedData.map((mine): Mine => {
+  const historical_review =
+    mine.id === lamartineReview.id ? lamartineReview : undefined;
+  return {
+    ...mine,
+    historical_review,
+    evidence: {
+      production: mine.id === "caribou" ? "Historical" : "Unverified",
+      location: historical_review ? "Historical" : "Unverified",
+      history:
+        historical_review || mine.history_events?.length
+          ? "Historical"
+          : "Unverified",
+      inventory: historical_review ? "Unverified" : "Modeled",
+      commodities: historical_review ? "Historical" : "Modeled",
+      recovery: historical_review ? "Historical" : "Modeled",
+      geology: historical_review ? "Historical" : "Modeled",
+      claims: "Unverified",
+      closure: "Unverified",
+      hazards: "Unverified",
+      satellite: "Unverified",
+      availability: "Unverified",
+    },
+  };
+});
 export const MINES_BY_ID: Record<string, Mine> = Object.fromEntries(
-  minesArray.map((m) => [m.id, m])
+  MINES.map((m) => [m.id, m]),
 );
 
 export function getMine(id: string): Mine | null {
-  return MINES_BY_ID[id] || null;
+  return Object.hasOwn(MINES_BY_ID, id) ? MINES_BY_ID[id] : null;
 }

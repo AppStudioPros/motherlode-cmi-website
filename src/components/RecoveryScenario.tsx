@@ -2,6 +2,7 @@
 
 import { useId, useState } from "react";
 import { processingScreen, type CopperScenario } from "./recovery-math.mjs";
+import { EvidenceBadge } from "./Evidence";
 import s from "./RecoveryScenario.module.css";
 
 const initial: CopperScenario = {
@@ -80,7 +81,10 @@ export default function RecoveryScenario() {
           </span>
           <div>
             <h3>Illustrative copper scenario</h3>
-            <p>USD per dry tonne of feed</p>
+            <p className={s.unit}>
+              <EvidenceBadge kind="Modeled" />{" "}
+              <span>USD per dry tonne of feed</span>
+            </p>
           </div>
         </div>
         <button
@@ -252,7 +256,9 @@ export default function RecoveryScenario() {
       <p className={s.note}>
         This example values all recovered copper at the selected price. The
         threshold covers processing alone. It excludes excavation, transport,
-        smelter deductions, capital, reclamation and taxes.
+        smelter deductions, capital, reclamation and taxes. We calculate the
+        difference before rounding each amount to cents, so the displayed
+        figures can differ by one cent.
       </p>
     </section>
   );

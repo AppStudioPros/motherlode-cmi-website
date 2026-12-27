@@ -98,12 +98,41 @@ test("Reload restores a valid review and drops invalid state", (t) => {
   };
   assert.equal(persistCase(completed), true);
   assert.deepEqual(readCase(), completed);
+  for (const plan of [0, 1]) {
+    for (const decision of ["", "hold", "pilot"]) {
+      const draft = {
+        ...lab,
+        plan,
+        decision,
+        reason: "Other",
+        why: "Supervisor note",
+        labReason: "Reviewer note",
+        sent: ["Simulated follow-up"],
+      };
+      assert.equal(persistCase(draft), true);
+      assert.deepEqual(readCase(), draft);
+      assert.equal(assayShared(readCase()), false);
+      assert.equal(lotStatus(readCase()), "Lab review");
+      if (decision) {
+        const final = { ...draft, step: 4 };
+        assert.equal(persistCase(final), true);
+        assert.deepEqual(readCase(), final);
+        assert.equal(assayShared(readCase()), decision === "pilot");
+      }
+    }
+  }
+  assert.equal(persistCase(startCase), true);
+  assert.deepEqual(readCase(), startCase);
   for (const invalid of [
     { ...lab, checks: [] },
     { ...lab, reviewSaved: true },
     { ...released, decision: "" },
     { ...released, plan: 7 },
-    { ...lab, decision: "pilot" },
+    ...[0, 1, 2].map((step) => ({ ...lab, step, decision: "pilot" })),
+    { ...lab, decision: "unknown" },
+    { ...lab, decision: "pilot", checks: [true, false, true] },
+    { ...released, checks: [true, true, "true"] },
+    { ...released, decision: "unknown" },
   ]) {
     session.set(caseKey, JSON.stringify(invalid));
     assert.equal(readCase(), startCase);

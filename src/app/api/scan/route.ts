@@ -2,6 +2,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { getMine, type Mine } from "@/app/demo/_data/mines";
 import {
   reviewField,
+  themeEvidence,
   reviewThemes,
   type ThemeId,
 } from "@/app/demo/_data/review";
@@ -15,15 +16,19 @@ async function opportunity(
   signal: AbortSignal,
 ) {
   if (mine.historical_review) {
-    return { title: "Historical source review", body: mine.historical_review.finding + " " + mine.historical_review.nextStep };
+    return {
+      title: "Historical source review",
+      body:
+        mine.historical_review.finding + " " + mine.historical_review.nextStep,
+    };
   }
   const fallback =
     mine.name +
-    " has a recorded tailings estimate of " +
+    " uses an illustrative tailings estimate of " +
     mine.tailings_volume_estimate +
-    ". The representative record assigns a reactivation score of " +
+    ". This screening scenario assumes a score of " +
     mine.redig_potential_score +
-    "/100. The next diligence step is to verify the inventory, sample the material and test recovery.";
+    "/100. Confirm the inventory and access rights before arranging representative sampling and recovery tests.";
   const key = process.env.ANTHROPIC_API_KEY;
   const fromRecord = {
     title: "Opportunity assessment · record summary",
@@ -41,15 +46,15 @@ async function opportunity(
         model: "claude-sonnet-5-5",
         max_tokens: 240,
         system:
-          "Summarize a representative historical mine record for a preliminary field review. Use only the supplied record, preserving units and qualifying predictions. In up to three plain-text sentences describe what warrants inspection and which test a geologist could perform next. Do not invent assay results, funding, prices, economics, clearance, or real-time database checks.",
+          "Summarize a screening simulation. Only the dated source excerpts describe documented past events. Treat all grades, volume, score and recovery methods as modeled inputs. Ownership, access, availability, closure cause, present inventory and satellite signatures are unverified. Use only the supplied record, preserving units and qualifying predictions. In up to three plain-text sentences describe what warrants inspection and which test a geologist could perform next. Do not invent assay results, funding, prices, economics, clearance, or real-time database checks.",
         messages: [
           {
             role: "user",
             content: JSON.stringify({
               name: mine.name,
               town: mine.town,
-              estimatedTailings: mine.tailings_volume_estimate,
-              assignedScore: mine.redig_potential_score,
+              modeledTailings: mine.tailings_volume_estimate,
+              modeledScore: mine.redig_potential_score,
               reviewedFields: excerpts,
             }),
           },
@@ -120,6 +125,7 @@ export async function POST(request: Request) {
             type: "layer_done",
             layer: theme.id,
             summary: fields.get(theme.id),
+            evidence: themeEvidence(mine, theme.id),
           });
           emit({
             type: "progress",
@@ -130,6 +136,7 @@ export async function POST(request: Request) {
           emit({
             type: "result",
             block: "for_sale",
+            evidence: "Unverified",
             title: "Ownership & listing record",
             body: [fields.get("blm"), fields.get("marketplace")]
               .filter(Boolean)
@@ -140,6 +147,9 @@ export async function POST(request: Request) {
           emit({
             type: "result",
             block: "close_reason",
+            evidence: fields.has("ussbulletin")
+              ? mine.evidence.history
+              : "Unverified",
             title: "Operating history",
             body: [fields.get("newspapers"), fields.get("ussbulletin")]
               .filter(Boolean)
@@ -151,16 +161,22 @@ export async function POST(request: Request) {
           [...fields.values()],
           work.signal,
         );
-        emit({ type: "result", block: "opportunity", ...assessment });
+        emit({
+          type: "result",
+          block: "opportunity",
+          evidence: mine.historical_review ? "Historical" : "Modeled",
+          ...assessment,
+        });
         emit({
           type: "result",
           block: "roi",
+          evidence: mine.historical_review ? "Unverified" : "Modeled",
           title: "Economic diligence",
           body: mine.historical_review
             ? "Economic value is unresolved. A current material inventory, representative assays, recovery tests and cost estimates would be needed."
-            : "The recorded processing option is " +
-            mine.modern_recovery_method +
-            ". A site-specific return requires verified tonnage and assay grades, measured recovery, capital and operating costs, product pricing and a remediation estimate.",
+            : "The model uses an untested processing option of " +
+              mine.modern_recovery_method +
+              ". A site-specific return requires verified tonnage and assay grades, measured recovery, capital and operating costs, product pricing and a remediation estimate.",
         });
         emit({ type: "done" });
       } catch {

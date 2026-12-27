@@ -8,19 +8,13 @@ import flow from './journey.module.css';
 import EvidencePanel from './EvidencePanel';
 import FieldDepth from './FieldDepth';
 import { evidenceFor } from './product';
+import { selectEvidence } from './evidence';
+import { overview, readAtlasState, writeAtlasState, type State } from './viewState';
+import { EvidenceBadge, EvidenceKey } from '@/components/Evidence';
 import TerrainSurvey, {buildSection,type GroundPoint,type Section} from './TerrainSurvey';
 import ui from './inspector.module.css';
 import css from './atlas.module.css';
 
-type State={scope:string; id:string; focus:boolean; band:string; individual:boolean; tilted:boolean};
-const overview:State={scope:'',id:'',focus:false,band:'',individual:false,tilted:false};
-function read(sites:Site[],config:AtlasConfig,initial?:Site):State{
-  if(initial)return {...overview,scope:config.kind==='well'?initial.group:'',id:initial.id,focus:true,tilted:true};
-  const u=new URL(location.href), s=sites.find(s=>s.id===u.searchParams.get('pin')), focus=!!s&&u.searchParams.get('view')==='3d';
-  const individual=config.kind==='well'&&u.searchParams.get('markers')==='wells';
-  const scope=config.kind==='well'?(sites.find(r=>r.group===u.searchParams.get('basin'))?.group||(!individual&&s?.group)||''):'';
-  return {scope,individual,id:s?.id||'',focus,band:config.bands.find(b=>b.name===u.searchParams.get('band'))?.name||'',tilted:focus||u.searchParams.get('tilt')==='1'};
-}
 export function HomeCard({config,sites,href = '/demo',spinning}:{config:AtlasConfig;sites:Site[];href?:string;spinning?:boolean}){
   const site=sites.find(s=>s.id===config.featured)!;
   return <a href={href} className={css.card} style={{'--atlas-accent':config.accent} as CSSProperties} aria-label={config.caption+' — open the '+config.name+' demo'}>
@@ -58,7 +52,7 @@ export function Atlas({config,sites,initial,onScan,onResultChange,onMapChange}:P
   useEffect(()=>{onResultChange?.(state.focus?state.id:null)},[onResultChange,state.focus,state.id]);
   useEffect(()=>{if(selected&&!initial)loadGround(selected.id).catch(()=>{})},[selected,initial]);
   useEffect(()=>{
-    function sync(){stopRun();setState(read(sites,config,initial));resetRecord()}
+    function sync(){stopRun();setState(readAtlasState(new URLSearchParams(location.search),sites,config,initial));resetRecord()}
     sync();window.addEventListener('popstate',sync);
     return()=>window.removeEventListener('popstate',sync);
   },[sites,config,initial]);
@@ -71,8 +65,7 @@ export function Atlas({config,sites,initial,onScan,onResultChange,onMapChange}:P
     setState(next);
     if(initial)return;
     const url=new URL(location.href);
-    const params:Record<string,string>={basin:next.scope,markers:next.individual?'wells':'',pin:next.id,view:next.focus?'3d':'',band:next.band,tilt:!next.focus&&next.tilted?'1':''};
-    for(const [k,v] of Object.entries(params)){if(v)url.searchParams.set(k,v);else url.searchParams.delete(k)}
+    writeAtlasState(url.searchParams,next);
     if(push){history.pushState({...history.state,atlasEntry:true},'',url);entry.current=true}
     else history.replaceState(history.state,'',url);
   }
@@ -122,16 +115,15 @@ export function Atlas({config,sites,initial,onScan,onResultChange,onMapChange}:P
   useEffect(()=>{
     if(initial)return;
     function inspect(event:Event){const id=(event as CustomEvent<string>).detail;const site=sites.find(s=>s.id===id); if(!site)return;
-      const u=new URL(location.href); const prior=read(sites,config);
+      const u=new URL(location.href); const prior=readAtlasState(u.searchParams,sites,config);
       const next={...overview,scope:config.kind==='well'?site.group:'',id,band:prior.band===site.band?prior.band:''};
-      u.searchParams.set('pin',id);if(next.scope)u.searchParams.set('basin',next.scope);
-      if(!next.band)u.searchParams.delete('band');for(const k of ['view','tilt','markers'])u.searchParams.delete(k);
+      writeAtlasState(u.searchParams,next);
       history.replaceState(history.state,'',u);stopRun();setState(next);resetRecord();root.current?.scrollIntoView({block:'start'});}
     window.addEventListener('atlas-inspect-record',inspect);return()=>window.removeEventListener('atlas-inspect-record',inspect);
   },[sites,config,initial]);
   const filtered=area.filter(s=>!state.band||s.band===state.band);
-  const groups=selected?evidenceFor(selected.id):[],group=groups.find(g=>g.id===(groupId||(focus?journey?.metrics[0]?.group:undefined)))||groups[0];
-  const item=group?.items.find(i=>i.id===(itemId||(!groupId&&focus?journey?.metrics[0]?.item:undefined)))||group?.items[0];
+  const groups=selected?evidenceFor(selected.id):[];
+  const {group,item}=selectEvidence(groups,groupId,itemId,focus?journey?.metrics[0]:undefined);
   const exampleSite=area.find(s=>s.id===config.featured&&(!state.band||state.band===s.band))||filtered[0];
   const national=config.kind==='well'&&!state.scope&&!focus;
   function showFields(){detail.current?.scrollIntoView({block:'start'});detail.current?.focus({preventScroll:true})}
@@ -154,17 +146,18 @@ export function Atlas({config,sites,initial,onScan,onResultChange,onMapChange}:P
       </div>
       <div className={ui.stage} data-focused={!!focus}>
       <MapView config={config} sites={sites} area={initial?[initial]:area} selected={selected} focus={focus} band={state.band}
-        scope={state.scope.toLowerCase().replaceAll(' ','-')} individual={state.individual} labels={labels} contours={contours} evidence={evidence}
+        scope={state.scope.toLowerCase().replaceAll(' ','-')} individual={state.individual} labels={labels} contours={contours} evidence={evidence} evidenceLabel={item?.label}
         measuring={measuring} section={section} cursor={cursor} probe={probe} onSample={focus?sample:undefined} screening={stage==='assessing'}
         tilted={state.tilted} onPick={select} onGroup={scope=>change({scope,id:'',focus:false,tilted:false},true)}/>
       {focus&&panel&&selected&&group&&item&&<section className={ui.inspector} aria-label="Map evidence">
-        <div className={ui.inspectTitle}><strong>{selected.name}</strong><span>{selected.score === null ? 'Unscored' : selected.band + ' · ' + selected.score + '/100'}</span>
+        <div className={ui.inspectTitle}><strong>{selected.name}</strong><span>{selected.score === null ? 'Unscored' : (config.kind==='mine'?'Modeled · ':'') + selected.band + ' · ' + selected.score + '/100'}</span>
         <button type="button" aria-label="Close map evidence" onClick={()=>setPanel(false)}>×</button></div>
         <div className={ui.choices}>{groups.map(g=><button type="button" key={g.id} aria-pressed={group.id===g.id} onClick={()=>{setGroupId(g.id);setItemId('')}}>{g.label}</button>)}</div>
-        <div className={ui.inspectValue} aria-live="polite"><b>{item.label}</b><strong>{item.value}</strong>
+        <div className={ui.inspectValue} aria-live="polite"><EvidenceBadge kind={item.kind}/><b>{item.label}</b><strong>{item.value}</strong>
           <button type="button" onClick={showFields}>Inspect fields ↓</button></div>
       </section>}
       </div>
+      {config.kind==='mine'&&<div className={ui.pinNote}><EvidenceBadge kind="Unverified"/><span>Approximate pins only. Confirm site boundaries and access separately.</span></div>}
       {focus&&<div className={ui.commands}><span>{selected?'Tap the terrain for surface elevation.':'Tap a marker for its record or the terrain for elevation.'}</span>
         <button type="button" aria-pressed={measuring} onClick={()=>{resetSurvey();setMeasuring(!measuring)}}>Measure A–B</button></div>}
       <TerrainSurvey point={probe} measuring={measuring} section={section} cursor={cursor} onCursor={setCursor} onClear={resetSurvey}/>
@@ -185,15 +178,17 @@ export function Atlas({config,sites,initial,onScan,onResultChange,onMapChange}:P
       </div></details>
       </aside>
       {focus&&selected&&<article className={css.record+' '+flow.record} tabIndex={-1} ref={detail}><div className={css.recordHead}><div><small>{selected.place} · {selected.band}</small><h3>{selected.name}</h3></div>
-        {selected.score !== null && <div className={css.score}><b>{selected.score}</b> / 100<small>{config.unit}</small></div>}</div>
-        <div className={css.facts}>{selected.facts.map(([k,v])=><div key={k}><small>{k}</small><strong>{v}</strong></div>)}</div>
+        {selected.score !== null && <div className={css.score}><b>{selected.score}</b> / 100<small>{config.unit}</small>{config.kind==='mine'&&<EvidenceBadge kind="Modeled"/>}</div>}</div>
+        <div className={css.facts}>{selected.facts.map(([k,v,kind])=><div key={k}><small>{k}</small><strong>{v}</strong><EvidenceBadge kind={kind}/></div>)}</div>
         <div className={css.links}>
           {onScan&&!initial&&<button onClick={()=>onScan(selected.id)}>Open mine dossier →</button>}
-          {selected.source&&<><a href={selected.source.href}>{selected.source.label} ↗</a><a href={selected.source.sample}>Download sample report (PDF)</a></>}
+          {selected.sources.map(({href,label})=><a key={href+label} href={href} target="_blank" rel="noopener noreferrer">{label} ↗</a>)}
+          {selected.sample&&<a href={selected.sample}>Download sample report (PDF)</a>}
           {selected.report&&!initial&&<a href={selected.report}>Full well report →</a>}</div>
         <EvidencePanel key={selected.id} site={selected} groups={groups} activeGroup={group?.id} activeItem={item?.id}
           onGroupChange={setGroupId} onItemChange={setItemId}/>
       </article>}
     </div>
+    {config.kind==='mine'&&<EvidenceKey/>}
   </section>;
 }

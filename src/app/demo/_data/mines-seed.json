@@ -12,17 +12,17 @@
       "Zinc",
       "Copper"
     ],
-    "operational_period": "1893 - 1943",
-    "production_volume": "$100M+ in gold (historical dollars)",
-    "close_reason": "WW2 War Production Board L-208 order shut down all non-essential gold mining in 1942. Argo never restarted at full capacity; the Argo Tunnel collapse in 1943 effectively ended operations.",
-    "claim_status": "Privately owned, operational as historic tourist mine (Argo Gold Mine & Mill)",
-    "for_sale": false,
+    "operational_period": "1893 and 1913 (selected records)",
+    "production_volume": "Production quantity unverified",
+    "close_reason": "Final closure date and cause remain unresolved.",
+    "claim_status": "Claims, access and availability unverified",
+    "for_sale": null,
     "listing_price": null,
-    "owner_type": "Private",
-    "mercury_risk": "high",
-    "recovery_method_used": "Mercury amalgamation + stamp mill + cyanide leach (after 1900)",
-    "modern_recovery_method": "Gravity concentration + flotation + cyanide vat leach",
-    "satellite_signature": "Strong gold-bearing sulfide signature visible on Sentinel-2 multi-spectral analysis",
+    "owner_type": "Unverified",
+    "mercury_risk": "Unverified",
+    "recovery_method_used": "Stamp milling and amalgamation",
+    "modern_recovery_method": "Gravity concentration, flotation and vat leaching",
+    "satellite_signature": "No verified satellite scene in this record",
     "geological_formation": "Idaho Springs Formation - Precambrian gneiss + Cenozoic intrusive porphyries",
     "estimated_remaining_grade_low": "0.08 oz/ton Au in tailings",
     "estimated_remaining_grade_high": "0.4 oz/ton Au in tailings",
@@ -31,6 +31,21 @@
     "federal_funding_eligible": [
       "DOE OCM",
       "State CO Critical Minerals Initiative"
+    ],
+    "location_basis": "Approximate map reference only. The position of any portal, property boundary or material remains unverified.",
+    "history_events": [
+      {
+        "year": 1893,
+        "text": "Work began on the Argo Tunnel toward Central City.",
+        "source": "History Colorado · 5CC.76",
+        "url": "https://www.historycolorado.org/taxonomy/term/711"
+      },
+      {
+        "year": 1913,
+        "text": "History Colorado dates the Argo Mill in Idaho Springs to this year.",
+        "source": "History Colorado · 5CC.76",
+        "url": "https://www.historycolorado.org/taxonomy/term/711"
+      }
     ]
   },
   {
@@ -44,17 +59,17 @@
       "Silver",
       "Copper"
     ],
-    "operational_period": "1871 - present (intermittent)",
-    "production_volume": "Estimated 800,000+ oz Au cumulative",
-    "close_reason": "Continuously held; small-scale operation today as working tour mine. Full-scale reactivation gated on permit + capital.",
-    "claim_status": "Privately held by Phoenix Mine LLC",
-    "for_sale": false,
+    "operational_period": "1988 (selected records)",
+    "production_volume": "Production quantity unverified",
+    "close_reason": "Final closure date and cause remain unresolved.",
+    "claim_status": "Claims, access and availability unverified",
+    "for_sale": null,
     "listing_price": null,
-    "owner_type": "Private",
-    "mercury_risk": "medium",
-    "recovery_method_used": "Stamp mill + amalgamation early, modern gravity later",
-    "modern_recovery_method": "Gravity + flotation + heap leach extension",
-    "satellite_signature": "Iron oxide alteration halo confirmed Sentinel-2 multi-spectral analysis",
+    "owner_type": "Unverified",
+    "mercury_risk": "Unverified",
+    "recovery_method_used": "Stamp milling and gravity separation",
+    "modern_recovery_method": "Gravity and flotation and heap leach extension",
+    "satellite_signature": "No verified satellite scene in this record",
     "geological_formation": "Idaho Springs Formation - quartz vein system in gneiss",
     "estimated_remaining_grade_low": "0.12 oz/ton Au",
     "estimated_remaining_grade_high": "0.55 oz/ton Au",
@@ -63,6 +78,15 @@
     "federal_funding_eligible": [
       "DOE OCM",
       "State CO Critical Minerals Initiative"
+    ],
+    "location_basis": "Approximate map reference only. The position of any portal, property boundary or material remains unverified.",
+    "history_events": [
+      {
+        "year": 1988,
+        "text": "The operator reports that the family began offering mine tours that year. The account does not establish a production timeline.",
+        "source": "Phoenix Gold Mine · operator history",
+        "url": "https://www.phoenixgoldmine.com/about-us"
+      }
     ]
   },
   {
@@ -103,17 +127,17 @@
       "Silver",
       "Copper"
     ],
-    "operational_period": "1859 - 1922",
-    "production_volume": "$3M+ in gold (historical dollars) - one of the original Pikes Peak Gold Rush mines",
-    "close_reason": "Original 1859 discovery mine. Sustained operations through 1920s; closed due to flooding at depth (water table rise after Argo Tunnel drainage shifted regional hydrology) and rising operational costs vs. dropping ore grade.",
-    "claim_status": "Mixed - some patented claims privately held, BLM administering surrounding land",
-    "for_sale": false,
+    "operational_period": "1863 (selected records)",
+    "production_volume": "Production quantity unverified",
+    "close_reason": "Final closure date and cause remain unresolved.",
+    "claim_status": "Claims, access and availability unverified",
+    "for_sale": null,
     "listing_price": null,
-    "owner_type": "Mixed (heritage/private/BLM)",
-    "mercury_risk": "high",
-    "recovery_method_used": "Mercury amalgamation + arrastra + later stamp mill",
-    "modern_recovery_method": "Tailings re-treatment with gravity + cyanide + mercury sequestration (QMSS integration recommended)",
-    "satellite_signature": "Heavy iron oxide + sulfide weathering signature",
+    "owner_type": "Unverified",
+    "mercury_risk": "Unverified",
+    "recovery_method_used": "Arrastra grinding, stamp milling and amalgamation",
+    "modern_recovery_method": "Gravity separation and leaching with mercury controls",
+    "satellite_signature": "No verified satellite scene in this record",
     "geological_formation": "Central City District - Precambrian gneiss + Tertiary intrusives",
     "estimated_remaining_grade_low": "0.05 oz/ton Au in tailings",
     "estimated_remaining_grade_high": "0.28 oz/ton Au in tailings",
@@ -122,6 +146,15 @@
     "redig_potential_score": 79,
     "federal_funding_eligible": [
       "DOE OCM"
+    ],
+    "location_basis": "Approximate map reference only. The position of any portal, property boundary or material remains unverified.",
+    "history_events": [
+      {
+        "year": 1863,
+        "text": "Work began on the Bobtail tunnel in Gregory Gulch. USGS reports that extensive use began in 1874.",
+        "source": "USGS Professional Paper 359, p. 168",
+        "url": "https://pubs.usgs.gov/pp/0359/report.pdf#page=178"
+      }
     ]
   },
   {
@@ -135,20 +168,20 @@
       "Silver",
       "Tellurium"
     ],
-    "operational_period": "1859 - 1937 (intermittent)",
-    "production_volume": "Estimated 200,000+ oz Au cumulative across all phases",
-    "close_reason": "Open-pit operations from a series of stoped-out underground workings caved-in over decades. Final closure 1937 due to ore exhaustion at then-economics; the deep ore body remains.",
-    "claim_status": "Partially heritage-protected, surrounding BLM land has open claim opportunities",
-    "for_sale": false,
+    "operational_period": "1937 (selected records)",
+    "production_volume": "Production quantity unverified",
+    "close_reason": "Final closure date and cause remain unresolved.",
+    "claim_status": "Claims, access and availability unverified",
+    "for_sale": null,
     "listing_price": null,
-    "owner_type": "BLM + Heritage District",
-    "mercury_risk": "high",
-    "recovery_method_used": "Surface stoping + mercury amalgamation + stamp mill",
-    "modern_recovery_method": "Tailings re-treatment + selective leaching",
-    "satellite_signature": "Tellurium-anomaly cluster (rare) - Sentinel-2 multi-spectral analysis + thermal anomaly signature",
+    "owner_type": "Unverified",
+    "mercury_risk": "Unverified",
+    "recovery_method_used": "Surface stoping, stamp milling and amalgamation",
+    "modern_recovery_method": "Tailings re-treatment and selective leaching",
+    "satellite_signature": "No verified satellite scene in this record",
     "geological_formation": "Central City District - calaverite-bearing telluride vein",
     "estimated_remaining_grade_low": "0.04 oz/ton Au",
-    "estimated_remaining_grade_high": "0.35 oz/ton Au + tellurium credit",
+    "estimated_remaining_grade_high": "0.35 oz/ton Au",
     "tailings_volume_estimate": "1.8M tons (illustrative, possible overlap with Bobtail)",
     "inventory_note": "Glory Hole material may already be counted in Bobtail’s combined estimate. Keep the figures separate until the piles are reconciled.",
     "redig_potential_score": 81,
@@ -157,6 +190,15 @@
     ],
     "federal_funding_eligible": [
       "DOE OCM REE Demonstration Facility Program"
+    ],
+    "location_basis": "Approximate map reference only. The position of any portal, property boundary or material remains unverified.",
+    "history_events": [
+      {
+        "year": 1937,
+        "text": "Large-scale open-pit mining at the Patch continued through 1937. USGS also describes later intermittent activity, including exploration in the early 1980s.",
+        "source": "USGS Open-File Report 02-413 · Patch Mine",
+        "url": "https://pubs.usgs.gov/of/2002/0413/report.pdf#page=50"
+      }
     ]
   },
   {
@@ -188,8 +230,8 @@
       }
     ],
     "production_volume": "Silver concentrate production reported in 1953. Quantity unverified",
-    "close_reason": "A 1947 end date misses the 1948 reopening and 1953 production. The reviewed records do not establish a final closure date or cause.",
-    "claim_status": "Current claims and access unverified",
+    "close_reason": "The reviewed records do not establish a final closure date or cause.",
+    "claim_status": "Claims, access and availability unverified",
     "for_sale": null,
     "listing_price": null,
     "owner_type": "Unverified",
@@ -210,7 +252,8 @@
     "federal_funding_eligible": [
       "DOE OCM",
       "DPA Title III"
-    ]
+    ],
+    "location_basis": "Approximate map reference only. The position of any portal, property boundary or material remains unverified."
   },
   {
     "id": "cardinal",
@@ -223,17 +266,17 @@
       "Lithium (Spodumene)",
       "Silver"
     ],
-    "operational_period": "1903 - 1958 (WW1 boom, WW2 boom, then close)",
-    "production_volume": "Significant WW1+WW2 tungsten producer for US war effort",
-    "close_reason": "Tungsten price collapsed post-Korean-War as global supply restored. Operation ceased 1958. Critical-minerals interest renewed circa 2024 (lithium spodumene noted in historic core).",
-    "claim_status": "Mixed private + open BLM claims adjacent",
-    "for_sale": false,
+    "operational_period": "Unverified",
+    "production_volume": "Production quantity unverified",
+    "close_reason": "Confirm the mine identity and mill records before attributing a commodity or operating history to this location.",
+    "claim_status": "Claims, access and availability unverified",
+    "for_sale": null,
     "listing_price": null,
-    "owner_type": "Private + BLM",
-    "mercury_risk": "low",
-    "recovery_method_used": "Gravity + magnetic separation",
-    "modern_recovery_method": "Modern flotation + spodumene leach for Li",
-    "satellite_signature": "Pegmatite + skarn signature multi-spectral satellite analysis",
+    "owner_type": "Unverified",
+    "mercury_risk": "Unverified",
+    "recovery_method_used": "Gravity and magnetic separation",
+    "modern_recovery_method": "Modern flotation and spodumene leach for Li",
+    "satellite_signature": "No verified satellite scene in this record",
     "geological_formation": "Boulder Tungsten District - Precambrian schist host with pegmatite intrusions",
     "estimated_remaining_grade_low": "0.4% WO3 + spodumene trace",
     "estimated_remaining_grade_high": "1.8% WO3 + 0.6% Li2O in spodumene",
@@ -246,7 +289,8 @@
     "federal_funding_eligible": [
       "DOE OCM REE Demonstration Facility Program",
       "DPA Title III"
-    ]
+    ],
+    "location_basis": "Approximate map reference only. The position of any portal, property boundary or material remains unverified."
   },
   {
     "id": "comet",
@@ -259,17 +303,17 @@
       "Silver",
       "Lead"
     ],
-    "operational_period": "1864 - 1928",
-    "production_volume": "Modest producer, ~$800K (historical dollars)",
-    "close_reason": "Owner death 1928; estate dissolution; ore body never independently re-evaluated. Remains underexplored.",
-    "claim_status": "Open BLM claim - currently no active claimant in MLRS",
-    "for_sale": false,
+    "operational_period": "Unverified",
+    "production_volume": "Production quantity unverified",
+    "close_reason": "Match the workings to a dated mine map and production log before attributing a closure date.",
+    "claim_status": "Claims, access and availability unverified",
+    "for_sale": null,
     "listing_price": null,
-    "owner_type": "BLM (open)",
-    "mercury_risk": "medium",
-    "recovery_method_used": "Stamp mill + mercury amalgamation",
-    "modern_recovery_method": "Gravity + cyanide leach",
-    "satellite_signature": "Iron oxide alteration weak but present",
+    "owner_type": "Unverified",
+    "mercury_risk": "Unverified",
+    "recovery_method_used": "Stamp mill and mercury amalgamation",
+    "modern_recovery_method": "Gravity and cyanide leach",
+    "satellite_signature": "No verified satellite scene in this record",
     "geological_formation": "Central City District periphery",
     "estimated_remaining_grade_low": "0.06 oz/ton Au",
     "estimated_remaining_grade_high": "0.22 oz/ton Au",
@@ -277,7 +321,8 @@
     "redig_potential_score": 64,
     "federal_funding_eligible": [
       "State CO Critical Minerals Initiative"
-    ]
+    ],
+    "location_basis": "Approximate map reference only. The position of any portal, property boundary or material remains unverified."
   },
   {
     "id": "fivetwenty",
@@ -289,17 +334,17 @@
     "commodities_secondary": [
       "Silver"
     ],
-    "operational_period": "1859 - 1898",
-    "production_volume": "Modest producer in Gilpin County boom",
-    "close_reason": "Silver Panic of 1893 cascading effects + accessible-vein exhaustion under 19th century recovery tech (50-55% gold capture at the time).",
-    "claim_status": "Private estate held, listed for sale",
-    "for_sale": true,
-    "listing_price": "$22,000",
-    "owner_type": "Private (Realmo listing)",
-    "mercury_risk": "high",
-    "recovery_method_used": "Stamp mill + amalgamation (heavy mercury legacy)",
-    "modern_recovery_method": "Tailings re-treatment with QMSS integration + cyanide leach",
-    "satellite_signature": "Strong sulfide weathering + iron oxide halo",
+    "operational_period": "Unverified",
+    "production_volume": "Production quantity unverified",
+    "close_reason": "Confirm the property identity and operating history against dated records.",
+    "claim_status": "Claims, access and availability unverified",
+    "for_sale": null,
+    "listing_price": null,
+    "owner_type": "Unverified",
+    "mercury_risk": "Unverified",
+    "recovery_method_used": "Stamp mill and amalgamation",
+    "modern_recovery_method": "Tailings re-treatment and cyanide leach",
+    "satellite_signature": "No verified satellite scene in this record",
     "geological_formation": "Gilpin County gold district",
     "estimated_remaining_grade_low": "0.04 oz/ton Au",
     "estimated_remaining_grade_high": "0.18 oz/ton Au",
@@ -307,7 +352,8 @@
     "redig_potential_score": 58,
     "federal_funding_eligible": [
       "State CO Critical Minerals Initiative"
-    ]
+    ],
+    "location_basis": "Approximate map reference only. The position of any portal, property boundary or material remains unverified."
   },
   {
     "id": "russell",
@@ -320,20 +366,20 @@
       "Silver",
       "Copper"
     ],
-    "operational_period": "1859 - 1916 (peak 1860s-1880s)",
-    "production_volume": "$10M+ across multiple workings (historical dollars)",
-    "close_reason": "Patchwork of small operations; mostly abandoned after 1893 silver crash, with last activity through 1916 at lower grades. The waste piles are the asset today.",
-    "claim_status": "Multiple BLM open claims + heritage waste piles surveyed by State Geological Survey 2019",
-    "for_sale": false,
+    "operational_period": "1859 (selected records)",
+    "production_volume": "Production quantity unverified",
+    "close_reason": "Final closure date and cause remain unresolved.",
+    "claim_status": "Claims, access and availability unverified",
+    "for_sale": null,
     "listing_price": null,
-    "owner_type": "BLM (multiple open)",
-    "mercury_risk": "high",
-    "recovery_method_used": "Mercury amalgamation + arrastra (severe mercury legacy)",
-    "modern_recovery_method": "QMSS-integrated tailings remediation + gravity recovery",
-    "satellite_signature": "Multiple distinct alteration zones",
+    "owner_type": "Unverified",
+    "mercury_risk": "Unverified",
+    "recovery_method_used": "Mercury amalgamation and arrastra",
+    "modern_recovery_method": "Tailings remediation and gravity recovery",
+    "satellite_signature": "No verified satellite scene in this record",
     "geological_formation": "Central City District - polymetallic vein cluster",
     "estimated_remaining_grade_low": "0.03 oz/ton Au across waste piles",
-    "estimated_remaining_grade_high": "0.19 oz/ton Au + mercury credit value",
+    "estimated_remaining_grade_high": "0.19 oz/ton Au",
     "tailings_volume_estimate": "4M+ tons (illustrative, aggregated across district)",
     "redig_potential_score": 76,
     "critical_minerals_bycatch": [
@@ -341,6 +387,15 @@
     ],
     "federal_funding_eligible": [
       "DOE OCM REE Demonstration Facility Program"
+    ],
+    "location_basis": "Approximate map reference only. The position of any portal, property boundary or material remains unverified.",
+    "history_events": [
+      {
+        "year": 1859,
+        "text": "USGS describes a placer gold discovery in Russell Gulch in June. The account describes the wider area.",
+        "source": "USGS Professional Paper 610, p. 100",
+        "url": "https://pubs.usgs.gov/pp/0610/report.pdf#page=106"
+      }
     ]
   },
   {
@@ -355,17 +410,17 @@
       "Lead",
       "Copper"
     ],
-    "operational_period": "1862 - 1925",
-    "production_volume": "Modest documented production, undercharacterized",
-    "close_reason": "Sustained silver production until 1893 collapse; intermittent lessee operations through 1925 at high cost. Closed due to operational economics, not ore exhaustion.",
-    "claim_status": "Open BLM claim - MLRS shows no current claimant",
-    "for_sale": false,
+    "operational_period": "Unverified",
+    "production_volume": "Production quantity unverified",
+    "close_reason": "Identify which workings belong to the group before combining their operating histories.",
+    "claim_status": "Claims, access and availability unverified",
+    "for_sale": null,
     "listing_price": null,
-    "owner_type": "BLM (open)",
-    "mercury_risk": "low",
-    "recovery_method_used": "Stamp mill + selective flotation late period",
-    "modern_recovery_method": "Flotation + selective leaching",
-    "satellite_signature": "Polymetallic vein alteration weak signal",
+    "owner_type": "Unverified",
+    "mercury_risk": "Unverified",
+    "recovery_method_used": "Stamp milling and selective flotation",
+    "modern_recovery_method": "Flotation and selective leaching",
+    "satellite_signature": "No verified satellite scene in this record",
     "geological_formation": "Central City District periphery",
     "estimated_remaining_grade_low": "3.5 oz/ton Ag",
     "estimated_remaining_grade_high": "9 oz/ton Ag",
@@ -373,7 +428,8 @@
     "redig_potential_score": 68,
     "federal_funding_eligible": [
       "State CO Critical Minerals Initiative"
-    ]
+    ],
+    "location_basis": "Approximate map reference only. The position of any portal, property boundary or material remains unverified."
   },
   {
     "id": "alpsmine",
@@ -385,17 +441,17 @@
     "commodities_secondary": [
       "Silver"
     ],
-    "operational_period": "1880 - 1907",
-    "production_volume": "Documented production approximately 38,000 oz Au across operational period",
-    "close_reason": "Cave-in during 1907 collapse killed two miners. Owner's family closed operations rather than rebuild. Ore body never independently re-evaluated.",
-    "claim_status": "Open BLM claim - currently no active claimant",
-    "for_sale": false,
+    "operational_period": "Unverified",
+    "production_volume": "Production quantity unverified",
+    "close_reason": "Match this example to a dated mine map before assigning any production or closure history.",
+    "claim_status": "Claims, access and availability unverified",
+    "for_sale": null,
     "listing_price": null,
-    "owner_type": "BLM (open)",
-    "mercury_risk": "high",
-    "recovery_method_used": "Mercury amalgamation + stamp mill",
-    "modern_recovery_method": "Gravity + cyanide + QMSS mercury recovery",
-    "satellite_signature": "Iron oxide alteration + sulfide weathering",
+    "owner_type": "Unverified",
+    "mercury_risk": "Unverified",
+    "recovery_method_used": "Mercury amalgamation and stamp mill",
+    "modern_recovery_method": "Gravity separation and cyanide leaching",
+    "satellite_signature": "No verified satellite scene in this record",
     "geological_formation": "Central City District - gold-bearing quartz veins",
     "estimated_remaining_grade_low": "0.07 oz/ton Au",
     "estimated_remaining_grade_high": "0.34 oz/ton Au",
@@ -403,6 +459,7 @@
     "redig_potential_score": 71,
     "federal_funding_eligible": [
       "DOE OCM"
-    ]
+    ],
+    "location_basis": "Approximate map reference only. The position of any portal, property boundary or material remains unverified."
   }
 ]

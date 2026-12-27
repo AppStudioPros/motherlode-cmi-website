@@ -1,6 +1,7 @@
 'use client';
 
 import { useId, useState } from 'react';
+import { EvidenceBadge } from '@/components/Evidence';
 import type { Site } from './model';
 import type { EvidenceGroup, EvidenceItem } from './evidence';
 import css from './evidence.module.css';
@@ -20,7 +21,7 @@ function Reading({ item, site }: { item: EvidenceItem; site: Site }) {
   const source = site.report ? 'Synthetic pilot well' : 'Representative mine record';
   return (
     <div className={css.reading}>
-      <div className={css.readingLabel}>{item.label}</div>
+      <div className={css.readingLabel}><EvidenceBadge kind={item.kind}/> {item.label}</div>
       <strong className={css.readingValue}>{item.value}</strong>
       {item.detail && <p>{item.detail}</p>}
       <div className={css.source}>{source} · {site.name}</div>
@@ -56,6 +57,7 @@ export function EvidencePanel({ site, groups, activeGroup, activeItem, onGroupCh
           {group.items.map(i => (
             <button type="button" key={i.id} aria-controls={detailId} aria-pressed={i.id === item.id}
               onClick={() => { setPickedItem(i.id); onItemChange?.(i.id); }}>
+              <EvidenceBadge kind={i.kind}/>
               <span className={css.fieldLabel}>{i.label}</span>
               <span className={css.fieldValue}>{i.value}</span>
               {i.score !== undefined && (

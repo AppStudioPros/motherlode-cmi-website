@@ -1,12 +1,13 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { MINES, type Mine } from "./_data/mines";
-import { reviewThemes } from "./_data/review";
+import { EvidenceBadge, type EvidenceKind } from "@/components/Evidence";
+import { themeEvidence, reviewThemes } from "./_data/review";
 import { readReport } from "./demo-logic";
 import styles from "./dossier.module.css";
 
 type Tab = "sources" | "compare";
-type Result = { title: string; body: string };
+type Result = { title: string; body: string; evidence: EvidenceKind };
 type ScanEvent = {
   type: string;
   message?: string;
@@ -15,45 +16,96 @@ type ScanEvent = {
   title?: string;
   body?: string;
   value?: number;
+  evidence?: EvidenceKind;
 };
-const compareFields: [string, (m: Mine) => string][] = [
-  ["Screening score", (m) => m.redig_potential_score === null ? "Unscored" : m.redig_potential_score + " / 100 (illustrative)"],
-  ["Primary commodity", (m) => m.commodity_primary],
-  ["Secondary commodities", (m) => m.commodities_secondary.join(", ") || "Unreported"],
+type Field = [string, (m: Mine) => string, (m: Mine) => EvidenceKind];
+const compareFields: Field[] = [
+  [
+    "Screening score",
+    (m) =>
+      m.redig_potential_score === null
+        ? "Unscored"
+        : m.redig_potential_score + " / 100",
+    (m) => m.evidence.inventory,
+  ],
+  [
+    "Primary commodity",
+    (m) => m.commodity_primary,
+    (m) => m.evidence.commodities,
+  ],
+  [
+    "Secondary commodities",
+    (m) => m.commodities_secondary.join(", ") || "Unreported",
+    (m) =>
+      m.commodities_secondary.length ? m.evidence.commodities : "Unverified",
+  ],
   [
     "Possible bycatch",
-    (m) => m.critical_minerals_bycatch?.join("; ") || "Unreported",
+    (m) => m.critical_minerals_bycatch?.join(" · ") || "Unreported",
+    (m) => (m.critical_minerals_bycatch?.length ? "Modeled" : "Unverified"),
   ],
-  ["Tailings estimate", (m) => m.tailings_volume_estimate],
   [
-    "Remaining grade estimate",
+    "Tailings estimate",
+    (m) => m.tailings_volume_estimate,
+    (m) => m.evidence.inventory,
+  ],
+  [
+    "Grade range",
     (m) =>
-      m.estimated_remaining_grade_low === m.estimated_remaining_grade_high ? m.estimated_remaining_grade_low :
-      m.estimated_remaining_grade_low +
-      " to " +
-      m.estimated_remaining_grade_high,
+      m.estimated_remaining_grade_low === m.estimated_remaining_grade_high
+        ? m.estimated_remaining_grade_low
+        : m.estimated_remaining_grade_low +
+          " to " +
+          m.estimated_remaining_grade_high,
+    (m) => m.evidence.inventory,
   ],
-  ["Operations", (m) => m.operational_period],
-  ["Closure history", (m) => m.close_reason],
-  ["Past recovery", (m) => m.recovery_method_used],
-  ["Modern option to test", (m) => m.modern_recovery_method],
-  ["Host geology", (m) => m.geological_formation],
-  ["Mercury risk in record", (m) => m.mercury_risk],
-  ["Claim description", (m) => m.claim_status],
+  ["Dated records", (m) => m.operational_period, (m) => m.evidence.history],
+  ["Final closure", (m) => m.close_reason, (m) => m.evidence.closure],
+  ["Past recovery", (m) => m.recovery_method_used, (m) => m.evidence.recovery],
   [
-    "Funding references · eligibility unverified",
+    "Option to test",
+    (m) => m.modern_recovery_method,
+    (m) => (m.historical_review ? "Unverified" : "Modeled"),
+  ],
+  ["Host geology", (m) => m.geological_formation, (m) => m.evidence.geology],
+  ["Mercury risk", (m) => m.mercury_risk, (m) => m.evidence.hazards],
+  ["Claims & access", (m) => m.claim_status, (m) => m.evidence.claims],
+  [
+    "Funding eligibility",
     (m) => m.federal_funding_eligible?.join(" · ") || "Unreported",
+    () => "Unverified",
   ],
 ];
+
 function reportPath(id: string) {
   return "/demo?pin=" + encodeURIComponent(id) + "&view=3d";
 }
 
 function HistoryNotes({ mine }: { mine: Mine }) {
-  if (!mine.history_events?.length) return null;
+  const ref = mine.historical_review;
+  if (ref)
+    return (
+      <p>
+        <EvidenceBadge kind="Historical" /> {ref.finding}{" "}
+        <a href={ref.sourceURL}>
+          {ref.sourceTitle}, p. {ref.sourcePage} ↗
+        </a>
+      </p>
+    );
+  if (!mine.history_events?.length)
+    return (
+      <p>
+        <EvidenceBadge kind="Unverified" /> {mine.name} · {mine.close_reason}
+      </p>
+    );
   return (
-    <section className={styles.chronology} aria-label={mine.name + " source timeline"}>
-      <h3>{mine.name} · Documented activity</h3>
+    <section
+      className={styles.chronology}
+      aria-label={mine.name + " source timeline"}
+    >
+      <h3>
+        {mine.name} <EvidenceBadge kind="Historical" />
+      </h3>
       {mine.history_events.map((event) => (
         <div key={event.year}>
           <strong>{event.year}</strong>
@@ -65,7 +117,9 @@ function HistoryNotes({ mine }: { mine: Mine }) {
           </p>
         </div>
       ))}
-      <p>{mine.close_reason}</p>
+      <p>
+        <EvidenceBadge kind="Unverified" /> {mine.close_reason}
+      </p>
     </section>
   );
 }
@@ -101,7 +155,10 @@ export default function MineDossier({
     onExpanded(true);
   };
   async function share() {
-    const url = new URL(reportPath(mine.id), location.origin).href;
+    const report = new URL(reportPath(mine.id), location.origin);
+    if (new URLSearchParams(location.search).get("view") === "2d")
+      report.searchParams.set("view", "2d");
+    const url = report.href;
     try {
       if (navigator.share) {
         await navigator.share({ title: mine.name + " · MotherLode CMI", url });
@@ -128,7 +185,14 @@ export default function MineDossier({
         if (e.type === "layer_done" && e.layer && e.summary)
           setChecks((old) => ({ ...old, [e.layer!]: e.summary! }));
         if (e.type === "result" && e.title && e.body)
-          setResults((old) => [...old, { title: e.title!, body: e.body! }]);
+          setResults((old) => [
+            ...old,
+            {
+              title: e.title!,
+              body: e.body!,
+              evidence: e.evidence ?? "Unverified",
+            },
+          ]);
       });
     } catch (e) {
       if (!controller.signal.aborted)
@@ -201,34 +265,58 @@ export default function MineDossier({
       </div>
       {expanded && (!mine.historical_review || tab === "compare") && (
         <p className={styles.screeningNote}>
-          Tonnages, grades, bycatch and scores are illustrative screening inputs.
-          Confirm the inventory, assays and recovery before assessing value.
+          <EvidenceBadge kind="Modeled" /> Tonnages, grades, bycatch and scores
+          are illustrative screening inputs. Confirm the inventory, assays and
+          recovery before assessing value.
         </p>
       )}
       {expanded && tab === "sources" && mine.historical_review && (
         <div className={styles.body}>
-          <h3>{mine.historical_review.name}</h3>
+          <h3>
+            {mine.historical_review.name} <EvidenceBadge kind="Historical" />
+          </h3>
           <p>{mine.historical_review.finding}</p>
           <p>
-            <a href={mine.historical_review.sourceURL}>{mine.historical_review.sourceTitle}, p. {mine.historical_review.sourcePage}</a> ·{" "}
-            <a href={mine.historical_review.publicationURL}>USGS publication record</a>
+            <a href={mine.historical_review.sourceURL}>
+              {mine.historical_review.sourceTitle}, p.{" "}
+              {mine.historical_review.sourcePage}
+            </a>{" "}
+            ·{" "}
+            <a href={mine.historical_review.publicationURL}>
+              USGS publication record
+            </a>
           </p>
-          <h4>What still needs verification</h4>
-          <ul>{mine.historical_review.unresolved.map(question => <li key={question}>{question}</li>)}</ul>
+          <h4>
+            <EvidenceBadge kind="Unverified" /> Open questions
+          </h4>
+          <ul>
+            {mine.historical_review.unresolved.map((question) => (
+              <li key={question}>{question}</li>
+            ))}
+          </ul>
           <p>{mine.historical_review.nextStep}</p>
-          <p>{mine.historical_review.mapNote} <a href={mine.historical_review.mapSourceURL}>View USGS plate 1</a></p>
-          <a href="/sample-report.pdf">Download the dated sample report (PDF)</a>
+          <p>
+            {mine.historical_review.mapNote}{" "}
+            <a href={mine.historical_review.mapSourceURL}>View USGS plate 1</a>
+          </p>
+          <a href="/sample-report.pdf">
+            Download the dated sample report (PDF)
+          </a>
         </div>
       )}
       {expanded && tab === "sources" && !mine.historical_review && (
         <div className={styles.body}>
           <HistoryNotes mine={mine} />
-          {mine.inventory_note && <p className={styles.inventory}>{mine.inventory_note}</p>}
+          {mine.inventory_note && (
+            <p className={styles.inventory}>{mine.inventory_note}</p>
+          )}
+          <p>
+            <EvidenceBadge kind="Unverified" /> {mine.location_basis}
+          </p>
           <h3>Review the mine record</h3>
           <p>
-            Choose the themes to include in a streamed briefing. The excerpts
-            come from this demo mine record. The named sources indicate where a
-            field team could verify them.
+            Choose which parts of this demo record to include. The sources below
+            are places to check next. This briefing does not search them live.
           </p>
           <div className={styles.themeGrid}>
             {reviewThemes.map((t) => (
@@ -277,7 +365,10 @@ export default function MineDossier({
                 .filter((t) => checks[t.id])
                 .map((t) => (
                   <div key={t.id}>
-                    <dt>{t.label}</dt>
+                    <dt>
+                      {t.label}{" "}
+                      <EvidenceBadge kind={themeEvidence(mine, t.id)} />
+                    </dt>
                     <dd>{checks[t.id]}</dd>
                   </div>
                 ))}
@@ -285,7 +376,9 @@ export default function MineDossier({
           )}
           {results.map((r) => (
             <article key={r.title} className={styles.result}>
-              <h4>{r.title}</h4>
+              <h4>
+                {r.title} <EvidenceBadge kind={r.evidence} />
+              </h4>
               <p>{r.body}</p>
             </article>
           ))}
@@ -314,24 +407,37 @@ export default function MineDossier({
                   {mine.inventory_note || other.inventory_note}
                 </p>
               )}
-              <table>
-                <thead>
-                  <tr>
-                    <th>Record field</th>
-                    <th>{mine.name}</th>
-                    <th>{other.name}</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {compareFields.map(([name, read]) => (
-                    <tr key={name}>
-                      <th scope="row">{name}</th>
-                      <td>{read(mine)}</td>
-                      <td>{read(other)}</td>
+              <div
+                className={styles.compare}
+                tabIndex={0}
+                role="region"
+                aria-label="Comparison of mine evidence"
+              >
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Record field</th>
+                      <th scope="col">{mine.name}</th>
+                      <th scope="col">{other.name}</th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
+                  </thead>
+                  <tbody>
+                    {compareFields.map(([name, read, kind]) => (
+                      <tr key={name}>
+                        <th scope="row">{name}</th>
+                        {[mine, other].map((record) => (
+                          <td key={record.id}>
+                            <EvidenceBadge kind={kind(record)} />
+                            {read(record) !== kind(record) && (
+                              <div>{read(record)}</div>
+                            )}
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
               <HistoryNotes mine={mine} />
               <HistoryNotes mine={other} />
               <a href={reportPath(other.id)}>Explore {other.name} in 3D →</a>

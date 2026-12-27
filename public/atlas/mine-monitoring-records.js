@@ -40,16 +40,18 @@ export const luckyFriday = {
   location: "Idaho · separate reference mine",
   method: "Estimates from in-situ overcoring",
   source: stressReport + "#page=23",
-  sourceLabel: "Stress estimates · Table 8",
+  sourceLabel: "Stress estimates · RI 9560, Table 8",
   temperatureSource: stressReport + "#page=16",
   levels: [
     {
       level: "4250 level",
       // Principal axes carry magnitude (MPa), bearing clockwise from north, and downwards plunge.
+      // RI 9560, printed p. 17, Table 8A. N40°W, S41°W, S68°E.
+      table: "A",
       axes: [
-        { magnitude: 91, bearing: 219, plunge: 14 },
-        { magnitude: 55, bearing: 312, plunge: 10 },
-        { magnitude: 37, bearing: 76, plunge: 70 },
+        { magnitude: 91, bearing: 320, plunge: 13 },
+        { magnitude: 55, bearing: 221, plunge: 33 },
+        { magnitude: 37, bearing: 112, plunge: 54 },
       ],
       verticalMPa: 45,
       rockTempC: null,
@@ -57,6 +59,7 @@ export const luckyFriday = {
     },
     {
       level: "5300 level",
+      table: "D",
       axes: [
         { magnitude: 135, bearing: 260, plunge: 34 },
         { magnitude: 73, bearing: 356, plunge: 9 },

@@ -1,6 +1,7 @@
+import { EvidenceBadge, EvidenceKey } from "@/components/Evidence";
 import MineTablet from "@/components/MineTablet";
 import HomeAtlas from "@/components/atlas/HomeAtlas";
-import FieldSample from "@/components/FieldSample";
+import FieldSample, { DepthLink } from "@/components/FieldSample";
 import Icon from "@/components/FieldIcons";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import lamartineReview from "./demo/_data/lamartine-review.json";
@@ -128,7 +129,7 @@ export default function Home() {
               </h2>
               <div className={styles.timeline}>
                 <div>
-                  <small>1951–52 &nbsp; / &nbsp; Mill record</small>
+                  <EvidenceBadge kind="Historical" /> <small>1951–52 · Mill record</small>
                   <p>{lamartineReview.finding}</p>
                   <a href={lamartineReview.sourceURL}>
                     USGS Bulletin 1032-B, p. 106{" "}
@@ -136,7 +137,7 @@ export default function Home() {
                   </a>
                 </div>
                 <div>
-                  <small>Today &nbsp; / &nbsp; Unresolved</small>
+                  <EvidenceBadge kind="Unverified" /> <small>Today</small>
                   <p>
                     What material remains, and who can authorize access? The
                     record alone can’t establish today’s grade or tonnage.
@@ -150,31 +151,36 @@ export default function Home() {
             </div>
             <HomeAtlas />
           </div>
+          <div className={styles.evidenceGuide}>
+            <h3>How to read the evidence</h3>
+            <EvidenceKey />
+          </div>
         </section>
         <section className={styles.band} id="measurements">
           <div className={styles.split}>
-            <FieldSample />
-            <div className={styles.intro}>
-              <p className={styles.label}>
-                Field evidence &nbsp; / &nbsp; Ute–Ulay, Colorado
-              </p>
-              <h2>
-                Same location. <br />
-                <em>Different depths.</em>
-              </h2>
-              <p>
-                At Ute–Ulay, the sample from two to six feet contained nearly
-                eight times as much copper per kilogram as the sample above it.
-              </p>
-              <p>
-                These historical readings predate the 2013 blending and capping
-                work. They show why depth matters and why new testing would be
-                needed today.
-              </p>
-              <a className={styles.cta} href="/demo/depth?mode=depth">
-                Explore the depth profile <Icon name="arrow" />
-              </a>
-            </div>
+            <FieldSample>
+              <div className={styles.intro}>
+                <p className={styles.label}>
+                  Field evidence &nbsp; / &nbsp; Ute–Ulay, Colorado
+                </p>
+                <h2>
+                  Same location. <br />
+                  <em>Different depths.</em>
+                </h2>
+                <p>
+                  At Ute–Ulay, the sample from two to six feet contained nearly
+                  eight times as much copper per kilogram as the sample above it.
+                </p>
+                <p>
+                  These historical readings predate the 2013 blending and capping
+                  work. They show why depth matters and why new testing would be
+                  needed today.
+                </p>
+                <DepthLink className={styles.cta}>
+                  Explore the depth profile <Icon name="arrow" />
+                </DepthLink>
+              </div>
+            </FieldSample>
           </div>
         </section>
         <section id="programs" className={styles.band}>
