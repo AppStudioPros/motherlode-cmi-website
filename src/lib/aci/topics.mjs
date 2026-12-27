@@ -197,11 +197,30 @@ export const topics = [
     link: ["Read the terms", "/terms"],
   },
   {
+    id: "patent",
+    paths: ["/", "/disclosures", "/investor", "/terms"],
+    question: "What is the ACI patent number?",
+    match: /\b(patents?|patented|12839131|12 839 131)\b/i,
+    answer:
+      "U.S. Patent 12,839,131, Systems and methods for adaptive compound intelligence, issued December 22, 2026. It names Larry Corey Strange as inventor. The patent refers to ACI. Its claims define the scope, and separate MotherLode CMI filings are distinct.",
+    link: ["See the ACI patent record", "/disclosures#aci-patent"],
+  },
+  {
+    id: "capital",
+    paths: ["/investor"],
+    question: "What would $1M fund?",
+    match:
+      /\b(capital plan|use of (funds|capital)|capital budget|fundraising range|operating budget|first (million|1m|1 million)|how much (capital|funding|(?:is cmi|are you) (?:raising|seeking))|[1-5] ?m(illion)? (fund|pay for|go toward|budget|plan))\b/i,
+    answer:
+      "CMI proposes one round of $1M–$5M. At $1M the goal is three paid reviews with at least two operators. Larger budgets add repeat reviews at $2M, multi-site deployment at $3M, buyer checks at $4M and regional expansion at $5M. These are planning scenarios. No funds raised or sales are implied.",
+    link: ["Explore the capital plan", "/investor#capital"],
+  },
+  {
     id: "disclosures",
     paths: ["/disclosures", "/terms", "/investor"],
     question: "What can I rely on in a demo?",
     match:
-      /\b(disclosures?|disclaimer|limitations?|professional advice|rely on|guarantees?|patent(?:s|ed)?|endorsements?|affiliations?|representative records?|how (?:reliable|accurate)|(?:demo|atlas) (?:data|numbers|estimates) real)\b/i,
+      /\b(disclosures?|disclaimer|limitations?|professional advice|rely on|guarantees?|endorsements?|affiliations?|representative records?|how (?:reliable|accurate)|(?:demo|atlas) (?:data|numbers|estimates) real)\b/i,
     answer:
       "The atlas contains representative records. A historical lab result applies to its own sample and date. Check the original source, units and material before making a field decision. Estimates, illustrations and projections need independent verification. The disclosures cover these limits, affiliations and intellectual property.",
     link: ["Read the disclosures", "/disclosures"],
@@ -213,8 +232,8 @@ export const topics = [
     match:
       /\b(invest(?:or|ors|ing|ment|ments)?|arr|revenue (?:model|streams?|projections?|forecast)|business model|valuation|equity|financial projections?|fundrais(?:e|ing)|raising (?:funds|capital)|buy shares?|securities)\b/i,
     answer:
-      "Treat forecasts as assumptions until you can compare them with documented results. A simulated pilot or Marketplace offer doesn’t establish sales. The public site makes no securities offering. Ask the team for current materials and the basis for any projection you want to check.",
-    link: contactLink,
+      "The investor overview models annual operator and enterprise subscriptions using hypothetical prices and customer counts. It excludes one-time reviews and transaction fees. The examples don’t establish sales or returns. For ownership or financing questions, contact the team directly.",
+    link: ["Review the business model", "/investor#business-model"],
   },
   {
     id: "proposal",

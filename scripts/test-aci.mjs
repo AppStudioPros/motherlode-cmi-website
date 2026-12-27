@@ -124,6 +124,19 @@ test(
       }),
       /1953/,
     );
+    assert.match(await ask("What is ACI's patent number?"), /12,839,131/);
+    assert.match(
+      await ask("What would $1M fund?", { path: "/investor" }),
+      /three paid reviews/,
+    );
+    assert.match(
+      await ask("How much are you raising?"),
+      /one round of \$1M–\$5M/,
+    );
+    assert.match(
+      await ask("How does the business model work?", { path: "/investor" }),
+      /hypothetical/,
+    );
     const c = { path: "/enterprise", stage: 4, plan: 1, shared: false };
     assert.match(await ask("How did my plan turn out?", c), /2,730/);
     assert.doesNotMatch(await ask("What can the buyer see?", c), /0\.57/);

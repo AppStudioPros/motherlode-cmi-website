@@ -16,7 +16,7 @@ export default function DisclosuresPage() {
       <article className="max-w-3xl mx-auto px-6 py-20">
         <p className="text-sm text-muted uppercase tracking-wider mb-4">Legal</p>
         <h1 className="text-4xl md:text-5xl font-bold tracking-tight mb-4">Disclosures</h1>
-        <p className="text-muted mb-12">Updated December 13, 2026</p>
+        <p className="text-muted mb-12">Updated December 27, 2026</p>
 
         <Section title="Forward-Looking Statements">
           <p>
@@ -24,9 +24,16 @@ export default function DisclosuresPage() {
           </p>
         </Section>
 
-        <Section title="Intellectual Property and Patents">
+        <Section id="aci-patent" title="Adaptive Compound Intelligence (ACI)">
           <p>
-            One or more U.S. provisional patent applications have been filed in connection with the MotherLode CMI platform and its constituent methods. References to &quot;patent pending&quot; or &quot;patent protected&quot; relate to those applications and to additional applications that may be filed. Provisional applications do not themselves constitute issued patents and remain subject to the standard U.S. examination process.
+            U.S. Patent No. <strong>12,839,131</strong>, <em>Systems and methods for adaptive compound intelligence</em>,
+            issued December 22, 2026. The patent names Larry Corey Strange as inventor.{" "}
+            <a href="https://eureka.patsnap.com/patent/US12839131B1" className="underline underline-offset-4">Read the grant and claims (US12839131B1)</a>.
+          </p>
+          <p>
+            The patent reference on MotherLode CMI identifies the ACI technology. The issued claims define its scope.
+            The reference does not imply patent coverage of every site feature, dataset or mining method.
+            Separate provisional filings for MotherLode CMI are distinct from this grant.
           </p>
         </Section>
 
@@ -67,9 +74,9 @@ export default function DisclosuresPage() {
   );
 }
 
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
+function Section({ id, title, children }: { id?: string; title: string; children: React.ReactNode }) {
   return (
-    <section className="mb-10">
+    <section className="mb-10" id={id}>
       <h2 className="text-xl md:text-2xl font-bold tracking-tight mb-4 text-gold">{title}</h2>
       <div className="text-light text-base leading-relaxed space-y-4 [&_a]:text-gold [&_a]:hover:underline">
         {children}

@@ -138,11 +138,11 @@ export const pages: Record<string, PageInfo> = {
   "/investor": {
     label: "Investor overview",
     intro:
-      "I can explain the public product and its demonstrations. Please keep private investment details out of chat.",
+      "Explore the proposed budget and subscription assumptions. Please keep private investment details out of chat.",
     prompts: [
-      "What does MotherLode CMI do?",
-      "What happens on day 30?",
-      "How do I contact the team?",
+      "What would $1M fund?",
+      "What is the ACI patent number?",
+      "How does the business model work?",
     ],
   },
   "/scottsdale": {

@@ -73,6 +73,30 @@ export default function Home() {
     <>
       <SiteHeader />
       <main className={styles.main}>
+        <div className={styles.signature}>
+          <a href="/disclosures#aci-patent">
+            <svg viewBox="0 0 36 36" width="30" height="30" aria-hidden="true">
+              <g fill="none" stroke="currentColor">
+                <circle cx="18" cy="18" r="15.5" opacity=".55" />
+                {[0, 60, 120, 180, 240, 300].map((angle) => (
+                  <circle
+                    key={angle}
+                    cx="18"
+                    cy="11"
+                    r="7"
+                    transform={`rotate(${angle} 18 18)`}
+                  />
+                ))}
+                <circle cx="18" cy="18" r="7" />
+              </g>
+            </svg>
+            <span>A Lucid Tech Labs exclusive</span>
+            <b>
+              ACI &nbsp;·&nbsp; U.S. Patent 12,839,131{" "}
+              <Icon name="diagonal" size={14} />
+            </b>
+          </a>
+        </div>
         <MineTablet />
         <nav
           className={styles.strip}

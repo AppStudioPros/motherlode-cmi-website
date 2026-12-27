@@ -1,0 +1,566 @@
+.main {
+  --line: 1px solid #ecf1ea21;
+  --secondary: #b6c0bd;
+  background: var(--ink);
+  line-height: 1.55;
+  font-size: clamp(16px, 1.18vw, 19px);
+}
+.wrap,
+.split {
+  width: min(var(--shell), 1280px);
+  margin-inline: auto;
+}
+.main p,
+.main dd {
+  color: var(--secondary);
+  text-wrap: pretty;
+}
+.main h1,
+.main h2,
+.main h3,
+.options strong,
+.total output,
+.chart > strong {
+  font: 430 clamp(46px, 4.65vw, 76px) / 1.01 var(--font-display);
+  letter-spacing: -0.042em;
+  text-wrap: balance;
+}
+.main em {
+  color: var(--ore);
+  font-weight: 390;
+}
+.main h1 {
+  font-size: clamp(80px, 7.7vw, 130px);
+  line-height: 0.96;
+  margin: 30px 0 17px;
+}
+.main h2 {
+  margin: 19px 0 0;
+}
+.main h3 {
+  font-size: clamp(32px, 2.7vw, 44px);
+  margin: 23px 0 14px;
+}
+.main h2 + p {
+  margin-top: 21px;
+}
+.main .note,
+.model p {
+  font-size: 14px;
+  color: #a7b3b0;
+  margin-top: 21px;
+}
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--ore);
+  font: 500 12px/1.45 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.115em;
+}
+.hero {
+  background:
+    linear-gradient(
+      90deg,
+      #090e10f5,
+      #0b1014c4 32%,
+      #0c0f1133 68%,
+      transparent
+    ),
+    linear-gradient(0deg, #0d1112, transparent 38%),
+    url(/market-dusk.webp) center right / cover;
+  padding: clamp(76px, 7.4vw, 130px) 0 clamp(68px, 6vw, 120px);
+}
+.hero .kicker::before {
+  content: "";
+  width: 34px;
+  height: 1px;
+  background: var(--ore);
+}
+.hero p {
+  max-width: 31em;
+  color: #d3dad6;
+  font-size: clamp(17px, 1.35vw, 22px);
+}
+.actions,
+.links,
+.button,
+.actions a,
+.links a,
+.proof strong,
+.model button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.actions,
+.links {
+  flex-wrap: wrap;
+  gap: 12px 26px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ore);
+  margin-top: 28px;
+}
+.links a,
+.actions a {
+  min-height: 44px;
+}
+.main .button {
+  background: var(--ore);
+  color: #211a12;
+  font-size: 15px;
+  font-weight: 650;
+  min-height: 50px;
+  padding: 0 21px;
+  border-radius: 6px;
+  gap: 15px;
+  width: fit-content;
+}
+.main a:hover {
+  color: #ffe3b7;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.main .button:hover {
+  background: #ffda9d;
+  color: #111;
+  text-decoration: none;
+}
+.band,
+.contact {
+  padding-block: clamp(68px, 6.7vw, 112px);
+  border-top: var(--line);
+}
+.band:nth-child(odd) {
+  background: #101617;
+}
+.heading,
+.split,
+.budget,
+.evidence {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.heading,
+.split {
+  align-items: center;
+  gap: 7%;
+}
+.heading {
+  align-items: end;
+  gap: 4%;
+  grid-template-columns: 1.18fr 1fr;
+}
+.heading p {
+  font-size: 16px;
+  padding-bottom: 6px;
+}
+.planner,
+.model,
+.evidence > div {
+  border-radius: 16px;
+  background: #161d1e;
+  border: var(--line);
+}
+.planner,
+.evidence {
+  margin-top: 36px;
+}
+.options {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  background: #101616;
+  border-radius: 16px 16px 0 0;
+  border-bottom: var(--line);
+}
+.options button {
+  display: grid;
+  padding: 25px 6px 21px;
+  gap: 2px;
+  position: relative;
+  color: #bcc7c4;
+  transition: background 0.2s ease;
+}
+.options button:first-child {
+  border-top-left-radius: inherit;
+}
+.options button:last-child {
+  border-top-right-radius: inherit;
+}
+.options button + button {
+  border-left: var(--line);
+}
+.options button:hover {
+  background: #ffffff0b;
+}
+.options button[aria-pressed="true"] {
+  background: linear-gradient(0deg, #efc17d24, #efc17d08);
+  color: var(--ore);
+  box-shadow: inset 0 -3px var(--ore);
+}
+.options strong {
+  font-size: clamp(34px, 3.1vw, 47px);
+}
+.options span {
+  font-size: 14px;
+  font-weight: 500;
+}
+.scope,
+.chart,
+.model,
+.evidence > div {
+  padding: clamp(28px, 3.1vw, 48px);
+}
+.budget {
+  grid-template-columns: 1.13fr 1fr;
+}
+.scope {
+  font-size: 16px;
+}
+.proof {
+  border-top: var(--line);
+  padding-top: 22px;
+  margin-top: 24px;
+}
+.proof strong {
+  color: var(--ore);
+  font-size: 15px;
+  font-weight: 600;
+}
+.proof p {
+  margin-top: 7px;
+}
+.chart {
+  align-self: center;
+  border-left: var(--line);
+  padding-block: 4px;
+  margin-block: 36px;
+}
+.chart > strong,
+.total output {
+  font-size: clamp(46px, 4.3vw, 68px);
+  display: block;
+  margin-top: 20px;
+}
+.chart dl > div,
+.model label span,
+.model small,
+.total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.bar {
+  display: flex;
+  gap: 3px;
+  height: 15px;
+  border-radius: 3px;
+  overflow: hidden;
+  margin: 20px 0;
+}
+.bar span {
+  transition: width 0.3s ease;
+}
+.bar span:nth-child(1),
+.chart dl > div:nth-child(1) {
+  --cat: #e9b56b;
+}
+.bar span:nth-child(2),
+.chart dl > div:nth-child(2) {
+  --cat: #8ebeb1;
+}
+.bar span:nth-child(3),
+.chart dl > div:nth-child(3) {
+  --cat: #b98f73;
+}
+.bar span:nth-child(4),
+.chart dl > div:nth-child(4) {
+  --cat: #98a7bc;
+}
+.bar span,
+.chart dt::before {
+  background: var(--cat);
+}
+.chart dl > div {
+  padding: 11px 0;
+  font-size: 15px;
+}
+.chart dl > div + div,
+.team div + div,
+.products div + div {
+  border-top: var(--line);
+}
+.chart dt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #cdd6d3;
+}
+.chart dt::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  flex: none;
+  border-radius: 2px;
+}
+.chart dd,
+.model small b {
+  font: 500 15px var(--mono);
+  color: var(--fg);
+}
+.team div,
+.products div {
+  padding-block: 15px;
+}
+.team dt,
+.products dt {
+  font-weight: 600;
+}
+.team dd,
+.products dd {
+  font-size: 16px;
+  margin-top: 3px;
+}
+.products {
+  margin-top: 12px;
+}
+.products + .note {
+  margin-top: 6px;
+}
+.model {
+  background: linear-gradient(130deg, #1d2727, #111819);
+}
+.total {
+  padding: 18px 0;
+}
+.total output {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+.model button {
+  font-size: 14px;
+  color: var(--ore);
+  min-height: 44px;
+}
+.model label {
+  display: block;
+  border-top: var(--line);
+  padding: 18px 0;
+  font-size: 16px;
+}
+.model label span b {
+  color: var(--ore);
+  font: 500 18px var(--mono);
+}
+.model input {
+  width: 100%;
+  height: 44px;
+  accent-color: var(--ore);
+  cursor: pointer;
+  display: block;
+}
+.model small {
+  color: var(--secondary);
+  font-size: 14px;
+}
+.model p {
+  margin-top: 4px;
+}
+.evidence {
+  gap: 24px;
+}
+.evidence > div {
+  display: flex;
+  flex-direction: column;
+  min-height: 360px;
+  justify-content: end;
+}
+.evidence > div:first-child {
+  background:
+    linear-gradient(0deg, #0e1517 0%, #0e1517ef 58%, #0e15172b),
+    url(/minehero.webp) center top / cover;
+}
+.evidence > div:last-child {
+  background:
+    linear-gradient(0deg, #0e1517 0%, #0e1517ef 58%, #0e151729),
+    url(/pad-b.webp) center 36% / cover;
+}
+.evidence .kicker {
+  margin: 80px 0 0;
+  text-shadow: 0 1px 5px #000;
+}
+.evidence p {
+  flex: 1;
+  font-size: 16px;
+  color: #d0dad6;
+}
+.evidence .links {
+  margin-top: 18px;
+  font-size: 14px;
+  gap: 0 22px;
+}
+.contact {
+  text-align: center;
+  background: radial-gradient(ellipse at 50% 140%, #7f633434, transparent 71%);
+}
+.contact .button {
+  margin: 28px auto;
+}
+.contact h2 {
+  margin: 0;
+}
+.contact .note a {
+  color: var(--ore);
+  text-decoration: underline;
+}
+@media (max-width: 980px) {
+  .heading,
+  .split {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+  .heading {
+    gap: 14px;
+  }
+  .heading p {
+    max-width: 42em;
+  }
+  .budget {
+    grid-template-columns: 1fr 1fr;
+  }
+  .chart {
+    margin-right: 0;
+  }
+  .chart dl > div,
+  .chart dd {
+    font-size: 14px;
+  }
+  .evidence {
+    gap: 16px;
+  }
+  .hero {
+    background-position: 70% top;
+  }
+}
+@media (max-width: 800px) {
+  .hero {
+    padding-block: 78px 62px;
+  }
+  .hero h1 {
+    font-size: clamp(45px, 10.1vw, 76px);
+  }
+  .hero p {
+    font-size: 17px;
+  }
+  .hero .kicker::before {
+    display: none;
+  }
+  .hero .kicker {
+    text-shadow: 0 1px 5px #000;
+  }
+  .budget,
+  .evidence {
+    grid-template-columns: 1fr;
+  }
+  .chart {
+    border-left: none;
+    border-top: var(--line);
+    margin: 0;
+    padding-block: 24px;
+  }
+  .options span {
+    display: none;
+  }
+  .options button {
+    padding: 19px 0 14px;
+  }
+  .options strong {
+    font-size: clamp(25px, 6vw, 36px);
+  }
+  .evidence .kicker {
+    margin-top: 95px;
+  }
+}
+@media (max-width: 600px) {
+  .hero {
+    background:
+      linear-gradient(0deg, #0d1112 18%, #0d1112cf 55%, #0d111222 93%),
+      url(/market-dusk.webp) 84% top / auto 64% no-repeat;
+    padding: 122px 0 38px;
+  }
+  .hero h1 {
+    margin: 20px 0 12px;
+    font-size: clamp(46px, 13.2vw, 67px);
+  }
+  .hero p {
+    font-size: 16px;
+  }
+  .main h2 {
+    font-size: clamp(37px, 9.6vw, 48px);
+  }
+  .main h3 {
+    font-size: 30px;
+  }
+  .kicker {
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+  }
+  .main .note,
+  .model p {
+    font-size: 13px;
+  }
+  .band,
+  .contact {
+    padding-block: 48px;
+  }
+  .planner,
+  .evidence {
+    margin-top: 22px;
+  }
+  .actions {
+    margin-top: 22px;
+    gap: 6px;
+    flex-direction: column;
+    align-items: start;
+  }
+  .scope,
+  .chart,
+  .model,
+  .evidence > div {
+    padding: 22px 18px;
+  }
+  .chart dt {
+    gap: 6px;
+  }
+  .chart dl > div,
+  .chart dd {
+    font-size: 13px;
+  }
+  .bar {
+    margin-block: 12px;
+  }
+  .total {
+    flex-wrap: wrap;
+    padding-block: 12px;
+    gap: 0;
+  }
+  .total output {
+    font-size: clamp(36px, 10vw, 52px);
+  }
+  .model small,
+  .model small b {
+    font-size: 13px;
+  }
+  .contact .note {
+    max-width: 80%;
+    margin-inline: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .main * {
+    transition: none;
+  }
+}

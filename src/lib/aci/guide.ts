@@ -47,6 +47,8 @@ export function branded(text: string): boolean {
   );
 }
 function introduction(q: string): Answer | undefined {
+  if (topics.find((t) => t.id === "patent")!.match.test(q))
+    return explain("patent");
   if (
     vendor.test(q) ||
     /\b(underlying model|model (?:are you|do you use)|who (?:hosts|processes)|what (?:model|engine|provider|service)|third party|trained you|powered by|powers (?:you|aci)|what runs (?:aci|you))\b/.test(

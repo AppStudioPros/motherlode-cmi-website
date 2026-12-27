@@ -16,7 +16,7 @@ export default function TermsPage() {
       <article className="max-w-3xl mx-auto px-6 py-20 prose-content">
         <p className="text-sm text-muted uppercase tracking-wider mb-4">Legal</p>
         <h1 className="text-4xl md:text-5xl font-bold tracking-tight mb-4">Terms of Service</h1>
-        <p className="text-muted mb-12">Updated December 13, 2026</p>
+        <p className="text-muted mb-12">Updated December 27, 2026</p>
 
         <Section title="1. Acceptance of Terms">
           <p>
@@ -32,7 +32,7 @@ export default function TermsPage() {
 
         <Section title="3. Intellectual Property">
           <p>
-            The MotherLode CMI platform, including all software, models, datasets, content, designs, logos, and the methods underlying its operation, is the property of Lucid Tech LLC or its licensors. Multiple novel mechanisms within the platform are protected by one or more pending U.S. patent applications. Nothing in these Terms grants you any right, title, or interest in the platform or its intellectual property other than the limited right to access and use the Services as expressly permitted.
+            The MotherLode CMI platform, including all software, models, datasets, content, designs, logos, and the methods underlying its operation, is the property of Lucid Tech LLC or its licensors. See the <a href="/disclosures#aci-patent" className="text-gold underline">ACI patent disclosure</a> for information about the issued patent and separate filings. Nothing in these Terms grants you any right, title, or interest in the platform or its intellectual property other than the limited right to access and use the Services as expressly permitted.
           </p>
         </Section>
 
