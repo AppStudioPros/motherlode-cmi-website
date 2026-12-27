@@ -21,7 +21,7 @@ export interface Mine {
   modern_recovery_method: string;
   /** Federal / state critical-minerals funding programs referenced by the demo; eligibility has not been established. */
   federal_funding_eligible?: string[];
-  /** Optional: pre-set predicted critical-minerals bycatch (some sites have this; others derive via scan). */
+  /** Illustrative screening inputs only. The scan does not produce assays. */
   critical_minerals_bycatch?: string[];
   satellite_signature: string;
   geological_formation: string;
@@ -29,6 +29,8 @@ export interface Mine {
   estimated_remaining_grade_high: string;
   tailings_volume_estimate: string;
   redig_potential_score: number | null;
+  inventory_note?: string;
+  history_events?: { year: number; text: string; source: string; url: string }[];
   location_basis?: string;
   historical_review?: typeof lamartineReview;
 }

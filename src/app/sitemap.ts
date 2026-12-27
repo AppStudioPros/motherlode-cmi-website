@@ -5,7 +5,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
   return [
     { url: baseUrl, lastModified: now, changeFrequency: 'weekly', priority: 1.0 },
-    ...['marketplace', 'compliance'].map((path) => ({
+    ...['marketplace', 'recovery', 'operators', 'sourcing', 'compliance'].map((path) => ({
       url: `${baseUrl}/${path}`,
       changeFrequency: 'monthly' as const,
     })),

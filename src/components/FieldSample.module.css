@@ -1,0 +1,232 @@
+.panel {
+  container: samples / inline-size;
+  --pad: clamp(16px, 2vw, 26px);
+  --line: #ffffff21;
+  --subtle: #afbcbf;
+  margin: 0;
+  width: 100%;
+  color: var(--fg);
+  text-align: left;
+  background: linear-gradient(135deg, #1d2425, #101516);
+  border: 1px solid #ffffff2a;
+  border-radius: 12px;
+  box-shadow:
+    inset 0 1px #ffffff08,
+    0 14px 36px #0002;
+}
+.caption,
+.foot,
+.readout {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  color: var(--subtle);
+  font-size: 13px;
+}
+.caption {
+  padding: 18px var(--pad);
+  border-bottom: 1px solid var(--line);
+}
+.caption h3 {
+  margin: 0 0 4px;
+  font: 500 24px/1.1 var(--font-display);
+  color: var(--fg);
+  letter-spacing: -0.02em;
+}
+.hole,
+.foot a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ore);
+}
+.hole {
+  font: 12px var(--mono);
+  border: 1px solid #efc17d47;
+  padding: 6px 9px;
+  border-radius: 4px;
+}
+.inner {
+  --left: 25%;
+  --gap: clamp(12px, 4cqw, 26px);
+  --inset: 12px;
+  padding: 20px var(--pad);
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+.readout {
+  margin-bottom: 20px;
+  align-items: baseline;
+}
+.readout b {
+  font: 500 clamp(32px, 9cqw, 48px) / 1 var(--font-sans);
+  letter-spacing: -0.05em;
+  color: var(--ore);
+}
+.plot {
+  display: grid;
+  grid-template-columns: var(--left) minmax(0, 1fr);
+  gap: var(--gap);
+}
+.profile {
+  position: relative;
+  margin: 7px 0;
+}
+.tick {
+  position: absolute;
+  left: 0;
+  transform: translateY(-50%);
+  font-size: 11px;
+  color: var(--subtle);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.tick::after {
+  content: "";
+  width: 6px;
+  height: 1px;
+  background: #ffffff50;
+}
+.column {
+  position: absolute;
+  inset: 0 0 0 22px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: linear-gradient(
+    180deg,
+    #454239,
+    #252f32 30%,
+    #3e4140 75%,
+    #2c2721
+  );
+}
+.column svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  color: #e5dabd57;
+}
+.interval {
+  position: absolute;
+  inset-inline: 0;
+  border-block: 2px solid var(--ore);
+  background: #edb25952;
+  box-shadow: inset 0 0 0 1px #efc17d9c;
+  transition:
+    height 0.25s,
+    top 0.25s;
+}
+.rows {
+  display: grid;
+  gap: 7px;
+}
+.rows button {
+  min-height: 62px;
+  border: 1px solid var(--line);
+  padding: 10px var(--inset);
+  border-radius: 6px;
+  background: #ffffff04;
+  color: var(--subtle);
+  font: 13px/1.3 var(--mono);
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    border-color 0.2s;
+}
+.rows button:hover {
+  border-color: #ffffff69;
+}
+.rows button[aria-pressed="true"] {
+  border-color: #efc17d9c;
+  background: #efc17d0e;
+}
+.rows button:focus-visible,
+.foot a:focus-visible {
+  outline: 2px solid var(--ore);
+  outline-offset: 2px;
+}
+.label {
+  display: flex;
+  align-items: baseline;
+  gap: clamp(7px, 3cqw, 18px);
+}
+.label b {
+  margin-left: auto;
+}
+.label strong,
+.label b {
+  color: var(--fg);
+  font-weight: 500;
+}
+.rows button[aria-pressed="true"] .label strong,
+.rows button[aria-pressed="true"] .label b {
+  color: var(--ore);
+}
+.track,
+.track span {
+  display: block;
+  height: 6px;
+  border-radius: 2px;
+}
+.track {
+  margin-top: 8px;
+  background: #ffffff12;
+}
+.track span {
+  background: #9daaa9;
+}
+.rows button[aria-pressed="true"] .track span {
+  background: var(--ore);
+}
+.axes {
+  margin-top: 12px;
+  display: flex;
+  color: var(--subtle);
+  font-size: 11px;
+}
+.axes span:first-child {
+  width: calc(var(--left) + var(--gap) + var(--inset));
+}
+.axes span:last-child {
+  margin-left: auto;
+  margin-right: var(--inset);
+}
+.foot {
+  border-top: 1px solid var(--line);
+  padding: 14px var(--pad);
+  font-size: 12px;
+}
+.foot a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@container samples (max-width: 364px) {
+  .inner {
+    --inset: 8px;
+    --left: 23%;
+  }
+  .readout,
+  .caption,
+  .rows button {
+    font-size: 12px;
+  }
+  .caption h3 {
+    font-size: 21px;
+  }
+  .axes {
+    font-size: 10px;
+  }
+  .hole {
+    padding: 5px;
+    font-size: 11px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .interval,
+  .rows button {
+    transition: none;
+  }
+}

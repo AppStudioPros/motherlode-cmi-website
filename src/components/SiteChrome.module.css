@@ -1,0 +1,267 @@
+.header,
+.footer {
+  position: relative;
+  background: #0b0f10;
+  color: var(--fg);
+  font-family: var(--font-sans);
+}
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: #0c1011f7;
+  border-bottom: 1px solid #e6c28627;
+  backdrop-filter: blur(16px);
+}
+.wrap {
+  width: var(--shell);
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.header .wrap {
+  min-height: 79px;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  letter-spacing: -0.048em;
+  font-weight: 650;
+  font-size: 23px;
+  line-height: 1.04;
+  white-space: nowrap;
+  color: var(--fg);
+}
+.brand b {
+  color: var(--ore);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+}
+.brand img {
+  height: 46px;
+  width: 44px;
+  object-fit: cover;
+}
+.nav,
+.nav > a,
+.group > button,
+.launch,
+.sub a,
+.footer nav {
+  display: flex;
+  align-items: center;
+}
+.nav {
+  gap: clamp(21px, 2.4vw, 48px);
+  font-size: 14px;
+  font-weight: 500;
+}
+.group {
+  position: relative;
+}
+.nav > a,
+.group > button {
+  gap: 7px;
+  min-height: 46px;
+  color: #e3e3de;
+  white-space: nowrap;
+}
+.group > button svg {
+  color: #afafa9;
+}
+.nav a:hover,
+.group > button:hover,
+.group > button[aria-expanded="true"],
+.footer a:hover {
+  color: var(--ore);
+}
+.group > button[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+.sub {
+  position: absolute;
+  top: 100%;
+  left: -20px;
+  min-width: 235px;
+  box-shadow: 0 12px 28px #0007;
+  padding: 8px;
+  background: #151b1c;
+  border-radius: 10px;
+  border: 1px solid #ffffff25;
+}
+.sub a {
+  justify-content: space-between;
+  gap: 15px;
+  border-radius: 6px;
+  padding: 13px 12px;
+  font-size: 14px;
+}
+.sub svg {
+  color: var(--ore);
+}
+.sub a:hover {
+  background: #ffffff09;
+}
+.launch {
+  padding: 0 19px;
+  height: 42px;
+  border-radius: 7px;
+  border: 1px solid #e5ba7088;
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--ore);
+  gap: 14px;
+}
+.launch:hover {
+  background: #e5ba7014;
+  border-color: var(--ore);
+}
+.toggle {
+  display: none;
+}
+.footer {
+  border-top: 1px solid #ffffff22;
+}
+.footer .wrap {
+  padding: 42px 0;
+}
+.footer nav {
+  flex-wrap: wrap;
+  gap: 15px 26px;
+  color: #c4c6c3;
+  font-size: 14px;
+}
+.footer .wrap + .wrap {
+  padding: 23px 0 34px;
+  border-top: 1px solid #ffffff16;
+  font-size: 13px;
+  color: #9da6a5;
+}
+.footer .wrap + .wrap nav {
+  font-size: 13px;
+  color: inherit;
+}
+@media (max-width: 1090px) {
+  .header .wrap {
+    min-height: 70px;
+    gap: 18px;
+  }
+  .launch {
+    margin-left: auto;
+  }
+  .toggle {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 44px;
+    margin-right: -8px;
+  }
+  .nav {
+    display: none;
+    position: absolute;
+    inset: 100% 0 auto;
+    background: #0e1415;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 15px max(5%, 22px) 25px;
+    border: 1px solid #ffffff1a;
+    gap: 1px;
+    max-height: calc(100dvh - 70px);
+    overflow-y: auto;
+    box-shadow: 0 28px 50px #0009;
+  }
+  .nav[data-open="true"] {
+    display: flex;
+  }
+  .group > button,
+  .nav > a {
+    width: 100%;
+    justify-content: space-between;
+    font-size: 16px;
+    border-bottom: 1px solid #fff1;
+    min-height: 50px;
+  }
+  .sub {
+    position: static;
+    border: 0;
+    box-shadow: none;
+    padding: 2px 6px;
+  }
+}
+@media (max-width: 880px) {
+  .footer .wrap {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 20px;
+    padding: 30px 0;
+  }
+}
+@media (max-width: 600px) {
+  .header .wrap {
+    gap: 8px;
+    min-height: 64px;
+  }
+  .brand {
+    gap: 7px;
+    font-size: 19px;
+  }
+  .brand img {
+    width: 33px;
+    height: 36px;
+  }
+  .launch {
+    padding: 0 10px;
+    font-size: 13px;
+    height: 39px;
+    gap: 7px;
+  }
+  .launch svg {
+    width: 14px;
+  }
+  .footer nav {
+    gap: 14px 20px;
+  }
+}
+@media (max-width: 365px) {
+  .launch {
+    padding: 0 7px;
+  }
+  .launch svg {
+    display: none;
+  }
+  .brand {
+    font-size: 17px;
+  }
+}
+.launch {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+@media (max-width: 405px) {
+  .header .wrap {
+    gap: 4px;
+  }
+  .launch {
+    gap: 5px;
+    font-size: 12px;
+    padding: 0 9px;
+  }
+  .brand {
+    font-size: 17px;
+  }
+}
+@media (max-width: 350px) {
+  .launch {
+    padding: 0 6px;
+  }
+  .brand {
+    font-size: 16px;
+  }
+  .brand img {
+    width: 28px;
+    height: 30px;
+  }
+}

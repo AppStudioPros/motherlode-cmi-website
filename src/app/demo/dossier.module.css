@@ -84,6 +84,36 @@
   max-width: 84ch;
   white-space: pre-line;
 }
+.sheet .screeningNote {
+  margin: 14px 0;
+  color: #c5ccbe;
+  font-size: 13px;
+  line-height: 1.55;
+}
+.body .inventory {
+  border-left: 2px solid #dcbf79;
+  padding: 6px 12px;
+  color: #e8d5a5;
+}
+.chronology {
+  padding-bottom: 4px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid #43483a;
+}
+.chronology > div {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  gap: 12px;
+}
+.chronology strong {
+  color: #e5c785;
+  font-variant-numeric: tabular-nums;
+}
+.chronology a {
+  text-underline-offset: 3px;
+  text-decoration: underline;
+}
 .themeGrid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));

@@ -17,11 +17,11 @@ type ScanEvent = {
   value?: number;
 };
 const compareFields: [string, (m: Mine) => string][] = [
-  ["Reactivation score", (m) => m.redig_potential_score === null ? "Unscored" : m.redig_potential_score + " / 100"],
+  ["Screening score", (m) => m.redig_potential_score === null ? "Unscored" : m.redig_potential_score + " / 100 (illustrative)"],
   ["Primary commodity", (m) => m.commodity_primary],
   ["Secondary commodities", (m) => m.commodities_secondary.join(", ") || "Unreported"],
   [
-    "Predicted bycatch",
+    "Possible bycatch",
     (m) => m.critical_minerals_bycatch?.join("; ") || "Unreported",
   ],
   ["Tailings estimate", (m) => m.tailings_volume_estimate],
@@ -34,7 +34,9 @@ const compareFields: [string, (m: Mine) => string][] = [
       m.estimated_remaining_grade_high,
   ],
   ["Operations", (m) => m.operational_period],
+  ["Closure history", (m) => m.close_reason],
   ["Past recovery", (m) => m.recovery_method_used],
+  ["Modern option to test", (m) => m.modern_recovery_method],
   ["Host geology", (m) => m.geological_formation],
   ["Mercury risk in record", (m) => m.mercury_risk],
   ["Claim description", (m) => m.claim_status],
@@ -45,6 +47,27 @@ const compareFields: [string, (m: Mine) => string][] = [
 ];
 function reportPath(id: string) {
   return "/demo?pin=" + encodeURIComponent(id) + "&view=3d";
+}
+
+function HistoryNotes({ mine }: { mine: Mine }) {
+  if (!mine.history_events?.length) return null;
+  return (
+    <section className={styles.chronology} aria-label={mine.name + " source timeline"}>
+      <h3>{mine.name} · Documented activity</h3>
+      {mine.history_events.map((event) => (
+        <div key={event.year}>
+          <strong>{event.year}</strong>
+          <p>
+            {event.text}{" "}
+            <a href={event.url} target="_blank" rel="noopener noreferrer">
+              {event.source} ↗
+            </a>
+          </p>
+        </div>
+      ))}
+      <p>{mine.close_reason}</p>
+    </section>
+  );
 }
 
 export default function MineDossier({
@@ -215,6 +238,12 @@ export default function MineDossier({
           </button>
         )}
       </div>
+      {expanded && (!mine.historical_review || tab === "compare") && (
+        <p className={styles.screeningNote}>
+          Tonnages, grades, bycatch and scores are illustrative screening inputs.
+          Confirm the inventory, assays and recovery before assessing value.
+        </p>
+      )}
       {expanded && tab === "sources" && mine.historical_review && (
         <div className={styles.body}>
           <h3>{mine.historical_review.name}</h3>
@@ -232,6 +261,8 @@ export default function MineDossier({
       )}
       {expanded && tab === "sources" && !mine.historical_review && (
         <div className={styles.body}>
+          <HistoryNotes mine={mine} />
+          {mine.inventory_note && <p className={styles.inventory}>{mine.inventory_note}</p>}
           <h3>Review the mine record</h3>
           <p>
             Choose the themes to include in a streamed briefing. The excerpts
@@ -317,6 +348,11 @@ export default function MineDossier({
           </label>
           {other && (
             <>
+              {(mine.inventory_note || other.inventory_note) && (
+                <p className={styles.inventory}>
+                  {mine.inventory_note || other.inventory_note}
+                </p>
+              )}
               <table>
                 <thead>
                   <tr>
@@ -335,6 +371,8 @@ export default function MineDossier({
                   ))}
                 </tbody>
               </table>
+              <HistoryNotes mine={mine} />
+              <HistoryNotes mine={other} />
               <a href={reportPath(other.id)}>Explore {other.name} in 3D →</a>
             </>
           )}

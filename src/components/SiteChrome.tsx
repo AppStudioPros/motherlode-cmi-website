@@ -1,58 +1,171 @@
-import { MobileNav } from "./MobileNav";
+"use client";
+import { useEffect, useRef, useState } from "react";
+import Icon from "./FieldIcons";
+import s from "./SiteChrome.module.css";
 
-export function SiteHeader() {
+const menus = [
+  {
+    name: "Platform",
+    links: [
+      ["Overview", "/#platform"],
+      ["Mine Atlas", "/demo"],
+      ["Field measurements", "/demo/depth?mode=depth"],
+      ["Sample report (PDF)", "/sample-report.pdf"],
+    ],
+  },
+  { name: "Tailings & Recovery", href: "/recovery" },
+  { name: "Marketplace", href: "/marketplace" },
+  {
+    name: "Programs",
+    links: [
+      ["Operator screening", "/operators"],
+      ["Processor sourcing", "/sourcing"],
+      ["Federal programs", "/compliance#federal"],
+      ["Compliance", "/compliance"],
+    ],
+  },
+  {
+    name: "Company",
+    links: [
+      ["Our team", "/#team"],
+      ["Contact", "/#contact"],
+      ["Disclosures", "/disclosures"],
+    ],
+  },
+] as const;
+export function Brand() {
   return (
-    <header data-site-header className="sticky top-0 z-50 backdrop-blur bg-ink/70 border-b border-white/5">
-      <nav className="max-w-6xl mx-auto px-6 h-24 flex items-center justify-between">
-        <a href="/" className="flex items-center gap-3 group">
-          <img src="/motherlode-cmi-mark.png" alt="MotherLode CMI" style={{height: "72px", width: "auto"}} />
-          <span className="font-semibold tracking-tight text-lg">MotherLode CMI</span>
+    <a href="/" className={s.brand} aria-label="MotherLode CMI home">
+      <img width="50" height="43" src="/cmi.webp" alt="" />
+      <span>
+        MotherLode <b>CMI</b>
+      </span>
+    </a>
+  );
+}
+export function SiteHeader() {
+  const [active, setActive] = useState(""),
+    [mobile, setMobile] = useState(false);
+  const header = useRef<HTMLElement>(null),
+    toggle = useRef<HTMLButtonElement>(null);
+  function close() {
+    setActive("");
+    setMobile(false);
+  }
+  useEffect(() => {
+    const out = (e: Event) => {
+      if (!header.current?.contains(e.target as Node)) close();
+    };
+    const escape = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        if (active)
+          header.current
+            ?.querySelector<HTMLButtonElement>(
+              '[data-submenu][aria-expanded="true"]',
+            )
+            ?.focus();
+        else if (mobile) toggle.current?.focus();
+        if (active) setActive("");
+        else close();
+      }
+    };
+    document.addEventListener("pointerdown", out);
+    document.addEventListener("focusin", out);
+    document.addEventListener("keydown", escape);
+    return () => {
+      document.removeEventListener("pointerdown", out);
+      document.removeEventListener("focusin", out);
+      document.removeEventListener("keydown", escape);
+    };
+  }, [mobile, active]);
+  return (
+    <header data-site-header ref={header} className={s.header}>
+      <div className={s.wrap}>
+        <Brand />
+        <nav
+          className={s.nav}
+          data-open={mobile}
+          aria-label="Main"
+          id="main-navigation"
+        >
+          {menus.map((item) =>
+            "href" in item ? (
+              <a href={item.href} key={item.name} onClick={close}>
+                {item.name}
+              </a>
+            ) : (
+              <div key={item.name} className={s.group}>
+                <button
+                  type="button"
+                  aria-expanded={active === item.name}
+                  data-submenu
+                  onClick={() =>
+                    setActive(active === item.name ? "" : item.name)
+                  }
+                >
+                  {item.name}
+                  <Icon name="down" size={13} />
+                </button>
+                {active === item.name && (
+                  <div className={s.sub}>
+                    {item.links.map(([name, url]) => (
+                      <a href={url} key={name} onClick={close}>
+                        {name}
+                        <Icon name="diagonal" size={15} />
+                      </a>
+                    ))}
+                  </div>
+                )}
+              </div>
+            ),
+          )}
+        </nav>
+        <a href="/demo" className={s.launch} onClick={close}>
+          <span>Mine Atlas</span>
+          <Icon name="diagonal" size={17} />
         </a>
-        <div className="hidden lg:flex items-center gap-7 text-sm">
-          <a href="/#platform" className="text-muted hover:text-text transition-colors">Platform</a>
-          <a href="/marketplace" className="text-muted hover:text-text transition-colors">Marketplace</a>
-          <a href="/sourcing" className="text-muted hover:text-text transition-colors">Sourcing</a>
-          <a href="/operators" className="text-muted hover:text-text transition-colors">Operators</a>
-          <a href="/compliance" className="text-muted hover:text-text transition-colors">Compliance</a>
-          <a href="/#team" className="text-muted hover:text-text transition-colors">Team</a>
-          <a href="/#contact" className="px-4 py-1.5 rounded border border-gold/40 text-gold hover:bg-gold/10 transition-colors">Contact</a>
-        </div>
-        <MobileNav includeTablets />
-      </nav>
+        <button
+          type="button"
+          className={s.toggle}
+          ref={toggle}
+          aria-label={mobile ? "Close menu" : "Open menu"}
+          aria-controls="main-navigation"
+          aria-expanded={mobile}
+          onClick={() => {
+            setActive("");
+            setMobile(!mobile);
+          }}
+        >
+          <Icon name={mobile ? "close" : "menu"} size={22} />
+        </button>
+      </div>
     </header>
   );
 }
-
 export function SiteFooter() {
   return (
-    <footer data-site-footer className="border-t border-white/5">
-      <div className="max-w-6xl mx-auto px-6 py-10 text-center">
-        <div className="flex justify-center mb-6">
-          <img src="/motherlode-cmi-logo.png" alt="MotherLode CMI" style={{height: "52px", width: "auto", opacity: 0.7}} />
-        </div>
-        <div className="text-sm text-muted mb-2">
-          MotherLode CMI is a product of <a href="https://lucidtechlabsllc.com" className="text-gold hover:underline">Lucid Tech LLC</a>, sister to <a href="https://motherlodereservoir.com" className="text-gold hover:underline">MotherLode Reservoir</a>.
-        </div>
-        <div className="text-xs text-muted">
-          © {new Date().getFullYear()} Lucid Tech LLC. All rights reserved. U.S. Provisional Patent Application Filed.
-        </div>
-        <div className="mt-5 mb-1">
-          <a
-            href="/demo"
-            className="inline-block px-5 py-2 rounded-full text-xs font-medium border border-gold/40 text-gold hover:bg-gold/10 transition-colors tracking-wide"
-          >
-            Try the Demo →
-          </a>
-        </div>
-        <div className="text-xs text-muted mt-4 flex flex-wrap items-center justify-center gap-4">
-          <a href="/terms" className="hover:text-gold transition-colors">Terms of Service</a>
-          <span>·</span>
-          <a href="/privacy" className="hover:text-gold transition-colors">Privacy Policy</a>
-          <span>·</span>
-          <a href="/disclosures" className="hover:text-gold transition-colors">Disclosures</a>
-          <span>·</span>
-          <a href="/investor" className="hover:text-gold transition-colors">Investor Overview</a>
-        </div>
+    <footer data-site-footer className={s.footer}>
+      <div className={s.wrap}>
+        <Brand />
+        <nav aria-label="Footer">
+          <a href="/operators">Operators</a>
+          <a href="/sourcing">Sourcing</a>
+          <a href="/compliance">Compliance</a>
+          <a href="/investor">Investor overview</a>
+          <a href="/#contact">Contact</a>
+        </nav>
+      </div>
+      <div className={s.wrap}>
+        <span>
+          © {new Date().getFullYear()}{" "}
+          <a href="https://lucidtechlabsllc.com">Lucid Tech LLC</a> ·{" "}
+          <a href="https://motherlodereservoir.com">MotherLode Reservoir ↗</a>
+        </span>
+        <nav aria-label="Legal">
+          <a href="/terms">Terms</a>
+          <a href="/privacy">Privacy</a>
+          <a href="/disclosures">Disclosures</a>
+        </nav>
       </div>
     </footer>
   );

@@ -1,3 +1,4 @@
+import { SiteHeader,SiteFooter } from "@/components/SiteChrome";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -8,18 +9,9 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <main className="relative min-h-screen text-text">
-      <header className="sticky top-0 z-50 backdrop-blur bg-ink/70 border-b border-white/5">
-        <nav className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-3 group">
-            <div className="w-8 h-8 rounded bg-gradient-to-br from-gold to-copper flex items-center justify-center">
-              <span className="text-ink font-bold text-sm">M</span>
-            </div>
-            <span className="font-semibold tracking-tight">MotherLode CMI</span>
-          </Link>
-          <Link href="/" className="text-sm text-muted hover:text-text transition-colors">← Back to home</Link>
-        </nav>
-      </header>
+    <>
+      <SiteHeader />
+      <main className="relative min-h-screen text-text">
 
       <article className="max-w-3xl mx-auto px-6 py-20">
         <p className="text-sm text-muted uppercase tracking-wider mb-4">Legal</p>
@@ -120,8 +112,9 @@ export default function PrivacyPage() {
         </Section>
       </article>
 
-      <Footer />
     </main>
+    <SiteFooter />
+    </>
   );
 }
 
@@ -133,27 +126,5 @@ function Section({ title, children }: { title: string; children: React.ReactNode
         {children}
       </div>
     </section>
-  );
-}
-
-function Footer() {
-  return (
-    <footer className="border-t border-white/5 mt-10">
-      <div className="max-w-6xl mx-auto px-6 py-10 text-center">
-        <div className="text-sm text-muted mb-2">
-          MotherLode CMI is a product of <a href="https://lucidtechlabsllc.com" className="text-gold hover:underline">Lucid Tech LLC</a>.
-        </div>
-        <div className="text-xs text-muted">
-          © {new Date().getFullYear()} Lucid Tech LLC. All rights reserved. U.S. Provisional Patent Application Filed.
-        </div>
-        <div className="text-xs text-muted mt-4 flex items-center justify-center gap-4">
-          <Link href="/terms" className="hover:text-gold transition-colors">Terms of Service</Link>
-          <span>·</span>
-          <Link href="/privacy" className="hover:text-gold transition-colors">Privacy Policy</Link>
-          <span>·</span>
-          <Link href="/disclosures" className="hover:text-gold transition-colors">Disclosures</Link>
-        </div>
-      </div>
-    </footer>
   );
 }

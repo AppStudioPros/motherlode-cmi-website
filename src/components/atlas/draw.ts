@@ -8,7 +8,7 @@ type Raster={canvas:HTMLCanvasElement;context:CanvasRenderingContext2D;image:Ima
 type Placement={xlat:number;xlng:number;ylat:number;ylng:number;lift:number;cx:number;cy:number};
 const surfaces=new WeakMap<Grid,Surface>();
 const rasters=new WeakMap<CanvasRenderingContext2D,Raster>();
-const palettes=new Map<boolean,Uint32Array>();
+const palettes=new Map<boolean | "field",Uint32Array>();
 const clamp=(v:number,lo:number,hi:number)=>Math.max(lo,Math.min(hi,v));
 function niceInterval(value:number){
   const base=10**Math.floor(Math.log10(Math.max(.00001,value))),unit=value/base;
@@ -34,17 +34,18 @@ function prepare(g:Grid):Surface{
   surfaces.set(g,result);return result;
 }
 // Sample continuous material tones for altitude, illumination, and antialiased contour coverage.
-function palette(gold:boolean){
+function palette(gold:boolean | 'field'){
   const existing=palettes.get(gold);if(existing)return existing;
-  const ramp=gold?[[42,54,46],[133,127,83],[214,192,132]]:[[33,68,72],[94,139,125],[183,196,157]];
-  const ink=gold?[243,218,156]:[202,227,209];
+  const ramp=gold==='field'?[[19,34,41],[81,96,98],[221,190,135]]:gold?[[42,54,46],[133,127,83],[214,192,132]]:[[33,68,72],[94,139,125],[183,196,157]];
+  const ink=gold==='field'?[255,206,132]:gold?[243,218,156]:[202,227,209];
   const colors=new Uint32Array(32*64*5);
   for(let a=0;a<32;a++)for(let l=0;l<64;l++)for(let c=0;c<5;c++){
-    const level=a/31*2,lower=level<1?0:1,wt=level-lower,lum=l/63;
+    const level=a/31*2,lower=level<1?0:1,wt=level-lower,lum=gold==='field'?clamp((l/63-.56)*1.75+.55,0,1):l/63;
     const channels=ink.map((v,k)=>{
       const ground=ramp[lower][k]*(1-wt)+ramp[lower+1][k]*wt;
       const lit=ground*(.56+.61*lum)+(lum-.55)*63;
-      return clamp(Math.round(lit*(1-c*.09)+v*c*.09),0,255);
+      const amount=c*(gold==='field'?.132:.09);
+      return clamp(Math.round(lit*(1-amount)+v*amount),0,255);
     });
     colors[c*2048+a*64+l]=0xff000000|(channels[2]<<16)|(channels[1]<<8)|channels[0];
   }
@@ -58,11 +59,11 @@ function buffer(ctx:CanvasRenderingContext2D,w:number,h:number):Raster{
   rasters.set(ctx,surface);return surface;
 }
 function drawGround(ctx:CanvasRenderingContext2D,w:number,h:number,f:Frame,g:Grid,s:Surface,
-  proj:(lat:number,lng:number,elevation?:number)=>Pixel,place:Placement,gold:boolean,contours:boolean){
+  proj:(lat:number,lng:number,elevation?:number)=>Pixel,place:Placement,gold:boolean,contours:boolean,field:boolean){
   const dpi=Math.min(ctx.canvas.width/w,ctx.canvas.height/h,2,Math.sqrt(1000000/(w*h)));
   const raster=buffer(ctx,Math.max(1,Math.round(w*dpi)),Math.max(1,Math.round(h*dpi)));
   const rw=raster.canvas.width,rh=raster.canvas.height,rx=rw/w,ry=rh/h;
-  const material=palette(gold);
+  const material=palette(field?'field':gold);
   const pixelsAcross=(g.n-g.s)*w/f.span;
   // At card size, adjacent source vertices often land on the same display pixel.
   let stride=1;
@@ -94,7 +95,7 @@ function drawGround(ctx:CanvasRenderingContext2D,w:number,h:number,f:Frame,g:Gri
       const end=edge[edge.length-1];ctx.lineTo(xs[end]/rx,base(end));ctx.closePath();ctx.fill();ctx.stroke();
     }
   }
-  const altScale=31/Math.max(1,s.high-s.low),interval=s.interval;
+  const altScale=31/Math.max(1,s.high-s.low),interval=field?s.interval/4:s.interval;
   const {pixels}=raster;
   function triangle(a:number,b:number,c:number){
     const ax=xs[a],ay=ys[a],bx=xs[b],by=ys[b],cx=xs[c],cy=ys[c];
@@ -137,11 +138,11 @@ function drawGround(ctx:CanvasRenderingContext2D,w:number,h:number,f:Frame,g:Gri
   ctx.drawImage(raster.canvas,0,0,w,h);
 }
 
-export function drawMap(ctx: CanvasRenderingContext2D,w:number,h:number,f:Frame,g:Grid|null,land:Land,gold:boolean,contours:boolean,relief:number):Projector {
+export function drawMap(ctx: CanvasRenderingContext2D,w:number,h:number,f:Frame,g:Grid|null,land:Land,gold:boolean,contours:boolean,relief:number,field=false):Projector {
   const scale=w/f.span,cos=Math.cos(f.lat*rad),sn=Math.sin(f.turn),cs=Math.cos(f.turn);
   const tilt=Math.cos(f.tilt),rise=Math.sin(f.tilt),surface=g?prepare(g):null;
   const lift=surface?scale/111320*surface.exaggeration*relief*rise:0;
-  const low=surface?.low??0,px=w*.5,py=h*.52;
+  const low=surface?.low??0,px=w*.5,py=field&&g?h*.57+((sampleGround(g,f.lat,f.lng)??low)-low)*lift:h*.52;
   const place={xlng:cs*cos*scale,xlat:sn*scale,ylng:sn*cos*scale*tilt,ylat:-cs*scale*tilt,lift,cx:px,cy:py};
   function project(lat:number,lng:number,elevation=low):Pixel {
     return [px+(lng-f.lng)*place.xlng+(lat-f.lat)*place.xlat,py+(lng-f.lng)*place.ylng+(lat-f.lat)*place.ylat-(elevation-low)*lift];
@@ -165,7 +166,7 @@ export function drawMap(ctx: CanvasRenderingContext2D,w:number,h:number,f:Frame,
     ctx.beginPath();ring.forEach(([lng,lat],i)=>{const [x,y]=project(lat,lng);if(i)ctx.lineTo(x,y);else ctx.moveTo(x,y)});
     ctx.closePath();ctx.fillStyle='#192e35';ctx.fill();ctx.strokeStyle='#4b676b';ctx.lineWidth=.7;ctx.stroke();
   }
-  if(g&&surface)drawGround(ctx,w,h,f,g,surface,project,place,gold,contours);
+  if(g&&surface)drawGround(ctx,w,h,f,g,surface,project,place,gold,contours,field);
   const projector=((lat:number,lng:number)=>project(lat,lng,g?sampleGround(g,lat,lng)??low:low)) as Projector;
   projector.pick=(x,y)=>{
     if(!g||!surface||x<0||y<0||x>w||y>h)return null;

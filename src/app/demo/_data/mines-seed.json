@@ -26,7 +26,7 @@
     "geological_formation": "Idaho Springs Formation - Precambrian gneiss + Cenozoic intrusive porphyries",
     "estimated_remaining_grade_low": "0.08 oz/ton Au in tailings",
     "estimated_remaining_grade_high": "0.4 oz/ton Au in tailings",
-    "tailings_volume_estimate": "3.8M tons accessible tailings within 500m of portal",
+    "tailings_volume_estimate": "3.8M tons (illustrative)",
     "redig_potential_score": 91,
     "federal_funding_eligible": [
       "DOE OCM",
@@ -58,7 +58,7 @@
     "geological_formation": "Idaho Springs Formation - quartz vein system in gneiss",
     "estimated_remaining_grade_low": "0.12 oz/ton Au",
     "estimated_remaining_grade_high": "0.55 oz/ton Au",
-    "tailings_volume_estimate": "1.2M tons documented",
+    "tailings_volume_estimate": "1.2M tons (illustrative)",
     "redig_potential_score": 87,
     "federal_funding_eligible": [
       "DOE OCM",
@@ -117,7 +117,8 @@
     "geological_formation": "Central City District - Precambrian gneiss + Tertiary intrusives",
     "estimated_remaining_grade_low": "0.05 oz/ton Au in tailings",
     "estimated_remaining_grade_high": "0.28 oz/ton Au in tailings",
-    "tailings_volume_estimate": "2.4M tons (with adjacent Glory Hole + Gregory tailings)",
+    "tailings_volume_estimate": "2.4M tons (illustrative, with adjacent Glory Hole and Gregory tailings)",
+    "inventory_note": "The Bobtail example includes Glory Hole and Gregory material. Check the pile boundaries before combining estimates.",
     "redig_potential_score": 79,
     "federal_funding_eligible": [
       "DOE OCM"
@@ -148,10 +149,11 @@
     "geological_formation": "Central City District - calaverite-bearing telluride vein",
     "estimated_remaining_grade_low": "0.04 oz/ton Au",
     "estimated_remaining_grade_high": "0.35 oz/ton Au + tellurium credit",
-    "tailings_volume_estimate": "1.8M tons accessible",
+    "tailings_volume_estimate": "1.8M tons (illustrative, possible overlap with Bobtail)",
+    "inventory_note": "Glory Hole material may already be counted in Bobtail’s combined estimate. Keep the figures separate until the piles are reconciled.",
     "redig_potential_score": 81,
     "critical_minerals_bycatch": [
-      "Tellurium (Central City District is a known telluride province)"
+      "Tellurium (illustrative target)"
     ],
     "federal_funding_eligible": [
       "DOE OCM REE Demonstration Facility Program"
@@ -170,26 +172,40 @@
       "Zinc",
       "Copper"
     ],
-    "operational_period": "1869 - 1947 (intermittent)",
-    "production_volume": "$30M+ silver (historical dollars) - one of Colorado's most productive silver mines",
-    "close_reason": "Silver price collapse of 1893 (Sherman Silver Purchase Act repeal) cratered profitability. Intermittent operations through 1947, then full closure due to flooding and depleted high-grade ore at accessible depths.",
-    "claim_status": "Heritage area + adjacent BLM open claims",
-    "for_sale": true,
-    "listing_price": "$48,000 (adjacent open BLM claims, not the heritage Caribou itself)",
-    "owner_type": "Mixed (heritage trust + BLM)",
-    "mercury_risk": "low",
-    "recovery_method_used": "Stamp mill + selective flotation",
-    "modern_recovery_method": "Flotation + selective leaching for Ag-Pb-Zn",
-    "satellite_signature": "Strong argillic + sericite alteration Sentinel-2 multi-spectral analysis",
+    "operational_period": "1948 and 1953 (selected records)",
+    "history_events": [
+      {
+        "year": 1948,
+        "text": "Crews discovered pitchblende while reopening the mine’s 1040 level.",
+        "source": "USGS TEI 228, 1954",
+        "url": "https://www.usgs.gov/publications/geology-and-uranium-deposits-caribou-area-boulder-county-colorado-0"
+      },
+      {
+        "year": 1953,
+        "text": "Caribou produced silver concentrate early in the year. Development work included sinking the main shaft.",
+        "source": "Colorado Bureau of Mines, 1953, p. 17",
+        "url": "https://spl.cde.state.co.us/artemis/nrserials/nr92001internet/nr920011953internet.pdf#page=19"
+      }
+    ],
+    "production_volume": "Silver concentrate production reported in 1953. Quantity unverified",
+    "close_reason": "A 1947 end date misses the 1948 reopening and 1953 production. The reviewed records do not establish a final closure date or cause.",
+    "claim_status": "Current claims and access unverified",
+    "for_sale": null,
+    "listing_price": null,
+    "owner_type": "Unverified",
+    "mercury_risk": "Unverified",
+    "recovery_method_used": "Stamp mill and selective flotation (demo assumption)",
+    "modern_recovery_method": "Flotation and selective leaching for Ag, Pb and Zn (untested option)",
+    "satellite_signature": "No verified satellite scene in this record",
     "geological_formation": "Nederland-Caribou polymetallic vein system",
     "estimated_remaining_grade_low": "6 oz/ton Ag + 2% Pb-Zn",
     "estimated_remaining_grade_high": "22 oz/ton Ag + 5% Pb-Zn",
-    "tailings_volume_estimate": "1.6M tons documented",
+    "tailings_volume_estimate": "1.6M tons (illustrative)",
     "redig_potential_score": 84,
     "critical_minerals_bycatch": [
-      "Germanium (estimated 8-25 g/t)",
-      "Indium (trace)",
-      "Bismuth"
+      "Germanium (illustrative 8–25 g/t)",
+      "Indium (illustrative target)",
+      "Bismuth (illustrative target)"
     ],
     "federal_funding_eligible": [
       "DOE OCM",
@@ -221,11 +237,11 @@
     "geological_formation": "Boulder Tungsten District - Precambrian schist host with pegmatite intrusions",
     "estimated_remaining_grade_low": "0.4% WO3 + spodumene trace",
     "estimated_remaining_grade_high": "1.8% WO3 + 0.6% Li2O in spodumene",
-    "tailings_volume_estimate": "300,000 tons documented",
+    "tailings_volume_estimate": "300,000 tons (illustrative)",
     "redig_potential_score": 88,
     "critical_minerals_bycatch": [
-      "Lithium (spodumene, strategic priority)",
-      "Tungsten itself a critical mineral"
+      "Lithium (illustrative spodumene target)",
+      "Tungsten (illustrative target)"
     ],
     "federal_funding_eligible": [
       "DOE OCM REE Demonstration Facility Program",
@@ -257,7 +273,7 @@
     "geological_formation": "Central City District periphery",
     "estimated_remaining_grade_low": "0.06 oz/ton Au",
     "estimated_remaining_grade_high": "0.22 oz/ton Au",
-    "tailings_volume_estimate": "180,000 tons accessible",
+    "tailings_volume_estimate": "180,000 tons (illustrative)",
     "redig_potential_score": 64,
     "federal_funding_eligible": [
       "State CO Critical Minerals Initiative"
@@ -287,7 +303,7 @@
     "geological_formation": "Gilpin County gold district",
     "estimated_remaining_grade_low": "0.04 oz/ton Au",
     "estimated_remaining_grade_high": "0.18 oz/ton Au",
-    "tailings_volume_estimate": "120,000 tons",
+    "tailings_volume_estimate": "120,000 tons (illustrative)",
     "redig_potential_score": 58,
     "federal_funding_eligible": [
       "State CO Critical Minerals Initiative"
@@ -318,10 +334,10 @@
     "geological_formation": "Central City District - polymetallic vein cluster",
     "estimated_remaining_grade_low": "0.03 oz/ton Au across waste piles",
     "estimated_remaining_grade_high": "0.19 oz/ton Au + mercury credit value",
-    "tailings_volume_estimate": "4M+ tons aggregated across district",
+    "tailings_volume_estimate": "4M+ tons (illustrative, aggregated across district)",
     "redig_potential_score": 76,
     "critical_minerals_bycatch": [
-      "Tellurium (district-wide presence)"
+      "Tellurium (illustrative district target)"
     ],
     "federal_funding_eligible": [
       "DOE OCM REE Demonstration Facility Program"
@@ -353,7 +369,7 @@
     "geological_formation": "Central City District periphery",
     "estimated_remaining_grade_low": "3.5 oz/ton Ag",
     "estimated_remaining_grade_high": "9 oz/ton Ag",
-    "tailings_volume_estimate": "85,000 tons documented",
+    "tailings_volume_estimate": "85,000 tons (illustrative)",
     "redig_potential_score": 68,
     "federal_funding_eligible": [
       "State CO Critical Minerals Initiative"
@@ -383,7 +399,7 @@
     "geological_formation": "Central City District - gold-bearing quartz veins",
     "estimated_remaining_grade_low": "0.07 oz/ton Au",
     "estimated_remaining_grade_high": "0.34 oz/ton Au",
-    "tailings_volume_estimate": "220,000 tons",
+    "tailings_volume_estimate": "220,000 tons (illustrative)",
     "redig_potential_score": 71,
     "federal_funding_eligible": [
       "DOE OCM"

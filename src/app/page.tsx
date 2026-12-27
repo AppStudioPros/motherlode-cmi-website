@@ -1,18 +1,12 @@
-import HomeAtlas from "@/components/atlas/HomeAtlas";
+import MineTablet from "@/components/MineTablet";
+import FieldSample from "@/components/FieldSample";
+import Icon from "@/components/FieldIcons";
 import { ACIBot } from "@/components/ACIBot";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import lamartineReview from "./demo/_data/lamartine-review.json";
+
 import { MINES } from "./demo/_data/mines";
 import styles from "./home.module.css";
-
-const uteTable =
-  "https://www.atsdr.cdc.gov/HAC/pha/UteUlayWasteRockSite/Ute-UlayMillsiteTailingsandWasteRock_HC%28final%29_07-27-2015_508.pdf#page=50";
-
-const copperSamples = [
-  { sample: "UU-2A", interval: "0–2 ft", copper: 92.1 },
-  { sample: "UU-2B", interval: "2–6 ft", copper: 712 },
-  { sample: "UU-2C", interval: "6–8 ft", copper: 283 },
-];
 
 const programs = [
   {
@@ -66,120 +60,180 @@ const team = [
   },
 ];
 
+const capabilities = [
+  ["history", "Mine history", "Trace the records", "#records"],
+  ["terrain", "3D terrain", `Explore ${MINES.length} records`, "/demo"],
+  ["layers", "Field samples", "Compare depths", "#measurements"],
+  ["sample", "Tailings recovery", "Model a scenario", "/recovery#economics"],
+] as const;
+const icons = ["pick", "market", "plant", "globe"] as const;
+
 export default function Home() {
   return (
-    <main className="relative min-h-screen text-text">
-      <ACIBot />
+    <>
       <SiteHeader />
-
-      <section className={styles.hero} aria-labelledby="home-title">
-        <div className={styles.heroInner}>
-          <div className={styles.intro}>
-            <p className={styles.kicker}>Critical minerals intelligence</p>
-            <h1 id="home-title">Which historical mine sites deserve a closer look?</h1>
-            <p className={styles.lead}>
-              Explore {MINES.length} Colorado mine records. See what the historical documents show,
-              where evidence is missing, and which questions a field team could test next.
-            </p>
-            <div className={styles.actions}>
-              <a className={styles.primary} href="/demo/depth?mode=depth">
-                Explore the Ute–Ulay measurements <span aria-hidden="true">→</span>
-              </a>
-              <a className={styles.secondary} href="/operators#intake">Discuss a screening pilot</a>
-            </div>
-          </div>
-
-          <figure className={styles.profile}>
-            <figcaption>
-              <p className={styles.kicker}>Ute–Ulay millsite · Colorado</p>
-              <h2>Copper by sample depth</h2>
-              <p>Historical environmental samples from borehole UU-2</p>
-            </figcaption>
-            <table className={styles.samples} aria-label="Copper concentration in selected soil samples">
-              <thead>
-                <tr><th scope="col">Sample</th><th scope="col">Depth</th><th scope="col">Copper (mg/kg)</th></tr>
-              </thead>
-              <tbody>
-                {copperSamples.map(({ sample, interval, copper }) => (
-                  <tr key={sample}>
-                    <th scope="row">{sample}</th>
-                    <td>{interval}</td>
-                    <td>
-                      <span className={styles.value}>{copper}</span>
-                      <span className={styles.barTrack} aria-hidden="true">
-                        <span style={{ width: `${(copper / 800) * 100}%` }} />
-                      </span>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-            <p className={styles.profileNote}>These samples predate the 2013 blending and capping of the waste material.</p>
-            <a className={styles.textLink} href={uteTable}>Read the 2015 report, Table A1 <span aria-hidden="true">↗</span></a>
-          </figure>
-        </div>
-      </section>
-
-      <section id="platform" className={styles.section} aria-labelledby="atlas-title">
-        <div className={styles.atlasGrid}>
+      <main className={styles.main}>
+        <MineTablet />
+        <nav
+          className={styles.strip}
+          id="platform"
+          aria-label="Explore the platform"
+        >
           <div>
-            <p className={styles.kicker}>Colorado mine atlas</p>
-            <h2 id="atlas-title">What happened to the material?</h2>
-            <p className={styles.copy}>
-              {lamartineReview.finding} Before planning a new sample, an operator
-              needs to identify what was moved and what material can still be located.
-            </p>
-            <div className={styles.sourceLinks}>
-              <a className={styles.textLink} href="/sample-report.pdf">Read the Lamartine sample report (PDF) <span aria-hidden="true">↗</span></a>
-              <a className={styles.textLink} href={lamartineReview.publicationURL}>View the USGS publication record <span aria-hidden="true">↗</span></a>
-            </div>
-          </div>
-          <div className={styles.mapBlock}>
-            <HomeAtlas />
-            <a className={styles.textLink} href="/demo">Explore all {MINES.length} atlas records <span aria-hidden="true">→</span></a>
-          </div>
-        </div>
-      </section>
-
-      <section id="programs" className={styles.band} aria-labelledby="programs-title">
-        <div className={styles.section}>
-          <p className={styles.kicker}>Programs</p>
-          <h2 id="programs-title">Choose the question you need to answer.</h2>
-          <div className={styles.programs}>
-            {programs.map((program) => (
-              <article key={program.title} className={styles.program}>
-                <h3>{program.title}</h3>
-                <p>{program.body}</p>
-                <a className={styles.textLink} href={program.link}>{program.action} <span aria-hidden="true">→</span></a>
-              </article>
+            {capabilities.map(([icon, name, line, url]) => (
+              <a href={url} key={name}>
+                <Icon name={icon} size={33} />
+                <span>
+                  <b>{name}</b>
+                  {line}
+                </span>
+                <Icon name="diagonal" size={16} />
+              </a>
             ))}
           </div>
-        </div>
-      </section>
+        </nav>
 
-      <section id="team" className={styles.section} aria-labelledby="team-title">
-        <h2 id="team-title">The MotherLode CMI team</h2>
-        <div className={styles.team}>
-          {team.map((member) => (
-            <article key={member.name}>
-              <h3>{member.name}</h3>
-              <p className={styles.role}>{member.role}</p>
-              <p>{member.bio}</p>
-              {member.link && <a className={styles.textLink} href={member.link}>{member.action} <span aria-hidden="true">↗</span></a>}
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section id="contact" className={styles.band} aria-labelledby="contact-title">
-        <div className={styles.section}>
-          <p className={styles.kicker}>Contact</p>
-          <h2 id="contact-title">Bring us a site or a research question.</h2>
-          <p className={styles.copy}>Tell us which material you’re evaluating and what you need to decide.</p>
-          <a className={styles.textLink} href="mailto:info@webdesignpros365.com">info@webdesignpros365.com <span aria-hidden="true">↗</span></a>
-        </div>
-      </section>
+        <section id="records" className={styles.band}>
+          <div className={styles.split}>
+            <div className={styles.intro}>
+              <p className={styles.label}>
+                Mine history &nbsp; / &nbsp; Lamartine, Colorado
+              </p>
+              <h2>
+                Did anyone already <em>process the pile?</em>
+              </h2>
+              <p>
+                A mine can close while the material keeps moving. At Lamartine,
+                a USGS bulletin changes the first question we’d ask an operator.
+              </p>
+              <a className={styles.cta} href="/sample-report.pdf">
+                <Icon name="document" />
+                Read the sample report <small>PDF</small>
+              </a>
+            </div>
+            <div className={styles.timeline}>
+              <div>
+                <small>1951–52 &nbsp; / &nbsp; Mill record</small>
+                <h3>The dump fed the mill.</h3>
+                <p>{lamartineReview.finding}</p>
+                <a href={lamartineReview.sourceURL}>
+                  USGS Bulletin 1032-B, p. 106{" "}
+                  <Icon name="diagonal" size={15} />
+                </a>
+              </div>
+              <div>
+                <small>Today &nbsp; / &nbsp; Unresolved</small>
+                <h3>What’s still there?</h3>
+                <p>
+                  Confirm which material remains and who can authorize access
+                  before planning a sample. The historical record alone can’t
+                  establish today’s grade or tonnage.
+                </p>
+                <a href="/demo?pin=lamartine&view=3d">
+                  Open the district reference <Icon name="diagonal" size={15} />
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section className={styles.band} id="measurements">
+          <div className={styles.split}>
+            <FieldSample />
+            <div className={styles.intro}>
+              <p className={styles.label}>
+                Field evidence &nbsp; / &nbsp; Ute–Ulay, Colorado
+              </p>
+              <h2>
+                Same location. <br />
+                <em>Different depths.</em>
+              </h2>
+              <p>
+                At Ute–Ulay, the sample from two to six feet contained nearly
+                eight times as much copper per kilogram as the sample above it.
+              </p>
+              <p>
+                These historical readings predate the 2013 blending and capping
+                work. They show why depth matters and why new testing would be
+                needed today.
+              </p>
+              <a className={styles.cta} href="/demo/depth?mode=depth">
+                Explore the depth profile <Icon name="arrow" />
+              </a>
+            </div>
+          </div>
+        </section>
+        <section id="programs" className={styles.band}>
+          <div className={styles.shell}>
+            <p className={styles.label}>Programs &amp; marketplace</p>
+            <h2>
+              Bring us <em>your question.</em>
+            </h2>
+            <div className={styles.programs}>
+              {programs.map((program, i) => (
+                <a href={program.link} key={program.title}>
+                  <Icon name={icons[i]} size={28} />
+                  <h3>{program.title}</h3>
+                  <p>{program.body}</p>
+                  <span>
+                    {program.action} <Icon name="arrow" size={17} />
+                  </span>
+                </a>
+              ))}
+            </div>
+          </div>
+        </section>
+        <section className={styles.band} id="team">
+          <div className={styles.split}>
+            <div>
+              <p className={styles.label}>The team</p>
+              <h2>
+                Behind <em>MotherLode.</em>
+              </h2>
+            </div>
+            <div className={styles.team}>
+              {team.map((m) => (
+                <details key={m.name}>
+                  <summary>
+                    <span>
+                      {m.name}
+                      <small>{m.role}</small>
+                    </span>
+                    <Icon name="plus" />
+                  </summary>
+                  <p>{m.bio}</p>
+                  {m.link && (
+                    <a href={m.link}>
+                      {m.action} <Icon name="diagonal" size={15} />
+                    </a>
+                  )}
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+        <section className={styles.contact} id="contact">
+          <div className={styles.shell}>
+            <p className={styles.label}>Contact</p>
+            <h2>
+              Start with <em>one site.</em>
+            </h2>
+            <p>
+              Tell us what you know about the material and what you’re trying to
+              decide.
+            </p>
+            <div>
+              <a href="/operators#intake" className={styles.cta}>
+                Discuss a pilot <Icon name="arrow" />
+              </a>
+              <a href="mailto:info@webdesignpros365.com">
+                info@webdesignpros365.com <Icon name="diagonal" size={16} />
+              </a>
+            </div>
+          </div>
+        </section>
+        <ACIBot />
+      </main>
       <SiteFooter />
-    </main>
+    </>
   );
 }

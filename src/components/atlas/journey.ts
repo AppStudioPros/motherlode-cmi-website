@@ -44,9 +44,9 @@ export function journeyFor(id: string): Journey | undefined {
       ? primary + " workings with potential " + bycatch + " bycatch"
       : primary + " remaining-grade and tailings screen",
     context:
-      "Representative mine record · " +
+      "Illustrative grades, tonnages and scores · " +
       mine.town +
-      " · operated " +
+      " · " +
       mine.operational_period,
     metrics: [
       {

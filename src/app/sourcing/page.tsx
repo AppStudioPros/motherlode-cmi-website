@@ -1,5 +1,5 @@
+import { SiteHeader,SiteFooter } from "@/components/SiteChrome";
 import type { Metadata } from "next";
-import { MobileNav } from "@/components/MobileNav";
 
 export const metadata: Metadata = {
   title: "Processor Sourcing | MotherLode CMI",
@@ -10,28 +10,9 @@ export const metadata: Metadata = {
 
 export default function SourcingPage() {
   return (
-    <main className="relative min-h-screen text-text">
-      {/* Top Bar */}
-      <header className="sticky top-0 z-50 backdrop-blur bg-ink/70 border-b border-white/5">
-        <nav className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-          <a href="/" className="flex items-center gap-3 group">
-            <div className="w-8 h-8 rounded bg-gradient-to-br from-gold to-copper flex items-center justify-center">
-              <span className="text-ink font-bold text-sm">M</span>
-            </div>
-            <span className="font-semibold tracking-tight">MotherLode CMI</span>
-          </a>
-          <div className="hidden lg:flex items-center gap-7 text-sm">
-            <a href="/#platform" className="text-muted hover:text-text transition-colors">Platform</a>
-            <a href="/marketplace" className="text-muted hover:text-text transition-colors">Marketplace</a>
-            <a href="/sourcing" className="text-gold transition-colors">Sourcing</a>
-            <a href="/operators" className="text-muted hover:text-text transition-colors">Operators</a>
-            <a href="/compliance" className="text-muted hover:text-text transition-colors">Compliance</a>
-            <a href="/#team" className="text-muted hover:text-text transition-colors">Team</a>
-            <a href="/#contact" className="px-4 py-1.5 rounded border border-gold/40 text-gold hover:bg-gold/10 transition-colors">Contact</a>
-          </div>
-          <MobileNav includeTablets />
-        </nav>
-      </header>
+    <>
+      <SiteHeader />
+      <main className="relative min-h-screen text-text">
 
       <section className="blueprint-bg border-b border-white/10">
         <div className="max-w-5xl mx-auto px-5 sm:px-6 py-16 sm:py-20 md:py-24">
@@ -68,27 +49,8 @@ export default function SourcingPage() {
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="border-t border-white/5">
-        <div className="max-w-6xl mx-auto px-6 py-10 text-center">
-          <div className="text-sm text-muted mb-2">
-            MotherLode Sourcing is a sub-product of MotherLode CMI, a product of{" "}
-            <a href="https://lucidtechlabsllc.com" className="text-gold hover:underline">Lucid Tech LLC</a>.
-          </div>
-          <div className="text-xs text-muted">
-            &copy; {new Date().getFullYear()} Lucid Tech LLC. All rights reserved.
-          </div>
-          <div className="text-xs text-muted mt-4 flex items-center justify-center gap-4">
-            <a href="/terms" className="hover:text-gold transition-colors">Terms of Service</a>
-            <span>&middot;</span>
-            <a href="/privacy" className="hover:text-gold transition-colors">Privacy Policy</a>
-            <span>&middot;</span>
-            <a href="/disclosures" className="hover:text-gold transition-colors">Disclosures</a>
-            <span>&middot;</span>
-            <a href="/compliance" className="hover:text-gold transition-colors">Compliance</a>
-          </div>
-        </div>
-      </footer>
     </main>
+    <SiteFooter />
+    </>
   );
 }
