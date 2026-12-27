@@ -39,7 +39,7 @@ export function DemoClient() {
   const mine = result ? getMine(result) : null;
 
   return (
-    <div className="cmi-demo-screen">
+    <div className="cmi-demo-screen" data-aci-mine={mine?.id} data-aci-name={mine?.name}>
       <main className="container">
         <header className="cmi-intro">
           <p>Golden–Nederland corridor</p>

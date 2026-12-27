@@ -427,7 +427,7 @@ export default function MarketTablet() {
     </div>
   );
   return (
-    <section id="market-demo" className={s.hero}>
+    <section data-aci-lot={item.id} data-aci-name={item.name} data-aci-release={reviewed ? "shared" : "private"} id="market-demo" className={s.hero}>
       <div className={s.inner}>
         <div className={s.copy}>
           <p className={s.label}>MotherLode Marketplace</p>
@@ -455,7 +455,7 @@ export default function MarketTablet() {
         </div>
         <div className={s.device}>{!expanded && screen(false)}</div>
       </div>
-      <dialog
+      <dialog data-aci-host="market"
         aria-label="Expanded marketplace"
         ref={dialog}
         className={s.dialog}

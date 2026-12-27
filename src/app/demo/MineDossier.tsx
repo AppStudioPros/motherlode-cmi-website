@@ -5,7 +5,7 @@ import { reviewThemes } from "./_data/review";
 import { readReport } from "./demo-logic";
 import styles from "./dossier.module.css";
 
-type Tab = "sources" | "compare" | "ask";
+type Tab = "sources" | "compare";
 type Result = { title: string; body: string };
 type ScanEvent = {
   type: string;
@@ -88,16 +88,10 @@ export default function MineDossier({
   const [error, setError] = useState(""),
     [shared, setShared] = useState(""),
     [shareLink, setShareLink] = useState("");
-  const [question, setQuestion] = useState(""),
-    [asking, setAsking] = useState(false),
-    [chat, setChat] = useState<{ who: string; text: string }[]>([]);
-  const [chatError, setChatError] = useState("");
-  const scan = useRef<AbortController | null>(null),
-    chatRequest = useRef<AbortController | null>(null);
+  const scan = useRef<AbortController | null>(null);
   useEffect(
     () => () => {
       scan.current?.abort();
-      chatRequest.current?.abort();
     },
     [],
   );
@@ -150,45 +144,6 @@ export default function MineDossier({
       }
     }
   }
-  async function ask() {
-    if (!question.trim() || chatRequest.current) return;
-    const text = question.trim(),
-      controller = new AbortController();
-    chatRequest.current = controller;
-    setAsking(true);
-    setChatError("");
-    setQuestion("");
-    setChat((old) => [...old, { who: "You", text }]);
-    try {
-      const response = await fetch("/api/chat", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        signal: controller.signal,
-        body: JSON.stringify({ mine_id: mine.id, message: text }),
-      });
-      if (!response.ok) throw new Error();
-      const data = await response.json();
-      if (
-        typeof data.reply !== "string" ||
-        /^\[(?:AI|ACI).*unavailable/i.test(data.reply)
-      )
-        throw new Error();
-      if (!controller.signal.aborted)
-        setChat((old) => [...old, { who: "ACI", text: data.reply }]);
-    } catch {
-      if (!controller.signal.aborted) {
-        setChatError(
-          "The site assistant is unavailable. You can retry your question.",
-        );
-        setQuestion(text);
-      }
-    } finally {
-      if (chatRequest.current === controller) {
-        chatRequest.current = null;
-        if (!controller.signal.aborted) setAsking(false);
-      }
-    }
-  }
   return (
     <section
       aria-label={"Mine dossier for " + mine.name}
@@ -216,7 +171,6 @@ export default function MineDossier({
           [
             ["sources", "Source review"],
             ["compare", "Compare mines"],
-            ["ask", "Ask ACI"],
           ] as const
         ).map(([id, label]) => (
           <button
@@ -228,6 +182,13 @@ export default function MineDossier({
             {label}
           </button>
         ))}
+        <button
+          type="button"
+          aria-haspopup="dialog"
+          onClick={() => window.dispatchEvent(new Event("cmi:ask-aci"))}
+        >
+          Ask ACI
+        </button>
         {expanded && (
           <button
             type="button"
@@ -376,44 +337,6 @@ export default function MineDossier({
               <a href={reportPath(other.id)}>Explore {other.name} in 3D →</a>
             </>
           )}
-        </div>
-      )}
-      {expanded && tab === "ask" && (
-        <div className={styles.body}>
-          <h3>Ask ACI about {mine.name}</h3>
-          <div aria-live="polite">
-            {chat.map((m, i) => (
-              <div className={styles.message} key={i}>
-                <small>{m.who}</small>
-                <p>{m.text}</p>
-              </div>
-            ))}
-            {asking && <p>Reading the mine record…</p>}
-          </div>
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              ask();
-            }}
-          >
-            <label>
-              Question about this site
-              <input
-                maxLength={2400}
-                value={question}
-                onChange={(e) => setQuestion(e.target.value)}
-                placeholder="What should a field team verify first?"
-              />
-            </label>
-            <button
-              className={styles.primary}
-              disabled={asking || !question.trim()}
-            >
-              Ask ACI
-            </button>
-          </form>
-          <p>AI chat uses Anthropic. Use public information only. <a href="/privacy">Privacy</a></p>
-          {chatError && <p role="alert">{chatError}</p>}
         </div>
       )}
     </section>

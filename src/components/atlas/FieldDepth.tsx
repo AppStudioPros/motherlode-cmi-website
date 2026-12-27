@@ -44,7 +44,7 @@ export default function FieldDepth({ selected }: { selected: Site }) {
         aria-haspopup="dialog" onClick={open}>
         Ute–Ulay depth
       </button>
-      <dialog ref={dialog} data-field-depth-dialog className={css.dialog}
+      <dialog data-aci-host="depth" ref={dialog} data-field-depth-dialog className={css.dialog}
         aria-label="Mine depth references" onClose={restoreSurface}>
         <div className={css.inner}>
           <div className={css.dialogBar}>

@@ -16,7 +16,7 @@ export default function PrivacyPage() {
       <article className="max-w-3xl mx-auto px-6 py-20">
         <p className="text-sm text-muted uppercase tracking-wider mb-4">Legal</p>
         <h1 className="text-4xl md:text-5xl font-bold tracking-tight mb-4">Privacy Policy</h1>
-        <p className="text-muted mb-12">Updated December 13, 2026</p>
+        <p className="text-muted mb-12">Updated December 27, 2026</p>
 
         <Section title="1. Overview">
           <p>
@@ -54,15 +54,21 @@ export default function PrivacyPage() {
             We do not sell personal information. We share information only with:
           </p>
           <ul>
-            <li>Service providers used for hosting, analytics, AI responses, operator intake and email</li>
+            <li>Service providers used for hosting, analytics, chat responses, operator intake and email</li>
             <li>Authorized institutional partners with whom you have a legitimate engagement</li>
             <li>Authorities when required by law or to protect rights, safety, or property</li>
           </ul>
         </Section>
 
-        <Section title="AI chat and operator inquiries">
+        <Section title="Custom ACI chat and operator inquiries" id="chat">
           <p>
-            When AI chat is available, we send your question to Anthropic to generate a reply. On a mine page, we include the selected demonstration record. A generated site briefing may also send selected fields from the record to Anthropic. Please use public information in chat.
+            Lucid Tech Labs built the custom ACI assistant for MotherLode CMI. When you send a question, this site receives it with the current page, relevant demo selections and up to three recent chat exchanges. Suggested questions and common topics use prepared answers and public records.
+          </p>
+          <p>
+            For open-ended questions we may send your question, those recent exchanges and relevant public page or demonstration details to Anthropic to generate a reply. A site briefing may also send selected mine fields to Anthropic. Chat does not automatically include your inquiry form, draft offers, shift messages or supervisor notes. Please use public information only.
+          </p>
+          <p>
+            New conversation clears the visible chat and follow-up context in this page. It does not erase requests already processed.
           </p>
           <p>
             We store operator inquiry submissions in Supabase, including the contact and project details you enter, your IP address and browser information when available. If email notifications are enabled, Resend delivers those details to the team.
@@ -118,9 +124,9 @@ export default function PrivacyPage() {
   );
 }
 
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
+function Section({ title, children, id }: { title: string; children: React.ReactNode; id?: string }) {
   return (
-    <section className="mb-10">
+    <section id={id} className="mb-10">
       <h2 className="text-xl md:text-2xl font-bold tracking-tight mb-4 text-gold">{title}</h2>
       <div className="text-light text-base leading-relaxed space-y-4 [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:space-y-2 [&_a]:text-gold [&_a]:hover:underline">
         {children}

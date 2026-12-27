@@ -2,7 +2,6 @@ import MineTablet from "@/components/MineTablet";
 import HomeAtlas from "@/components/atlas/HomeAtlas";
 import FieldSample from "@/components/FieldSample";
 import Icon from "@/components/FieldIcons";
-import { ACIBot } from "@/components/ACIBot";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import lamartineReview from "./demo/_data/lamartine-review.json";
 
@@ -223,7 +222,6 @@ export default function Home() {
             </div>
           </div>
         </section>
-        <ACIBot />
       </main>
       <SiteFooter />
     </>

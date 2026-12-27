@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { ACIBot } from "@/components/ACIBot";
 
 const description =
   "Explore historical mine records and documented field measurements in Colorado. Discuss a desktop review of the evidence for sampling a specific mine waste site.";
@@ -40,6 +41,7 @@ export default function RootLayout({
           <div className="ambient-blob ambient-blob-2"></div>
         </div>
         {children}
+        <ACIBot />
       </body>
     </html>
   );

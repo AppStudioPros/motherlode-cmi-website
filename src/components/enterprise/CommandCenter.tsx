@@ -93,7 +93,12 @@ export default function CommandCenter() {
     );
   }
   return (
-    <div className={s.app}>
+    <div className={s.app}
+      data-aci-stage={step}
+      data-aci-area={area}
+      data-aci-plan={step >= 2 ? data.plan : undefined}
+      data-aci-release={final && !hold ? "shared" : "private"}
+    >
       <header data-site-header className={s.header}>
         <Brand />
         <span className={s.product}>Enterprise</span>

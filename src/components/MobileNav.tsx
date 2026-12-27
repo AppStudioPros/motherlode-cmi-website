@@ -77,7 +77,7 @@ export function MobileNav({ includeTablets = false }: { includeTablets?: boolean
 
           {/* Sheet, anchored top-right under the sticky header */}
           <nav
-            className="absolute top-16 right-0 left-0 mx-4 rounded-2xl border border-gold/30 bg-ink/95 backdrop-blur-md p-3 shadow-2xl"
+            className="absolute top-16 max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain right-0 left-0 mx-4 rounded-2xl border border-gold/30 bg-ink/95 backdrop-blur-md p-3 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
             aria-label="Mobile navigation"
           >

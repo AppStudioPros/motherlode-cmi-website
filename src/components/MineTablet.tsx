@@ -463,7 +463,7 @@ export default function MineTablet() {
     );
   }
   return (
-    <section id="demo" aria-label="Interactive mine demo" className={s.hero}>
+    <section data-aci-mine={mine.id} data-aci-name={mine.name} id="demo" aria-label="Interactive mine demo" className={s.hero}>
       <div className={s.inner}>
         <div className={s.copy}>
           <p className={s.kicker}>Critical minerals intelligence</p>
@@ -489,7 +489,7 @@ export default function MineTablet() {
         </div>
         <div className={s.device}>{!expanded && device(false)}</div>
       </div>
-      <dialog
+      <dialog data-aci-host="mine"
         className={s.dialog}
         ref={dialog}
         onClose={() => expand(false)}
