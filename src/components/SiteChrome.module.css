@@ -144,6 +144,22 @@
   font-size: 13px;
   color: inherit;
 }
+@media (1090px < width <= 1250px) {
+  .header .wrap {
+    min-width: 1012px;
+  }
+  .nav {
+    gap: clamp(16px, 9vw - 82px, 30px);
+  }
+  .header .brand {
+    font-size: 21px;
+    gap: 9px;
+  }
+  .launch {
+    padding: 0 14px;
+    gap: 10px;
+  }
+}
 @media (max-width: 1090px) {
   .header .wrap {
     min-height: 70px;
@@ -191,7 +207,7 @@
     padding: 2px 6px;
   }
 }
-@media (max-width: 880px) {
+@media (max-width: 940px) {
   .footer .wrap {
     align-items: flex-start;
     flex-direction: column;

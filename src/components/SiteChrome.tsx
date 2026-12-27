@@ -16,6 +16,7 @@ const menus = [
   },
   { name: "Tailings & Recovery", href: "/recovery" },
   { name: "Marketplace", href: "/marketplace" },
+  { name: "Enterprise", href: "/enterprise" },
   {
     name: "Programs",
     links: [
@@ -150,6 +151,7 @@ export function SiteFooter() {
         <Brand />
         <nav aria-label="Footer">
           <a href="/operators">Operators</a>
+          <a href="/enterprise">Enterprise</a>
           <a href="/sourcing">Sourcing</a>
           <a href="/compliance">Compliance</a>
           <a href="/investor">Investor overview</a>
