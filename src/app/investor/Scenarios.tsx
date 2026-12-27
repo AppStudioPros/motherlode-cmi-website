@@ -52,7 +52,7 @@ export function CapitalPlan() {
         </div>
         <div className={s.chart}>
           <div className={s.kicker}>Illustrative use of funds</div>
-          <strong>{dollars(total)}</strong>
+          <strong data-aci-avoid="">{dollars(total)}</strong>
           <div className={s.bar} aria-hidden="true">
             {allocation.map((amount, i) => (
               <span
@@ -65,7 +65,7 @@ export function CapitalPlan() {
             {uses.map((use, i) => (
               <div key={use}>
                 <dt>{use}</dt>
-                <dd>{dollars(allocation[i])}</dd>
+                <dd data-aci-avoid="">{dollars(allocation[i])}</dd>
               </div>
             ))}
           </dl>
@@ -88,7 +88,7 @@ export function SubscriptionModel() {
         </button>
       </div>
       {products.map((p, i) => (
-        <label key={p.title}>
+        <label key={p.title} data-aci-avoid="">
           <span>
             {p.title}
             <b>{counts[i]}</b>

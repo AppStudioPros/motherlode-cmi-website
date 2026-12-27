@@ -50,7 +50,7 @@ export default function InvestorPage() {
 
         <section id="capital" className={s.band}>
           <div className={s.wrap}>
-            <div className={s.heading}>
+            <div className={s.heading} data-aci-avoid="">
               <div>
                 <div className={s.kicker}>
                   01 &nbsp; / &nbsp; Proposed fundraising range
