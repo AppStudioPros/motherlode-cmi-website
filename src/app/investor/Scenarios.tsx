@@ -21,12 +21,12 @@ export function CapitalPlan() {
         {levels.map((p, i) => (
           <button
             key={p.label}
-            aria-label={`$${i + 1}M · ${p.label}`}
+            aria-label={`$${p.millions}M · ${p.label}`}
             aria-pressed={i === index}
             aria-controls="budget"
             onClick={() => select(i)}
           >
-            <strong>${i + 1}M</strong>
+            <strong>${p.millions}M</strong>
             <span>{p.label}</span>
           </button>
         ))}
@@ -39,7 +39,7 @@ export function CapitalPlan() {
       >
         <div className={s.scope}>
           <div className={s.kicker}>
-            ${index + 1}M plan &nbsp; / &nbsp; {level.label}
+            ${level.millions}M plan &nbsp; / &nbsp; {level.label}
           </div>
           <h3>{level.title}</h3>
           <p>{level.work}</p>

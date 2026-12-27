@@ -140,7 +140,7 @@ export const pages: Record<string, PageInfo> = {
     intro:
       "Explore the proposed budget and subscription assumptions. Please keep private investment details out of chat.",
     prompts: [
-      "What would $1M fund?",
+      "What would $3M fund?",
       "What is the ACI patent number?",
       "How does the business model work?",
     ],

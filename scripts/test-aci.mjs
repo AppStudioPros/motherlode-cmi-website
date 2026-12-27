@@ -126,12 +126,12 @@ test(
     );
     assert.match(await ask("What is ACI's patent number?"), /12,839,131/);
     assert.match(
-      await ask("What would $1M fund?", { path: "/investor" }),
-      /three paid reviews/,
+      await ask("What would $3M fund?", { path: "/investor" }),
+      /\$750K for marketing and sales/,
     );
     assert.match(
       await ask("How much are you raising?"),
-      /one round of \$1M–\$5M/,
+      /one round of \$3M–\$5M/,
     );
     assert.match(
       await ask("How does the business model work?", { path: "/investor" }),

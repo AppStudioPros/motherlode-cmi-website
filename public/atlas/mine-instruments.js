@@ -16,9 +16,13 @@ function stationButton(observation, index) {
 }
 
 function levelControl(label) {
-  return `<label class="mi-levels"><span>${label}</span>
-    <input data-mine-level aria-label="${label}" type="range" min="0" max="1" step="1" value="0">
-    <strong data-level-output></strong></label>`;
+  // These are survey identifiers. The source does not describe a continuous depth profile.
+  const choices = luckyFriday.levels.map((record, index) =>
+    `<button type="button" data-mine-level="${index}" aria-pressed="false">${record.level}</button>`
+  ).join("");
+  return `<div class="mi-levels" role="group" aria-label="${label}">
+    <span>Surveyed levels</span><div class="mi-options">${choices}</div>
+  </div>`;
 }
 
 // Orthographic projection. Bearings are clockwise from north, with plunge positive down.
@@ -109,8 +113,8 @@ class MineInstruments extends HTMLElement {
       });
     }
     for (const control of this.querySelectorAll("[data-mine-level]")) {
-      control.addEventListener("input", () => {
-        this.level = Number(control.value);
+      control.addEventListener("click", () => {
+        this.level = Number(control.dataset.mineLevel);
         this.renderLevel();
       });
     }
@@ -155,17 +159,15 @@ class MineInstruments extends HTMLElement {
   renderLevel() {
     const level = luckyFriday.levels[this.level];
     this.querySelectorAll("[data-mine-level]").forEach(control => {
-      control.value = String(this.level);
-      control.setAttribute("aria-valuetext", level.level);
+      control.setAttribute("aria-pressed", String(Number(control.dataset.mineLevel) === this.level));
     });
-    this.querySelectorAll("[data-level-output]").forEach(output => output.textContent = level.level);
     this.updateDiagram();
     const readings = level.axes.map((axis, i) => `<div class="mi-result"><span class="mi-row">
       <i class="mi-axis" aria-hidden="true" style="--axis:${colors[i]}"></i>${axisNames[i]} principal stress</span>
       <b>${axis.magnitude} MPa</b></div>`).join("");
     this.querySelector("[data-stress-info]").innerHTML = `${readings}
       <div class="mi-result mi-rule"><span>Vertical stress</span><b>${level.verticalMPa} MPa</b></div>
-      <p class="mi-note">${level.note} The slider steps between named mine levels.</p>
+      <p class="mi-note">${level.note}</p>
       ${sourceLink(luckyFriday.source, luckyFriday.sourceLabel)}`;
     const rockTemperature = level.rockTempC === null
       ? '<strong>Unreported</strong>'

@@ -4,7 +4,7 @@ December 27, 2026
 
 The original page mixed transaction and report fees with recurring revenue. Its seven rows summed to $172K, $1.182M and $4.875M across three years. The first two figures were below the published ranges. The ownership examples implied different company prices.
 
-The initial recommendation was to fund a pilot first and expand only after it produced evidence. Corey chose one proposed $1M–$5M fundraising range and private financing terms. The five selectors show alternative total budgets for the same round. They are not separate raises. All allocations and milestones are proposed. A budget does not change subscription revenue. The calculator multiplies non-overlapping account counts by illustrative annual prices. It excludes services, transaction fees and grants.
+The initial recommendation was to fund a pilot first and expand only after it produced evidence. Corey originally chose one range starting at $1M, then raised the minimum to cover a finished product and marketing. The current proposed round is $3M–$5M. The three options show total budgets for launch, enterprise sales and expansion. Financing terms stay private. All allocations and milestones are proposed. A budget does not change subscription revenue. The calculator multiplies non-overlapping account counts by illustrative annual prices. It excludes services, transaction fees and grants.
 
 A useful test for an operator is whether a paid review changes which material gets sampled. Capture the initial recommendation, the supervisor’s reason for any change, cost and timing, the eventual evidence and the next decision. Repeat purchase, realized margin and renewal evidence are still open. Keep simulated decisions and actual outcomes separate.
 

@@ -1,55 +1,41 @@
-// Proposed operating budgets only. Each row assigns the next $1M in thousands.
+// Each row describes an alternative total budget for the same proposed round.
+// Keep the allocation in dollars so the chart and totals use the same amounts.
 export const uses = [
   "Product & security",
   "Field & lab validation",
-  "Sales & onboarding",
+  "Marketing & sales",
   "Operations & reserve",
 ];
 
 export const levels = [
   {
-    label: "Paid pilots",
-    title: "Launch paid site reviews",
-    work: "Build a secure workspace for operator records. Reconstruct processing history, check the evidence with a field team and document the sampling decision.",
-    gate: "Secure two paying operators before committing to lab work. Complete three paid reviews and track time, cost and changes to the sampling plan.",
-    spend: [400, 300, 150, 150],
+    millions: 3,
+    label: "Launch",
+    title: "Finish the product and launch",
+    work: "Connect site records, laboratory results, Marketplace listings and supervisor approvals in a working release. Test access controls with operators. Launch targeted outreach to mine owners and processors.",
+    gate: "Have two paying operators complete a review from intake to a documented decision. Track which campaigns brought them in and what each customer cost to acquire.",
+    spend: [1500000, 450000, 750000, 300000],
   },
   {
-    label: "Repeat business",
-    title: "Earn the next site",
-    work: "Add repeatable sample tracking, laboratory imports and a review history. Compare estimates with returned results and flag where the original evidence fell short.",
-    gate: "Get two operators to buy a second review. Compare delivery cost with the price each operator paid before expanding.",
-    spend: [350, 300, 200, 150],
+    millions: 4,
+    label: "Enterprise",
+    title: "Bring operating teams on board",
+    work: "Add multi-site scheduling, lab integrations and buyer permissions to the launch plan. Run demonstrations for mining groups and use field results to build case studies with operator approval.",
+    gate: "Win a paid deployment across two sites. Check access permissions and compare actual costs with the supervisor’s plan at the 30-day review.",
+    spend: [1900000, 600000, 1100000, 400000],
   },
   {
-    label: "Multi-site",
-    title: "Connect sites under one operator",
-    work: "Give supervisors separate site permissions, shared scheduling and a record of approvals. Connect a laboratory system and test how crews handle exceptions.",
-    gate: "Run one paid deployment across at least two sites. Verify permissions, audit the decision record and complete a 30-day review with the operator.",
-    spend: [450, 200, 200, 150],
-  },
-  {
-    label: "Buyer review",
-    title: "Give buyers a record they can check",
-    work: "Compare processor requirements with dated assays and traceable lots. Let operators approve each release, track what buyers request and document rejected matches.",
-    gate: "Complete three authorized buyer reviews. Track missing records, turnaround time and whether a buyer requests a follow-up sample.",
-    spend: [350, 200, 300, 150],
-  },
-  {
+    millions: 5,
     label: "Expansion",
-    title: "Expand where operators renew",
-    work: "Extend onboarding, support and regional data coverage to another district. Test whether a second team can deliver the same review without founder intervention.",
-    gate: "Document two annual renewals and positive delivery margins in a second district before expanding again.",
-    spend: [300, 200, 350, 150],
+    title: "Reach a second mining district",
+    work: "Extend the enterprise release with regional records, local support and repeatable onboarding. Expand marketing through operator workshops, processor partnerships and industry events.",
+    gate: "Secure a paying customer in a second district and document two renewals. Compare acquisition costs and delivery margins across districts before expanding again.",
+    spend: [2200000, 750000, 1550000, 500000],
   },
 ];
 
 export function capitalPlan(index: number) {
-  const allocation = uses.map((_, column) =>
-    levels
-      .slice(0, index + 1)
-      .reduce((sum, p) => sum + p.spend[column] * 1000, 0),
-  );
+  const allocation = levels[index].spend;
   return {
     allocation,
     total: allocation.reduce((sum, amount) => sum + amount, 0),

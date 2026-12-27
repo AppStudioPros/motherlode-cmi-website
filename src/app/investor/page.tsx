@@ -7,7 +7,7 @@ import s from "./investor.module.css";
 export const metadata: Metadata = {
   title: "Investor overview | MotherLode CMI",
   description:
-    "Explore the proposed operating budget, pilot milestones and subscription model for MotherLode CMI. Try the enterprise case and review the underlying evidence.",
+    "Explore the proposed $3M–$5M product launch, marketing plan and subscription model for MotherLode CMI. Try the enterprise case and review the underlying evidence.",
 };
 
 const team = [
@@ -39,7 +39,7 @@ export default function InvestorPage() {
             </p>
             <div className={s.actions}>
               <a className={s.button} href="#capital">
-                Explore the $1M–$5M plan <Icon name="down" />
+                Explore the $3M–$5M plan <Icon name="down" />
               </a>
               <a href="/enterprise?lot=CB-18">
                 Run the 7:42 AM demo <Icon name="diagonal" />
@@ -56,13 +56,14 @@ export default function InvestorPage() {
                   01 &nbsp; / &nbsp; Proposed fundraising range
                 </div>
                 <h2>
-                  <em>$1M–$5M</em> in one round
+                  <em>$3M–$5M</em> in one round
                 </h2>
               </div>
               <p>
-                The $1M minimum funds paid pilots. Each larger budget includes
-                that work and expands the scope. Choose a total to see the
-                proposed allocation and what the team would need to prove.
+                The $3M minimum would fund a finished, working product and the
+                marketing to reach its first customers. Choose a round size to
+                see how the budget changes for enterprise sales and regional
+                expansion.
               </p>
             </div>
             <CapitalPlan />
@@ -208,11 +209,11 @@ export default function InvestorPage() {
         <section className={s.contact}>
           <div className={s.wrap}>
             <h2>
-              Review the <em>pilot plan.</em>
+              Review the <em>launch plan.</em>
             </h2>
             <p>
-              Ask the team about site selection, the budget assumptions or how
-              to measure a paid pilot.
+              Ask about product readiness, the marketing budget or how the team
+              plans to measure customer acquisition and renewals.
             </p>
             <a
               className={s.button}

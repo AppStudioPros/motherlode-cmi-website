@@ -170,7 +170,7 @@
 }
 .options {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   background: #101616;
   border-radius: 16px 16px 0 0;
   border-bottom: var(--line);
@@ -472,7 +472,7 @@
     padding-block: 24px;
   }
   .options span {
-    display: none;
+    font-size: 12px;
   }
   .options button {
     padding: 19px 0 14px;

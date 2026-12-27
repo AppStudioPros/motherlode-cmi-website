@@ -208,11 +208,11 @@ export const topics = [
   {
     id: "capital",
     paths: ["/investor"],
-    question: "What would $1M fund?",
+    question: "What would $3M fund?",
     match:
-      /\b(capital plan|use of (funds|capital)|capital budget|fundraising range|operating budget|first (million|1m|1 million)|how much (capital|funding|(?:is cmi|are you) (?:raising|seeking))|[1-5] ?m(illion)? (fund|pay for|go toward|budget|plan))\b/i,
+      /\b(capital plan|use of (funds|capital)|capital budget|fundraising (range|target)|marketing budget|operating budget|minimum raise|round size|how much (capital|funding|(?:is cmi|are you) (?:raising|seeking))|[1-5] ?m(illion)? (fund|pay for|go toward|budget|plan))\b/i,
     answer:
-      "CMI proposes one round of $1M–$5M. At $1M the goal is three paid reviews with at least two operators. Larger budgets add repeat reviews at $2M, multi-site deployment at $3M, buyer checks at $4M and regional expansion at $5M. These are planning scenarios. No funds raised or sales are implied.",
+      "CMI proposes one round of $3M–$5M. The $3M launch plan includes $1.5M for product and security, $450K for field and lab validation, $750K for marketing and sales, and $300K for operations and reserve. The $4M plan expands enterprise sales and the $5M plan adds another district. These are proposed budgets. No funds raised or sales are implied.",
     link: ["Explore the capital plan", "/investor#capital"],
   },
   {
