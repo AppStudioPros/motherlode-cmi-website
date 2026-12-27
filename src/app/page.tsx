@@ -1,4 +1,5 @@
 import MineTablet from "@/components/MineTablet";
+import HomeAtlas from "@/components/atlas/HomeAtlas";
 import FieldSample from "@/components/FieldSample";
 import Icon from "@/components/FieldIcons";
 import { ACIBot } from "@/components/ACIBot";
@@ -102,38 +103,29 @@ export default function Home() {
               <h2>
                 Did anyone already <em>process the pile?</em>
               </h2>
-              <p>
-                A mine can close while the material keeps moving. At Lamartine,
-                a USGS bulletin changes the first question we’d ask an operator.
-              </p>
+              <div className={styles.timeline}>
+                <div>
+                  <small>1951–52 &nbsp; / &nbsp; Mill record</small>
+                  <p>{lamartineReview.finding}</p>
+                  <a href={lamartineReview.sourceURL}>
+                    USGS Bulletin 1032-B, p. 106{" "}
+                    <Icon name="diagonal" size={15} />
+                  </a>
+                </div>
+                <div>
+                  <small>Today &nbsp; / &nbsp; Unresolved</small>
+                  <p>
+                    What material remains, and who can authorize access? The
+                    record alone can’t establish today’s grade or tonnage.
+                  </p>
+                </div>
+              </div>
               <a className={styles.cta} href="/sample-report.pdf">
-                <Icon name="document" />
-                Read the sample report <small>PDF</small>
+                <Icon name="document" /> Read the sample report{" "}
+                <small>PDF</small>
               </a>
             </div>
-            <div className={styles.timeline}>
-              <div>
-                <small>1951–52 &nbsp; / &nbsp; Mill record</small>
-                <h3>The dump fed the mill.</h3>
-                <p>{lamartineReview.finding}</p>
-                <a href={lamartineReview.sourceURL}>
-                  USGS Bulletin 1032-B, p. 106{" "}
-                  <Icon name="diagonal" size={15} />
-                </a>
-              </div>
-              <div>
-                <small>Today &nbsp; / &nbsp; Unresolved</small>
-                <h3>What’s still there?</h3>
-                <p>
-                  Confirm which material remains and who can authorize access
-                  before planning a sample. The historical record alone can’t
-                  establish today’s grade or tonnage.
-                </p>
-                <a href="/demo?pin=lamartine&view=3d">
-                  Open the district reference <Icon name="diagonal" size={15} />
-                </a>
-              </div>
-            </div>
+            <HomeAtlas />
           </div>
         </section>
         <section className={styles.band} id="measurements">

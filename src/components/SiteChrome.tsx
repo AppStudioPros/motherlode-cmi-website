@@ -8,6 +8,7 @@ const menus = [
     name: "Platform",
     links: [
       ["Overview", "/#platform"],
+      ["Rotating terrain", "/#terrain"],
       ["Mine Atlas", "/demo"],
       ["Field measurements", "/demo/depth?mode=depth"],
       ["Sample report (PDF)", "/sample-report.pdf"],

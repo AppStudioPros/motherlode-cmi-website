@@ -1,6 +1,8 @@
 # MotherLode terrain atlas
 
-The homepage card opens the existing demo. The canvas keeps the featured record in view during its orbit. Reduced-motion mode uses a still view. The grade or recommendation buttons filter both visible markers and the record selector. Choose a mine and use **Scan this mine**. Its screening metrics appear beside the picker before the same map flies into local terrain. Selecting a metric opens its exact evidence field. **Back to overview** restores the prior selection, filter, and camera frame. The compass switches dragging between pan and orbit in 3D. A two-finger pinch or the zoom buttons change scale.
+The homepage tablet opens on Caribou. **Full atlas** carries the selected record into its 3D view. The rotating map in **Mine history** links directly to the Freeland–Lamartine district. It uses the original orbit, offers play and pause, and starts still when the viewer prefers reduced motion. The six-node ACI launcher opens the website assistant. Quick topics are local guides. Typed questions use the existing chat endpoint.
+
+In the full Mine Atlas, the grade or recommendation buttons filter both visible markers and the record selector. Choose a mine and use **Scan this mine**. Its screening metrics appear beside the picker before the same map flies into local terrain. Selecting a metric opens its exact evidence field. **Back to overview** restores the prior selection, filter, and camera frame. The compass switches dragging between pan and orbit in 3D. A two-finger pinch or the zoom buttons change scale.
 
 ## Elevation and coordinates
 
@@ -24,13 +26,13 @@ Click or tap ground relief to sample its interpolated elevation. **Measure A–B
 
 ## Ute–Ulay depth field case
 
-Pick a mine and run **Scan this mine** to see its screening metrics, local terrain, evidence, and dossier. On the result map, **Explore Depth** sits beside **3D** and **2D**. It opens a separate dialog for field references, starting with the Ute–Ulay millsite in Hinsdale County. This historical field case sits outside the twelve Front Range screening records. Its surface pin identifies the approximate mine and mill complex. The depth diagram shows three discrete environmental soil intervals from borehole UU-2, with a link to the original copper measurements in Table A1 of the [Colorado health consultation](https://www.atsdr.cdc.gov/HAC/pha/UteUlayWasteRockSite/Ute-UlayMillsiteTailingsandWasteRock_HC%28final%29_07-27-2015_508.pdf#page=50).
+Pick a mine and run **Scan this mine** to see its screening metrics, local terrain, evidence, and dossier. On the result map, **Ute–Ulay depth** sits beside **3D** and **2D**. It opens a separate dialog for field references, starting with the Ute–Ulay millsite in Hinsdale County. This historical field case sits outside the twelve Front Range screening records. Its surface pin identifies the approximate mine and mill complex. The depth diagram shows three discrete environmental soil intervals from borehole UU-2, with a link to the original copper measurements in Table A1 of the [Colorado health consultation](https://www.atsdr.cdc.gov/HAC/pha/UteUlayWasteRockSite/Ute-UlayMillsiteTailingsandWasteRock_HC%28final%29_07-27-2015_508.pdf#page=50).
 
 The public demo at `/demo` and the standalone Ute–Ulay case at `/demo/depth?mode=depth` share the site's header and footer. Previously shared standalone field-case links redirect to that page. The map dialog loads `public/atlas/field-depth.html` as a same-origin frame. The underlying atlas stays mounted in its original state and pauses any camera flight. The field case’s **Back to Surface**, the dialog’s close control, and Escape all restore the same screen position and focus to the launcher. New terrain, interval or source updates belong in the site-specific asset with its attribution.
 
 ### Instrument records in the depth pop-out
 
-Choose **Pressure & temperature** inside Explore Depth. The original **Borehole samples** tab retains the millsite UU-2 copper intervals. The independent pore-water, rock stress and temperature controls use records in `public/atlas/mine-monitoring-records.js`. Each field case preserves its own project, station, source and depth reference.
+Choose **Pressure & temperature** inside Ute–Ulay depth. The original **Borehole samples** tab retains the millsite UU-2 copper intervals. The independent pore-water, rock stress and temperature controls use records in `public/atlas/mine-monitoring-records.js`. Each field case preserves its own project, station, source and depth reference.
 
 At the Ute–Ulay upper tailings, the [DRMS/BLM reclamation report](https://www.asrs.us/Publications/Journal/Vol%202%20Issue%201/Tafi-CO.pdf) describes the summer 2009 vibrating-wire observations on printed page 228 and a water level at two different wells on page 238. The chart depicts the rounded ground-to-water distance observed on October 15. Numeric pressure and individual sensor elevations are unreported. The upstream project and the millsite soil investigation have distinct locations and borehole identifiers.
 

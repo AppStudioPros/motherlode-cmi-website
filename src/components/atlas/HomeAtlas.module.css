@@ -1,0 +1,85 @@
+.orbit {
+  width: 100%;
+  min-width: 0;
+  position: relative;
+}
+.orbit.orbit > a {
+  width: 100%;
+  display: block;
+  border-radius: 16px;
+  border: 1px solid #e8c48c50;
+  box-shadow: 0 12px 36px #0005;
+}
+.orbit.orbit > a:hover {
+  border-color: var(--ore);
+}
+.orbit > a > div:first-child {
+  aspect-ratio: 1.55;
+}
+.orbit > a > div:last-child {
+  text-align: left;
+  padding: 18px 62px 18px 22px;
+  background: #171e20;
+}
+.orbit > a > div:last-child small {
+  font: 500 11px/1.35 var(--mono);
+  letter-spacing: 0.08em;
+  color: var(--ore);
+}
+.orbit > a > div:last-child strong {
+  font: 540 clamp(17px, 1.42vw, 22px) / 1.3 var(--font-sans);
+  letter-spacing: -0.02em;
+  margin-top: 5px;
+}
+.orbit figcaption {
+  font-size: 13px;
+  font-weight: 410;
+  color: #a9b5b4;
+  margin: 13px 0 0;
+  text-align: center;
+}
+.jump {
+  position: absolute;
+  bottom: 67px;
+  right: 23px;
+  pointer-events: none;
+  color: var(--ore);
+}
+.rotate {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  right: 16px;
+  top: 16px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid #ffffff3a;
+  background: #0b1417dd;
+  color: var(--ore);
+}
+.rotate:hover {
+  background: #243236;
+  border-color: var(--ore);
+}
+@media (max-width: 600px) {
+  .orbit > a > div:first-child {
+    aspect-ratio: 1.38;
+  }
+  .orbit > a > div:last-child {
+    padding: 14px 36px 14px 14px;
+  }
+  .jump {
+    right: 12px;
+    bottom: 59px;
+  }
+  .orbit figcaption {
+    font-size: 11px;
+  }
+  .rotate {
+    right: 10px;
+    top: 10px;
+    width: 36px;
+    height: 36px;
+  }
+}

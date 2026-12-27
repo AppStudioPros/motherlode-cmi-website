@@ -27,3 +27,9 @@ Corey approved the CMI website redesign and suggested putting the demo inside th
 The production-mode local build passed. Browser checks covered all twelve terrain files, failure and retry, map controls, selecting a mine, expansion and return, note isolation, both decisions, the full atlas handoff, the comparison warning, sample selection, depth view, recovery sliders, menus and public page links. The calculator tests run with `node --test scripts/test-recovery.mjs`. No forms were delivered, external AI calls made or live data changed during these checks.
 
 The next useful test is an unaided walkthrough by someone who did not build the site. Record where they hesitate and whether they can distinguish a documented event, a screening assumption and an unverified outcome. A proposed follow-up is to compare predictions against authorized laboratory results once a real case is available.
+
+## Release follow-up
+
+Corey approved the tablet for production, then asked to keep the visual ACI chat and the earlier terrain map. The original Lamartine orbit now sits beside its history at `/#terrain`. The tablet still opens on Caribou. The six-node ACI launcher uses the CMI chat endpoint for typed questions and local guides for its four shortcuts. No site notes from the tablet are sent to chat.
+
+The local browser checks cover the launcher, the shortcut to the rotating terrain, pausing and resuming, reduced motion, site handoff and a simulated chat response. A paid AI response was outside the release test.

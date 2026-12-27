@@ -21,10 +21,10 @@ function read(sites:Site[],config:AtlasConfig,initial?:Site):State{
   const scope=config.kind==='well'?(sites.find(r=>r.group===u.searchParams.get('basin'))?.group||(!individual&&s?.group)||''):'';
   return {scope,individual,id:s?.id||'',focus,band:config.bands.find(b=>b.name===u.searchParams.get('band'))?.name||'',tilted:focus||u.searchParams.get('tilt')==='1'};
 }
-export function HomeCard({config,sites,href = '/demo'}:{config:AtlasConfig;sites:Site[];href?:string}){
+export function HomeCard({config,sites,href = '/demo',spinning}:{config:AtlasConfig;sites:Site[];href?:string;spinning?:boolean}){
   const site=sites.find(s=>s.id===config.featured)!;
   return <a href={href} className={css.card} style={{'--atlas-accent':config.accent} as CSSProperties} aria-label={config.caption+' — open the '+config.name+' demo'}>
-    <MapView config={config} sites={sites} area={[site]} focus={site} scope="" band="" miniature contours/>
+    <MapView config={config} sites={sites} area={[site]} focus={site} scope="" band="" miniature spinning={spinning} contours/>
     <div className={css.caption}><small>{config.kind==='mine'?'Colorado Front Range':'Smackover Formation · demo well'}</small><strong>{config.caption}</strong></div>
   </a>;
 }

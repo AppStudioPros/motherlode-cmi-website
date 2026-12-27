@@ -7,7 +7,7 @@ import { frameFor, loadGround, rad, type AtlasConfig, type Frame, type Grid, typ
 import css from './atlas.module.css';
 
 type Props={ config:AtlasConfig; sites:Site[]; area:Site[]; focus?:Site; selected?:Site;
-  band:string; scope:string; miniature?:boolean; labels?:boolean; contours?:boolean; evidence?:boolean;
+  band:string; scope:string; miniature?:boolean; spinning?:boolean; labels?:boolean; contours?:boolean; evidence?:boolean;
   screening?:boolean; individual?:boolean; measuring?:boolean; probe?:GroundPoint|null; section?:Section|null; cursor?:number;
   onSample?:(point:GroundPoint,grid:Grid)=>void;
   tilted?:boolean; onPick?:(id:string)=>void; onGroup?:(name:string)=>void; };
@@ -73,9 +73,11 @@ export default function MapView(props:Props) {
           lng:anchor.lng-span*lerp((anchor.lng-a.lng)/a.span,(anchor.lng-b.lng)/b.span,t),turn:lerp(a.turn,b.turn,t),tilt:lerp(a.tilt,b.tilt,t)};
         if(u===1){current=b;flight=undefined}
       }
-      if(p.miniature&&!motion.matches){if(stamp)clock+=(Math.min(now-stamp,100));stamp=now;current.turn=clock/26500*Math.PI*2-.45}
+      const spin=p.miniature&&(p.spinning??!motion.matches);
+      if(!spin)stamp=0;
+      if(spin){if(stamp)clock+=(Math.min(now-stamp,100));stamp=now;current.turn=clock/26500*Math.PI*2-.45}
       const phase=(1-Math.cos(clock/26500*2*Math.PI))/2;
-      if(p.miniature&&!motion.matches&&now-lastDraw<45){invalidate();return}lastDraw=now;
+      if(spin&&now-lastDraw<45){invalidate();return}lastDraw=now;
       const project=drawMap(ctx!,w,h,current,g,land,p.config.kind==='mine',!!p.contours,1);
       projection=project;
       const bounds=p.focus&&g?g:null;
@@ -109,7 +111,7 @@ export default function MapView(props:Props) {
         }
         el.style.setProperty('--reveal', String(a));
       }
-      if(visible&&(flight||(p.miniature&&!motion.matches)))invalidate();
+      if(visible&&(flight||spin))invalidate();
     }
     function manual(){if(!current)current=home();flight=undefined;return current}
     const atlas=el.closest('[data-journey-stage]');
@@ -168,7 +170,7 @@ export default function MapView(props:Props) {
   },[]);
   useEffect(()=>{api.current?.startView()},[focus?.id,scope,props.tilted]);
   useEffect(()=>{api.current?.reveal()},[selected?.id]);
-  useEffect(()=>{api.current?.refresh()},[props.band,props.labels,props.contours,props.evidence,selected?.id,area,props.probe,props.section,props.cursor,props.measuring]);
+  useEffect(()=>{api.current?.refresh()},[props.spinning,props.band,props.labels,props.contours,props.evidence,selected?.id,area,props.probe,props.section,props.cursor,props.measuring]);
   return <div ref={box} data-journey-scene={miniature?undefined:true} className={miniature?css.miniScene:css.scene} aria-label={miniature?undefined:config.name+' interactive map'}>
     <canvas ref={canvas} aria-hidden={miniature||isNational||undefined} tabIndex={miniature||isNational||!props.onSample?undefined:0}
       aria-label={miniature||isNational||!props.onSample?undefined:'Surface sampler. Use arrow keys to position the crosshair and Enter to sample.'}/>
@@ -189,6 +191,6 @@ export default function MapView(props:Props) {
       <button type="button" aria-label="Zoom in" onClick={()=>api.current?.zoom(.72)}>+</button><button type="button" aria-label="Zoom out" onClick={()=>api.current?.zoom(1/.72)}>−</button>
       <button type="button" aria-label="Fit map and reset north" title="Fit map · north up" onClick={()=>api.current?.fit()}>⌖</button></div>}
     {(miniature||focus&&props.evidence)&&<div className={css.annotation} aria-hidden="true">{miniature?config.preview:config.kind==='well'?'Wellbore schematic · illustrative':focus?.evidence[0]?.name}</div>}
-    {error&&!miniature&&<span className={css.warning}>Terrain layer unavailable</span>}
+    {error&&<span className={css.warning}>Terrain layer unavailable</span>}
   </div>;
 }
