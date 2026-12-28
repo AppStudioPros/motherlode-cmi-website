@@ -9,8 +9,8 @@ Corey approved the CMI website redesign and suggested putting the demo inside th
 ## Short walkthrough
 
 1. On the homepage, drag the terrain around Caribou or use the arrow keys. Select **Launch demo** to expand the same view.
-2. Select **History**. The two linked records document activity in 1948 and 1953. A final closure date and cause are still unresolved.
-3. Select **Recovery** and compare the example process with a possible test. Choose **ACI review**, enter a short nonconfidential reason and choose an action. Show the example outcome and revised plan. Try the other action.
+2. Select **History**. Follow the links for 1948, 1953, the 1955 closure and the 2011 material review. The cause and any final closure date remain unresolved.
+3. Select **Recovery** to see why the inventory is unresolved. In **ACI review**, enter a nonconfidential reason and choose an action. No request goes out. Open the [historical record check](caribou-validation.md) to compare practice rows or try the separate fictional inputs.
 4. Switch to Lamartine. The record documents dump processing in 1951–52 and leaves the current inventory open. Select **Full atlas** to carry the site into its 3D view.
 5. On the homepage, compare three historical Ute–Ulay samples. Open the separate depth profile. The samples predate site changes in 2013.
 6. In **Tailings & Recovery**, vary copper grade, recovery, price or processing cost. Reduce the grade to its minimum to see a shortfall even at full recovery. Reset for the next presentation.

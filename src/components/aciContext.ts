@@ -33,8 +33,10 @@ export function useSelection(path: string) {
     host: null,
   });
   useEffect(() => {
+    let fictional = false;
     function refresh() {
       const next = selected(path);
+      if (fictional) next.selection.item = "fictional";
       set((old) =>
         old.host === next.host &&
         old.name === next.name &&
@@ -60,9 +62,33 @@ export function useSelection(path: string) {
       ],
     });
     window.addEventListener("pageshow", refresh);
+    // The address bar can keep #fictional after scrolling back to the real
+    // records. Switch chat scopes at the middle of the visible page instead.
+    const example =
+      path === "/validation" && document.getElementById("fictional");
+    let section: IntersectionObserver | undefined;
+    function trackSection() {
+      if (!example) return;
+      section?.disconnect();
+      const inset = Math.max(0, Math.floor(innerHeight / 2) - 1);
+      section = new IntersectionObserver(
+        ([entry]) => {
+          fictional = entry.isIntersecting;
+          refresh();
+        },
+        { rootMargin: `-${inset}px 0px` },
+      );
+      section.observe(example);
+    }
+    if (example) {
+      trackSection();
+      window.addEventListener("resize", trackSection);
+    }
     return () => {
       observer.disconnect();
       window.removeEventListener("pageshow", refresh);
+      section?.disconnect();
+      window.removeEventListener("resize", trackSection);
     };
   }, [path]);
   return ctx;

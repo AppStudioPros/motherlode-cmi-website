@@ -18,13 +18,15 @@ type Props = {
 };
 
 function Reading({ item, site }: { item: EvidenceItem; site: Site }) {
-  const source = site.report ? 'Synthetic pilot well' : 'Representative mine record';
+  const source = site.report ? 'Synthetic pilot well' : site.score === null ? 'Historical review' : 'Representative mine record';
   return (
     <div className={css.reading}>
       <div className={css.readingLabel}><EvidenceBadge kind={item.kind}/> {item.label}</div>
       <strong className={css.readingValue}>{item.value}</strong>
       {item.detail && <p>{item.detail}</p>}
-      <div className={css.source}>{source} · {site.name}</div>
+      <div className={css.source}>{item.source
+        ? <a href={item.source.href} target="_blank" rel="noopener noreferrer">Read {item.source.label} ↗</a>
+        : <>{source} · {site.name}</>}</div>
     </div>
   );
 }
@@ -59,7 +61,7 @@ export function EvidencePanel({ site, groups, activeGroup, activeItem, onGroupCh
               onClick={() => { setPickedItem(i.id); onItemChange?.(i.id); }}>
               <EvidenceBadge kind={i.kind}/>
               <span className={css.fieldLabel}>{i.label}</span>
-              <span className={css.fieldValue}>{i.value}</span>
+              <span className={css.fieldValue} data-citation={i.source ? true : undefined}>{i.value}</span>
               {i.score !== undefined && (
                 <span className={css.bar} aria-hidden="true"><i style={{ width: i.score + '%' }}/></span>
               )}

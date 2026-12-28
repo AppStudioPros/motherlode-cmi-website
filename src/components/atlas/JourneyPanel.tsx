@@ -40,7 +40,7 @@ export default function JourneyPanel({config,stage,site,journey,step,basin,sampl
   const steps=journey?.stages||[];
   if(!site||!journey)return <div className={css.empty}>
     <h3>{mine?'Pick a mine':basin?'Pick a well':'Pick a basin or well'}</h3>
-    <p>{mine?'Select a historic mine to screen its tailings, mineral estimates, and reactivation potential.':'Select a pilot well to see its recommended pathway and the evidence behind it.'}</p>
+    <p>{mine?'Select a mine to review its history and evidence gaps. Scored records also include illustrative screening scenarios.':'Select a pilot well to see its recommended pathway and the evidence behind it.'}</p>
     {sample&&<button type="button" className={css.example} onClick={()=>onSelect(sample.id)}>{mine?'Try '+sample.name:'Try '+sample.formation+' · '+sample.name} <span aria-hidden="true">↗</span></button>}
   </div>;
   return <div className={css.journey} data-complete={complete}>
@@ -56,7 +56,7 @@ export default function JourneyPanel({config,stage,site,journey,step,basin,sampl
       <button type="button" onClick={onSkip}>Show results now</button>
     </div>}
     {complete&&<section aria-label={mine?'Screening results':'Assessment results'} className={css.results}>
-      <small>{mine?<><EvidenceBadge kind={journey.kind}/> Screening result</>:'Recommended pathway'}</small>
+      <small>{mine?<><EvidenceBadge kind={journey.kind}/> {site.score === null ? 'Source review' : 'Screening result'}</>:'Recommended pathway'}</small>
       <h4>{journey.title}</h4>
       <div className={css.metrics}>{journey.metrics.map(m=><button type="button" key={m.group+'/'+m.item}
         aria-label={m.label+' · '+m.value} data-evidence-group={m.group} data-evidence-item={m.item}
@@ -64,6 +64,7 @@ export default function JourneyPanel({config,stage,site,journey,step,basin,sampl
         <span className={css.metricLabel}>{m.label}</span><MetricValue value={m.value} animate={stage==='results'}/>
         <i aria-hidden="true">↗</i></button>)}</div>
       <p className={css.provenance}>{journey.context}</p>
+      {site.id==='caribou'&&<a href="/validation" className={css.example}>Explore historical validation →</a>}
     </section>}
   </div>;
 }

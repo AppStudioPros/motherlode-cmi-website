@@ -35,6 +35,16 @@ export const pages: Record<string, PageInfo> = {
       "Which site has measured samples?",
     ],
   },
+  "/validation": {
+    label: "Historical validation",
+    intro:
+      "Walk through the Cross Mine records. I can explain the practice rows, SRK’s published findings and what a real test of CMI would require.",
+    prompts: [
+      "How does the historical replay work?",
+      "What did SRK find in the assay database?",
+      "What would a blind test measure?",
+    ],
+  },
   "/demo/depth": {
     label: "Ute–Ulay · Depth study",
     intro:
@@ -165,6 +175,32 @@ export const stageNames = [
 ];
 export function pageInfo(s: Selection, name?: string) {
   const base = pages[s.path] ?? pages["/"];
+  if (s.path === "/validation" && s.item === "fictional")
+    return {
+      label: "Lantern Peak · Fictional",
+      intro:
+        "Lantern Peak is a practice scenario. Its inputs and score are invented. I can help distinguish them from the public mine records.",
+      prompts: [
+        "What are Lantern Peak’s inputs?",
+        "Is Lantern Peak a real mine?",
+        "What is verified at Caribou?",
+      ],
+    };
+  if ((s.path === "/demo" || s.path === "/") && s.mine_id === "caribou")
+    return {
+      label:
+        s.path === "/demo"
+          ? "Atlas · Caribou Mine"
+          : "Mine tablet · Caribou Mine",
+      intro:
+        "Ask about the dated records, the reports we still need and why Caribou has no screening score.",
+      prompts: [
+        "Why did Caribou close?",
+        "What did SRK say about tailings?",
+        "Is Caribou S-K 1300 rated?",
+        "How does the historical replay work?",
+      ],
+    };
   if (
     (s.path === "/demo" || s.path === "/") &&
     name &&

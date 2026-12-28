@@ -65,7 +65,7 @@ const compareFields: Field[] = [
   [
     "Option to test",
     (m) => m.modern_recovery_method,
-    (m) => (m.historical_review ? "Unverified" : "Modeled"),
+    (m) => (m.redig_potential_score === null ? "Unverified" : "Modeled"),
   ],
   ["Host geology", (m) => m.geological_formation, (m) => m.evidence.geology],
   ["Mercury risk", (m) => m.mercury_risk, (m) => m.evidence.hazards],
@@ -107,7 +107,7 @@ function HistoryNotes({ mine }: { mine: Mine }) {
         {mine.name} <EvidenceBadge kind="Historical" />
       </h3>
       {mine.history_events.map((event) => (
-        <div key={event.year}>
+        <div key={event.year + event.url + event.text}>
           <strong>{event.year}</strong>
           <p>
             {event.text}{" "}
@@ -120,6 +120,9 @@ function HistoryNotes({ mine }: { mine: Mine }) {
       <p>
         <EvidenceBadge kind="Unverified" /> {mine.close_reason}
       </p>
+      {mine.id === "caribou" && (
+        <p><a href="/validation">Trace the evidence and see what still needs testing →</a></p>
+      )}
     </section>
   );
 }
@@ -263,9 +266,10 @@ export default function MineDossier({
           </button>
         )}
       </div>
-      {expanded && (!mine.historical_review || tab === "compare") && (
+      {expanded && (mine.redig_potential_score !== null ||
+        (tab === "compare" && other && other.redig_potential_score !== null)) && (
         <p className={styles.screeningNote}>
-          <EvidenceBadge kind="Modeled" /> Tonnages, grades, bycatch and scores
+          <EvidenceBadge kind="Modeled" /> On scored records, tonnages, grades, bycatch and scores
           are illustrative screening inputs. Confirm the inventory, assays and
           recovery before assessing value.
         </p>
@@ -402,11 +406,11 @@ export default function MineDossier({
           </label>
           {other && (
             <>
-              {(mine.inventory_note || other.inventory_note) && (
-                <p className={styles.inventory}>
-                  {mine.inventory_note || other.inventory_note}
+              {[mine, other].map((record) => record.inventory_note && (
+                <p className={styles.inventory} key={record.id}>
+                  <strong>{record.name}</strong> · {record.inventory_note}
                 </p>
-              )}
+              ))}
               <div
                 className={styles.compare}
                 tabIndex={0}

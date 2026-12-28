@@ -70,6 +70,7 @@ export function reviewField(mine: Mine, key: ThemeId): string {
   }
   switch (key) {
     case "mrds":
+      if (mine.id === "caribou") return mine.inventory_note!;
       return (
         "Screening assumptions for " +
         [mine.commodity_primary, ...mine.commodities_secondary].join(", ") +
@@ -91,6 +92,7 @@ export function reviewField(mine: Mine, key: ThemeId): string {
     case "sentinel":
       return "No satellite scene has been verified for this example. There is no confirmed surface signature.";
     case "statesurvey":
+      if (mine.id === "caribou") return mine.geological_formation;
       return (
         "Illustrative geological setting for review — " +
         mine.geological_formation +

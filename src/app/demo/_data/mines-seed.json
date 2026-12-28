@@ -209,12 +209,9 @@
     "town": "Nederland, CO",
     "commodity_primary": "Silver",
     "commodities_secondary": [
-      "Gold",
-      "Lead",
-      "Zinc",
-      "Copper"
+      "Gold"
     ],
-    "operational_period": "1948 and 1953 (selected records)",
+    "operational_period": "1948, 1953, 1955 and 2011 (selected records)",
     "history_events": [
       {
         "year": 1948,
@@ -227,33 +224,37 @@
         "text": "Caribou produced silver concentrate early in the year. Development work included sinking the main shaft.",
         "source": "Colorado Bureau of Mines, 1953, p. 17",
         "url": "https://spl.cde.state.co.us/artemis/nrserials/nr92001internet/nr920011953internet.pdf#page=19"
+      },
+      {
+        "year": 1955,
+        "text": "SRK reports that the owner closed Caribou that year.",
+        "source": "SRK, 2011 · §4.4.2",
+        "url": "https://www.sec.gov/Archives/edgar/data/1044650/000094935311000348/exh99-3_report.htm"
+      },
+      {
+        "year": 2011,
+        "text": "SRK described a Caribou waste rock area and reported no tailings on the property at the time.",
+        "source": "SRK, 2011 · §§3.6.5–6",
+        "url": "https://www.sec.gov/Archives/edgar/data/1044650/000094935311000348/exh99-3_report.htm"
       }
     ],
     "production_volume": "Silver concentrate production reported in 1953. Quantity unverified",
-    "close_reason": "The reviewed records do not establish a final closure date or cause.",
+    "close_reason": "SRK records a 1955 closure. Its cause and any final closure date remain unresolved.",
     "claim_status": "Claims, access and availability unverified",
     "for_sale": null,
     "listing_price": null,
     "owner_type": "Unverified",
     "mercury_risk": "Unverified",
-    "recovery_method_used": "Stamp mill and selective flotation (demo assumption)",
-    "modern_recovery_method": "Flotation and selective leaching for Ag, Pb and Zn (untested option)",
+    "recovery_method_used": "Silver concentrate reported in 1953. The detailed flowsheet is unverified.",
+    "modern_recovery_method": "No verified recovery process for present material.",
     "satellite_signature": "No verified satellite scene in this record",
-    "geological_formation": "Nederland-Caribou polymetallic vein system",
-    "estimated_remaining_grade_low": "6 oz/ton Ag + 2% Pb-Zn",
-    "estimated_remaining_grade_high": "22 oz/ton Ag + 5% Pb-Zn",
-    "tailings_volume_estimate": "1.6M tons (illustrative)",
-    "redig_potential_score": 84,
-    "critical_minerals_bycatch": [
-      "Germanium (illustrative 8–25 g/t)",
-      "Indium (illustrative target)",
-      "Bismuth (illustrative target)"
-    ],
-    "federal_funding_eligible": [
-      "DOE OCM",
-      "DPA Title III"
-    ],
-    "location_basis": "Approximate map reference only. The position of any portal, property boundary or material remains unverified."
+    "geological_formation": "Caribou vein workings documented by SRK in 2011 (§4.4.2).",
+    "estimated_remaining_grade_low": "Unverified",
+    "estimated_remaining_grade_high": "Unverified",
+    "tailings_volume_estimate": "Unverified",
+    "redig_potential_score": null,
+    "location_basis": "Approximate map reference only. The position of any portal, property boundary or material remains unverified.",
+    "inventory_note": "SRK reported no tailings on the property in 2011 and described waste rock separately. Current material, tonnage, grade and recovery remain unverified."
   },
   {
     "id": "cardinal",

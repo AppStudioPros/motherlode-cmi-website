@@ -8,6 +8,7 @@ export type EvidenceItem = {
   value: string;
   kind: EvidenceKind;
   detail?: string;
+  source?: { label: string; href: string; year: number };
   score?: number;
 };
 
@@ -34,8 +35,13 @@ export function sourcesFor(m: Mine): Site['sources'] {
     { label: 'USGS Bulletin 1032-B, p. ' + review.sourcePage, href: review.sourceURL },
     { label: 'USGS plate 1', href: review.mapSourceURL },
   ];
-  const sources = new Map((m.history_events || []).map(e => [e.url, e.source]));
-  return Array.from(sources, ([href, label]) => ({ href, label }));
+  // Distinct sections of the same report can support different dated events.
+  const sources = new Map<string, Set<string>>();
+  for (const event of m.history_events ?? []) {
+    const labels = sources.get(event.url) ?? new Set<string>();
+    sources.set(event.url, labels.add(event.source));
+  }
+  return Array.from(sources, ([href, labels]) => ({ href, label: [...labels].join(' / ') }));
 }
 
 export function factsFor(m: Mine): Site['facts'] {
@@ -46,7 +52,7 @@ export function factsFor(m: Mine): Site['facts'] {
   ];
   return [
     m.history_events?.length
-      ? ['Record years', m.history_events.map(event => event.year).join(' · '), 'Verified']
+      ? ['Record years', [...new Set(m.history_events.map(event => event.year))].join(' · '), 'Verified']
       : ['Operating period', 'Dates unknown', m.evidence.history],
     ['Primary commodity', m.commodity_primary, m.evidence.commodities],
     ['Map position', 'Approximate', m.evidence.location],
@@ -85,6 +91,25 @@ export function groupsFor(m: Mine): EvidenceGroup[] {
       { id: 'next', label: 'Next field decision', kind: 'Modeled', value: 'Locate material', detail: review.nextStep },
     ] },
   ];
+  if (m.redig_potential_score === null) {
+    const records = (m.history_events || []).map((event, index): EvidenceItem => ({
+      id: 'record-' + index,
+      label: 'Record · ' + event.year,
+      value: event.source,
+      kind: evidence.history,
+      detail: event.text,
+      source: { label: event.source, href: event.url, year: event.year },
+    }));
+    return [
+      ...(records.length ? [{ id: 'history', label: 'Dated records', items: records }] : []),
+      { id: 'diligence', label: 'Open questions', items: [
+        { id: 'status', label: 'Current inventory', kind: evidence.inventory, value: 'Unverified', detail: m.inventory_note },
+        { id: 'location', label: 'Material location', kind: evidence.location, value: 'Approximate pin', detail: m.location_basis },
+        { id: 'closure', label: 'Final closure', kind: evidence.closure, value: 'Unverified', detail: m.close_reason },
+        access,
+      ] },
+    ];
+  }
   const predictions = (m.critical_minerals_bycatch || []).map(predictedMineral);
   return [
     { id: 'minerals', label: 'Minerals', items: [

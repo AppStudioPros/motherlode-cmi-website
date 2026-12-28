@@ -127,7 +127,7 @@ export function Atlas({config,sites,initial,onScan,onResultChange,onMapChange}:P
   const exampleSite=area.find(s=>s.id===config.featured&&(!state.band||state.band===s.band))||filtered[0];
   const national=config.kind==='well'&&!state.scope&&!focus;
   function showFields(){detail.current?.scrollIntoView({block:'start'});detail.current?.focus({preventScroll:true})}
-  return <section ref={root} data-journey-stage={stage} className={css.atlas} style={{'--atlas-accent':config.accent} as CSSProperties} aria-label={config.name+' atlas'}>
+  return <section ref={root} data-journey-stage={stage} data-aci-mine={config.kind==='mine'?selected?.id:undefined} data-aci-name={selected?.name} className={css.atlas} style={{'--atlas-accent':config.accent} as CSSProperties} aria-label={config.name+' atlas'}>
     <header className={css.head}><div><small>{config.name} · Atlas</small><h2>{focus?focus.name:state.scope||config.region}</h2></div>
       {focus&&!initial?<button onClick={back}>← Back to overview</button>:state.scope&&!initial?<button onClick={()=>change({...overview,band:state.band})}>← All basins</button>:null}</header>
     <div className={flow.layout}>
@@ -153,7 +153,7 @@ export function Atlas({config,sites,initial,onScan,onResultChange,onMapChange}:P
         <div className={ui.inspectTitle}><strong>{selected.name}</strong><span>{selected.score === null ? 'Unscored' : (config.kind==='mine'?'Modeled · ':'') + selected.band + ' · ' + selected.score + '/100'}</span>
         <button type="button" aria-label="Close map evidence" onClick={()=>setPanel(false)}>×</button></div>
         <div className={ui.choices}>{groups.map(g=><button type="button" key={g.id} aria-pressed={group.id===g.id} onClick={()=>{setGroupId(g.id);setItemId('')}}>{g.label}</button>)}</div>
-        <div className={ui.inspectValue} aria-live="polite"><EvidenceBadge kind={item.kind}/><b>{item.label}</b><strong>{item.value}</strong>
+        <div className={ui.inspectValue} aria-live="polite"><EvidenceBadge kind={item.kind}/><b>{item.label}</b><strong data-aci-avoid={item.source ? true : undefined}>{item.value}</strong>
           <button type="button" onClick={showFields}>Inspect fields ↓</button></div>
       </section>}
       </div>

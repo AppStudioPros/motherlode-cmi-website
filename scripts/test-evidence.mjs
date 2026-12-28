@@ -109,7 +109,10 @@ test(
           ? "Historical"
           : "Unverified",
       );
-      assert.equal(byId.mrds, m.id === lamartine.id ? "Unverified" : "Modeled");
+      assert.equal(
+        byId.mrds,
+        m.id === lamartine.id || m.id === "caribou" ? "Unverified" : "Modeled",
+      );
       assert.equal(events.at(-1).type, "done");
       assert.equal(
         events.find((e) => e.block === "for_sale").evidence,

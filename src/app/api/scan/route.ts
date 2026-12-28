@@ -22,6 +22,13 @@ async function opportunity(
         mine.historical_review.finding + " " + mine.historical_review.nextStep,
     };
   }
+  // An unscored source review never enters the modeled summary or generation path.
+  if (mine.redig_potential_score === null) {
+    return {
+      title: "Current inventory · unscored",
+      body: mine.inventory_note ?? "Current inventory and grade remain unverified.",
+    };
+  }
   const fallback =
     mine.name +
     " uses an illustrative tailings estimate of " +
@@ -156,6 +163,7 @@ export async function POST(request: Request) {
               .join(" "),
           });
         }
+        const unscored = mine.redig_potential_score === null;
         const assessment = await opportunity(
           mine,
           [...fields.values()],
@@ -164,15 +172,15 @@ export async function POST(request: Request) {
         emit({
           type: "result",
           block: "opportunity",
-          evidence: mine.historical_review ? "Historical" : "Modeled",
+          evidence: mine.historical_review ? "Historical" : unscored ? "Unverified" : "Modeled",
           ...assessment,
         });
         emit({
           type: "result",
           block: "roi",
-          evidence: mine.historical_review ? "Unverified" : "Modeled",
+          evidence: unscored ? "Unverified" : "Modeled",
           title: "Economic diligence",
-          body: mine.historical_review
+          body: unscored
             ? "Economic value is unresolved. A current material inventory, representative assays, recovery tests and cost estimates would be needed."
             : "The model uses an untested processing option of " +
               mine.modern_recovery_method +

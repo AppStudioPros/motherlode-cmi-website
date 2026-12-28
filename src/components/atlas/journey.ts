@@ -19,6 +19,22 @@ export function journeyFor(id: string): Journey | undefined {
       stages: ['Identify the historical material', 'Read the milling record', 'Review remaining questions'],
     };
   }
+  if (mine.redig_potential_score === null) {
+    const records = evidenceFor(id).find(g => g.id === "history")?.items ?? [];
+    const material = records.find(r => r.source?.year === 2011) ?? records[0];
+    const closure = records.find(r => r.source?.year === 1955);
+    return {
+      kind: "Historical",
+      title: "What do the records establish?",
+      context: mine.inventory_note ?? "Present inventory and grade remain unverified.",
+      metrics: [
+        ...(material?.source ? [{ label: "Material review", value: String(material.source.year), group: "history", item: material.id }] : []),
+        ...(closure?.source && closure !== material ? [{ label: "Closure record", value: String(closure.source.year), group: "history", item: closure.id }] : []),
+        { label: "Current inventory", value: "Unverified", group: "diligence", item: "status" },
+      ],
+      stages: ["Read dated sources", "Check material descriptions", "Identify evidence gaps"],
+    };
+  }
   const minerals = evidenceFor(id).find((g) => g.id === "minerals")!.items;
   const mineral = minerals.find(
     (item) =>

@@ -62,7 +62,7 @@ const team = [
 ];
 
 const capabilities = [
-  ["history", "Mine history", "Trace the records", "#records"],
+  ["history", "Mine history", "Try the record check", "/validation"],
   ["terrain", "3D terrain", `Explore ${MINES.length} records`, "/demo"],
   ["layers", "Field samples", "Compare depths", "#measurements"],
   ["sample", "Tailings recovery", "Model a scenario", "/recovery#economics"],

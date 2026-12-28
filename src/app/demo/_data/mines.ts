@@ -59,20 +59,26 @@ export interface Mine {
 export const MINES: Mine[] = seedData.map((mine): Mine => {
   const historical_review =
     mine.id === lamartineReview.id ? lamartineReview : undefined;
+  const caribou = mine.id === "caribou";
+  const documented = Boolean(historical_review || caribou);
   return {
     ...mine,
     historical_review,
     evidence: {
-      production: mine.id === "caribou" ? "Historical" : "Unverified",
+      production: caribou ? "Historical" : "Unverified",
       location: historical_review ? "Historical" : "Unverified",
       history:
         historical_review || mine.history_events?.length
           ? "Historical"
           : "Unverified",
-      inventory: historical_review ? "Unverified" : "Modeled",
-      commodities: historical_review ? "Historical" : "Modeled",
-      recovery: historical_review ? "Historical" : "Modeled",
-      geology: historical_review ? "Historical" : "Modeled",
+      inventory: documented ? "Unverified" : "Modeled",
+      commodities: documented ? "Historical" : "Modeled",
+      recovery: caribou
+        ? "Unverified"
+        : historical_review
+          ? "Historical"
+          : "Modeled",
+      geology: documented ? "Historical" : "Modeled",
       claims: "Unverified",
       closure: "Unverified",
       hazards: "Unverified",

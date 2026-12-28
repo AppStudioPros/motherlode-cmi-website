@@ -10,6 +10,7 @@ const menus = [
       ["Overview", "/#platform"],
       ["Rotating terrain", "/#terrain"],
       ["Mine Atlas", "/demo"],
+      ["Historical validation", "/validation"],
       ["Field measurements", "/demo/depth?mode=depth"],
       ["Sample report (PDF)", "/sample-report.pdf"],
     ],

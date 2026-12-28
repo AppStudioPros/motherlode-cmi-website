@@ -9,7 +9,7 @@ import {
 import { publicListing } from "@/components/market/publicListing";
 import { opportunities } from "@/components/market/records";
 import type { Selection } from "./pages";
-import { mineAnswer, resolveMine } from "./mines.mjs";
+import { caseAnswer, mineAnswer, resolveMine } from "./mines.mjs";
 import { topics } from "./topics.mjs";
 
 export type Exchange = [string, string];
@@ -352,7 +352,13 @@ export function guide(
   if (s.path === "/enterprise" && s.area === "Buyer")
     return buyerAnswer(raw, s);
   const q = plain(raw);
-  const a = introduction(q) ?? walkthrough(q, s);
+  const intro = introduction(q);
+  if (intro === chatPrivacy || intro === processing || intro === identity)
+    return intro;
+  // Resolve named mine questions before generic calculator, lot and program
+  // prompts can substitute an unrelated assay or a simulated workflow.
+  const a =
+    caseAnswer(q, mine, MINES, s, history) ?? intro ?? walkthrough(q, s);
   if (a) return a;
   if (
     /\b(how can you help|can you help my company|what (?:can|do) i do here|walk me through (?:this|it)|how do i use this page)\b/.test(

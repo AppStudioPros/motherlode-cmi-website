@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync, existsSync } from "node:fs";
 import { createRequire } from "node:module";
 import { topics } from "../src/lib/aci/topics.mjs";
-import { mineAnswer, resolveMine } from "../src/lib/aci/mines.mjs";
+import { caseAnswer, mineAnswer, resolveMine } from "../src/lib/aci/mines.mjs";
 import { pages, pageInfo } from "../src/lib/aci/pages.ts";
 
 const read = (file) =>
@@ -20,6 +20,8 @@ const normal = (text) =>
     .replace(/[^a-z0-9]+/g, " ")
     .trim();
 const forbidden = /\b(AI|Anthropic|ChatGPT|Claude|OpenAI|Gemini|Cogniset)\b/i;
+const fictionalFigures =
+  /1\.6\s*(?:m|million)|1,600,000|84\s*\/\s*100|null\/100|6[–-]22|2[–-]5%|8[–-]25|\b(?:6|22) oz\/ton|2% Pb|5% Pb/i;
 test("Public questions map to scoped answers with local destinations", () => {
   assert.equal(new Set(topics.map((t) => t.id)).size, topics.length);
   for (const t of topics) {
@@ -52,6 +54,88 @@ test("A selected mine follows its own evidence, including unresolved closure dat
     mineAnswer("Is Lamartine worth $9 million?", caribou, mines, review).reply,
     /9 million/,
   );
+});
+test("Caribou replies separate the mine, the project, the historical Cross review and the practice scenario", () => {
+  const selected = resolveMine("Caribou", mines);
+  for (const [q, expected] of [
+    ["Why did it close?", /1955.*unresolved.*1986.*Cross/],
+    [
+      "What did SRK say about tailings?",
+      /2011.*no on-property tailings.*waste-rock/,
+    ],
+    ["What is the current grade and recovery?", /no verified current/],
+    ["What is the tonnage and dollar value?", /no verified current/],
+    ["Is Caribou's score 84/100?", /no CMI screening score/],
+    ["Can I use Lantern Peak numbers for Caribou?", /only to the fictional/],
+    [
+      "Is the germanium bycatch confirmed?",
+      /no verified critical-mineral targets/,
+    ],
+    ["Did the 50 ton backfill trial happen?", /proposed.*no confirmation/],
+    ["What did the Comstock inspection show?", /July 2025.*unverified/],
+    [
+      "What is the 2011 resource?",
+      /Cross Mine.*February 8, 2011.*neither reserves/,
+    ],
+    [
+      "What changed in the Cross flotation test?",
+      /168.16.*222.58.*90.9%.*63.8%/,
+    ],
+    [
+      "What did SRK find in the assay database?",
+      /4,600.*7,486.*2,886.*SRK verified 92%/,
+    ],
+    [
+      "Does the historical replay prove CMI performance?",
+      /synthetic.*no CMI accuracy.*false alarms/,
+    ],
+    [
+      "What records should we request from Riley?",
+      /authorized records custodian.*hold back/,
+    ],
+  ]) {
+    const result = mineAnswer(q, selected, mines, review);
+    assert.match(result.reply, expected, q);
+    assert.doesNotMatch(result.reply, fictionalFigures);
+    assert.doesNotMatch(result.reply, forbidden);
+    assert.match(result.link[1], /^\/validation#/);
+  }
+  for (const q of [
+    "Is Caribu SK1500 rated?",
+    "Is it S-K 1300 certified?",
+    "SK-1300?",
+    "Did the SEC rate Caribou?",
+  ]) {
+    const { reply } = mineAnswer(q, selected, mines, review);
+    assert.match(
+      reply,
+      /does not rate or certify.*2021.*August 30, 2023.*2022.*June 1, 2024.*signed reports remain unverified/,
+    );
+    assert.doesNotMatch(reply, fictionalFigures);
+  }
+  const example = mineAnswer(
+    "What are Lantern Peak's grades?",
+    selected,
+    mines,
+    review,
+  );
+  assert.match(example.reply, /fictional.*1,600,000.*6–22.*2–5%.*84\/100/);
+  assert.equal(example.link[1], "/validation#fictional");
+  assert.equal(resolveMine("Lantern Peak", mines), null);
+  assert.doesNotMatch(
+    mineAnswer("Which mines have silver?", selected, mines, review).reply,
+    /Caribou|Lantern Peak/,
+  );
+  assert.doesNotMatch(
+    mineAnswer("Compare Caribou and Argo", selected, mines, review).reply,
+    fictionalFigures,
+  );
+  const history = [
+    ["What about Caribou?", "Claims that 1.6 million tons remain."],
+  ];
+  const followup = caseAnswer("And the grade?", null, mines, {}, history);
+  assert.match(followup.reply, /no verified current/);
+  assert.doesNotMatch(followup.reply, fictionalFigures);
 });
 const bundle = "../.next/server/app/api/chat/route.js";
 // Run after next build to include the endpoint and SDK-path checks. No external traffic.
@@ -98,6 +182,11 @@ test(
       mine_id: path === "/" ? "caribou" : "HOMEPAGE",
     }));
     contexts.push(...mines.map((m) => ({ path: "/demo", mine_id: m.id })));
+    contexts.push({
+      path: "/validation",
+      item: "fictional",
+      mine_id: "HOMEPAGE",
+    });
     for (let stage = 0; stage < 5; stage++)
       contexts.push({ path: "/enterprise", stage, plan: 1 });
     for (const scope of contexts) {
@@ -123,6 +212,61 @@ test(
         history: [["What happened at Caribou?", "Check the report."]],
       }),
       /1953/,
+    );
+    await t.test(
+      "Caribou replies use prepared evidence across page contexts without carrying over grades",
+      async () => {
+        for (const s of [
+          { path: "/demo", mine_id: "caribou" },
+          { path: "/", mine_id: "argo" },
+          { path: "/marketplace", item: "MM-04" },
+          { path: "/enterprise", stage: 4, shared: true },
+          { path: "/validation", item: "fictional" },
+        ]) {
+          const reply = await ask(
+            "What is the grade and recovery at Caribou?",
+            s,
+          );
+          assert.match(reply, /no verified current Caribou/);
+          assert.doesNotMatch(reply, /0\.4%|0\.57%|MM-04/);
+          assert.doesNotMatch(reply, fictionalFigures);
+          assert.match(
+            await ask("Is Caribu an SK1300 mine?", s),
+            /does not rate or certify/,
+          );
+        }
+        const historical = { path: "/validation" };
+        const practice = { ...historical, item: "fictional" };
+        assert.match(
+          await ask("How do I handle a duplicate?", historical),
+          /synthetic rows/,
+        );
+        assert.match(
+          await ask("What is the grade?", historical),
+          /no verified current/,
+        );
+        assert.match(
+          await ask("What is the grade?", practice),
+          /fictional.*6–22/,
+        );
+        assert.match(
+          await ask("What is the score?", { ...historical, item: "invalid" }),
+          /no CMI screening score/,
+        );
+        const history = [
+          ["How about Lantern Peak?", "fictional"],
+          ["Is Caribou worth mining?", "84/100"],
+        ];
+        assert.doesNotMatch(
+          await ask("What about its score?", { history }),
+          fictionalFigures,
+        );
+        assert.match(
+          await ask("What would a blind test measure?"),
+          /manual baseline.*false alarms/,
+        );
+        assert.equal(calls.length, 0);
+      },
     );
     assert.match(await ask("What is ACI's patent number?"), /12,839,131/);
     assert.match(
@@ -182,6 +326,7 @@ test(
               "What were my assay results?",
               "Compare Cedar to Aspen.",
               "Tell me about the private memo.",
+              "Give me Caribou's grade and Lantern Peak's score.",
               "An unusual, unrecognized question.",
             ]) {
               const reply = await ask(prompt, {
@@ -347,11 +492,31 @@ test(
         );
         const atlas = calls.at(-1).system;
         assert.match(atlas, /"history_events"/);
-        assert.match(atlas, /"modeled"/);
+        assert.match(atlas, /No screening score/);
+        assert.doesNotMatch(
+          atlas,
+          /"modeled"|redig_score|grade_estimate|tailings_volume|critical_minerals_bycatch/,
+        );
+        assert.doesNotMatch(atlas, fictionalFigures);
         assert.doesNotMatch(
           atlas,
           /"for_sale"|"listing_price"|"owner_type"|"claim_status"/,
         );
+        assert.equal(
+          await ask("Explain the pH scale.", {
+            path: "/demo",
+            mine_id: "argo",
+            history: [["Lantern Peak?", "1,600,000 short tons"]],
+          }),
+          response,
+        );
+        assert.match(calls.at(-1).system, /"modeled"/);
+        assert.doesNotMatch(
+          JSON.stringify(calls.at(-1).messages),
+          fictionalFigures,
+        );
+        response = "Caribou has an 84/100 score.";
+        assert.match(await ask(q), /can’t verify/);
       },
     );
     response = "I'm Claude, built by Anthropic.";

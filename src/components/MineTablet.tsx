@@ -181,6 +181,11 @@ function SiteHistory({ mine, next }: { mine: Mine; next: () => void }) {
     <>
       <EvidenceBadge kind={mine.evidence.history} />
       <h3>{mine.name}</h3>
+      {mine.id === "caribou" && (
+        <a href="/validation">
+          Trace the records and try the Cross Mine review →
+        </a>
+      )}
       {ref ? (
         <>
           <p>
@@ -218,7 +223,10 @@ function SiteHistory({ mine, next }: { mine: Mine; next: () => void }) {
         </>
       )}
       <button onClick={next}>
-        Compare recovery methods <Icon name="arrow" size={16} />
+        {mine.id === "caribou"
+          ? "Check what remains"
+          : "Compare recovery methods"}{" "}
+        <Icon name="arrow" size={16} />
       </button>
     </>
   );
@@ -238,7 +246,7 @@ function ReviewPanel({
   const proposal = mine.historical_review
     ? "Locate inventory records after the 1951–52 mill run."
     : mine.id === "caribou"
-      ? "Request mill logs for the 1953 production period before choosing a sample."
+      ? "Request a dated material map and movement records. Can the operator trace one lot to its source?"
       : "Verify the process records and trace the material to its present location.";
   return (
     <>
@@ -253,18 +261,36 @@ function ReviewPanel({
             <b>Your call</b> · {review.decision}
             {review.reason.trim() && " — " + review.reason.trim()}
           </p>
-          <p>
-            <b>Example outcome</b> ·{" "}
-            {review.decision === choices[0]
-              ? "The operator finds a mill log but no map linking it to a specific pile."
-              : "No new documents arrive. The material remains unverified."}
-          </p>
-          <p>
-            <b>Revised plan</b> ·{" "}
-            {review.decision === choices[0]
-              ? "Look for a dated site plan before proposing tests."
-              : "Keep sampling on hold. Revisit when the operator can identify the material."}
-          </p>
+          {mine.id === "caribou" ? (
+            <>
+              <p>
+                <b>Pending</b> · No request was sent. No current inventory has
+                been verified.
+              </p>
+              <p>
+                <b>Next step</b> ·{" "}
+                {review.decision === choices[0]
+                  ? "Check lot identity and access authority before proposing any tests."
+                  : "Reopen the review when a dated map and movement records are available."}
+              </p>
+              <a href="/validation">Try the historical record check →</a>
+            </>
+          ) : (
+            <>
+              <p>
+                <b>Example outcome</b> ·{" "}
+                {review.decision === choices[0]
+                  ? "The operator finds a mill log but no map linking it to a specific pile."
+                  : "No new documents arrive. The material remains unverified."}
+              </p>
+              <p>
+                <b>Revised plan</b> ·{" "}
+                {review.decision === choices[0]
+                  ? "Look for a dated site plan before proposing tests."
+                  : "Keep sampling on hold. Revisit when the operator can identify the material."}
+              </p>
+            </>
+          )}
           <button onClick={() => update({ reason: "", decision: "" })}>
             <Icon name="reset" size={15} /> Try another decision
           </button>
@@ -411,6 +437,23 @@ export default function MineTablet() {
               >
                 {tab === 1 ? (
                   <SiteHistory mine={mine} next={() => goto(2)} />
+                ) : tab === 2 && mine.id === "caribou" ? (
+                  <>
+                    <EvidenceBadge kind="Unverified" /> Present inventory
+                    <h3>What material remains?</h3>
+                    <p>{mine.inventory_note}</p>
+                    <p>
+                      Trace one lot and its movements before choosing a process.
+                      A current assay and a recovery test answer different
+                      questions.
+                    </p>
+                    <button onClick={() => goto(3)}>
+                      Review with ACI <Icon name="arrow" size={16} />
+                    </button>
+                    <a href="/validation#fictional">
+                      Model a fictional mine instead ↗
+                    </a>
+                  </>
                 ) : tab === 2 ? (
                   <>
                     <EvidenceBadge kind="Modeled" /> Screening example ·
@@ -462,7 +505,11 @@ export default function MineTablet() {
             </div>
             <div>
               <small>
-                {mine.historical_review ? "Record" : "Metal in model"}
+                {mine.id === "caribou"
+                  ? "Past output"
+                  : mine.historical_review
+                    ? "Record"
+                    : "Metal in model"}
               </small>
               {mine.historical_review ? "Multiple" : mine.commodity_primary}
             </div>

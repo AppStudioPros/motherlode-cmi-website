@@ -1,12 +1,19 @@
 // The atlas is a demonstration. Keep historical evidence, field measurements
 // and illustrative model inputs separate even if a visitor supplies a number.
+import {
+  caribouName,
+  validationAnswer,
+  validationFollowup,
+  validationTopic,
+} from "./validation.mjs";
+
 const aliases = {
   argo: /\bargo\b/,
   phoenix: /\bphoenix\b/,
   lamartine: /\b(?:la ?martine|freeland)\b/,
   bobtail: /\bbob ?tail\b/,
   gloryhole: /\b(?:glory ?hole|patch mine)\b/,
-  caribou: /\bcaribou\b/,
+  caribou: caribouName,
   cardinal: /\bcardinal\b/,
   comet: /\bcomet\b/,
   fivetwenty: /\b(?:five ?twenty|520 mine)\b/,
@@ -151,8 +158,39 @@ function overview(m) {
   );
 }
 
+// A named case always wins over a default selection. Follow-ups use only
+// the visitor's topic, never prior claims or figures as new evidence.
+export function caseAnswer(question, mine, mines, scope = {}, history = []) {
+  const q = words(question);
+  const names = mentioned(q, mines);
+  if (names.length && (names.length > 1 || names[0].id !== "caribou"))
+    return null;
+  let topic = validationTopic(q);
+  if (!topic) {
+    if (
+      ["/enterprise", "/marketplace", "/demo/depth"].includes(scope.path) ||
+      /\b(ute ?ulay|ulay|uu ?2[abc]?|borehole|lamartine)\b/.test(q) ||
+      !validationFollowup(q)
+    )
+      return null;
+    for (const [previous] of history.slice().reverse()) {
+      const recent = words(previous);
+      topic = validationTopic(recent);
+      if (topic) break;
+      if (resolveMine(recent, mines)) return null;
+    }
+    if (!topic && scope.path === "/validation")
+      topic = scope.item === "fictional" ? "fictional" : "caribou";
+    if (!topic && mine?.id === "caribou") topic = "caribou";
+  }
+  const record = mines.find((site) => site.id === "caribou");
+  return topic && record ? validationAnswer(q, topic, record, timeline) : null;
+}
+
 export function mineAnswer(question, mine, mines, lamartineReview) {
   const q = words(question);
+  const local = caseAnswer(q, mine, mines);
+  if (local) return local;
   if (
     /\b(evidence (labels|key|classes|classifications)|what (is|does) (verified|unverified|modeled|historical)( mean)?)\b/.test(
       q,
@@ -248,7 +286,9 @@ export function mineAnswer(question, mine, mines, lamartineReview) {
     if (metal) {
       const hits = mines.filter(
         (site) =>
+          site.evidence?.commodities !== "Historical" &&
           site.id !== "lamartine" &&
+          site.id !== "caribou" &&
           [site.commodity_primary, ...site.commodities_secondary].some((s) =>
             words(s).split(" ").includes(metal),
           ),
@@ -314,6 +354,7 @@ export function mineAnswer(question, mine, mines, lamartineReview) {
       "Choose a marker in the Colorado mine atlas to see its record. Tap the terrain for surface elevation, or select Measure A–B for a profile between two points. The vertical relief is exaggerated and the surface doesn’t show underground grades.",
     );
 
+  if (m?.id === "caribou") return null;
   if (!m || m.id === "ute-ulay") {
     if (
       /\b(why did (it|the mine|that mine) close|when did it close|which mine should i start|tell me about this mine)\b/.test(
@@ -341,10 +382,6 @@ export function mineAnswer(question, mine, mines, lamartineReview) {
     )
   )
     return say(m.name + " · " + m.town + ". " + m.location_basis);
-  if (m.id === "caribou" && /\b(pitchblende|uranium|1040 level)\b/.test(q))
-    return say(
-      "USGS TEI 228 (1954) reports that crews found pitchblende while reopening Caribou’s 1040 level in 1948. The record does not establish a current uranium inventory.",
-    );
   if (
     /\b(owns?|ownership|owned|owners?|access|permissions?|claims?|available for sale|available|asking price|listing|listed|sale|lease|buy|visit|enter|safe|safety|hazards?|mercury)\b/.test(
       q,
@@ -454,11 +491,9 @@ export function mineAnswer(question, mine, mines, lamartineReview) {
     )
   )
     return say(
-      m.id === "caribou"
-        ? "For Caribou, request the 1953 mill logs and a dated site plan. Check whether the operator can connect a specific pile to that production period before discussing samples."
-        : "For " +
-            m.name +
-            ", start with dated operating and process records. Trace the material to a present inventory, check for overlapping piles and establish who can authorize access before designing tests.",
+      "For " +
+        m.name +
+        ", start with dated operating and process records. Trace the material to a present inventory, check for overlapping piles and establish who can authorize access before designing tests.",
     );
 
   if (

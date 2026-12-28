@@ -7,6 +7,8 @@ export const overview:State = {scope:'', id:'', focus:false, band:'', individual
 export function readAtlasState(params:URLSearchParams, sites:Site[], config:AtlasConfig, initial?:Site):State {
   if (initial) return {...overview, scope:config.kind==='well'?initial.group:'', id:initial.id, focus:true, tilted:true};
   const site = sites.find(s => s.id === params.get('pin'));
+  // An old link may have a score filter that no longer includes this record.
+  const band = config.bands.find(b => b.name === params.get('band'))?.name || '';
   const view = params.get('view');
   const focus = !!site && (view === '3d' || view === '2d');
   const individual = config.kind === 'well' && params.get('markers') === 'wells';
@@ -15,7 +17,7 @@ export function readAtlasState(params:URLSearchParams, sites:Site[], config:Atla
     : '';
   return {
     scope, individual, id: site?.id || '', focus,
-    band: config.bands.find(b => b.name === params.get('band'))?.name || '',
+    band: site && site.band !== band ? '' : band,
     tilted: focus ? view === '3d' : params.get('tilt') === '1',
   };
 }

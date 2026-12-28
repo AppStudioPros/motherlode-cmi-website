@@ -1,0 +1,15 @@
+{
+  "assays": {
+    "before": 4600,
+    "after": 7486
+  },
+  "sources": {
+    "srk": "https://www.sec.gov/Archives/edgar/data/1044650/000094935311000348/exh99-3_report.htm",
+    "a23": "https://www.sec.gov/Archives/edgar/data/773717/000121390023077694/ea185440-8k_american.htm",
+    "a24": "https://www.sec.gov/Archives/edgar/data/773717/000121390024049465/ea0207319-8k_american.htm",
+    "dr24": "https://dnrweblink.state.co.us/DRMSSearch/0/edoc/1434866/2024-11-15_INSPECTION%20-%20M1977410.pdf#page=2",
+    "drJuly": "https://dnrweblink.state.co.us/DRMSSearch/0/edoc/1454274/2025-08-18_INSPECTION%20-%20M1977410.pdf#page=2",
+    "community": "https://www.crosscariboupromise.com/",
+    "sec": "https://www.sec.gov/resources-small-businesses/small-business-compliance-guides/modernization-property-disclosures-mining-registrants-small-entity-compliance-guide"
+  }
+}
